@@ -1,0 +1,5560 @@
+{
+ "meta": {
+  "source": "Open-Meteo Historical (ERA5-based reanalysis)",
+  "period": "2015-01-01 ~ 2024-12-31",
+  "generated": "2026-08-17 21:11:35"
+ },
+ "cities": {
+  "beijing": {
+   "name": "北京",
+   "lat": 39.9042,
+   "lon": 116.4074,
+   "months": {
+    "1": {
+     "tmax": 2.5,
+     "tmin": -6.9,
+     "rain_days_ge01": 19,
+     "rain_days_ge1": 5,
+     "precip_avg": 0.1
+    },
+    "2": {
+     "tmax": 6.2,
+     "tmin": -4.8,
+     "rain_days_ge01": 34,
+     "rain_days_ge1": 17,
+     "precip_avg": 0.3
+    },
+    "3": {
+     "tmax": 15.0,
+     "tmin": 0.8,
+     "rain_days_ge01": 50,
+     "rain_days_ge1": 26,
+     "precip_avg": 0.3
+    },
+    "4": {
+     "tmax": 22.1,
+     "tmin": 8.2,
+     "rain_days_ge01": 72,
+     "rain_days_ge1": 33,
+     "precip_avg": 0.7
+    },
+    "5": {
+     "tmax": 28.1,
+     "tmin": 14.4,
+     "rain_days_ge01": 82,
+     "rain_days_ge1": 47,
+     "precip_avg": 0.9
+    },
+    "6": {
+     "tmax": 32.6,
+     "tmin": 20.1,
+     "rain_days_ge01": 115,
+     "rain_days_ge1": 59,
+     "precip_avg": 1.9
+    },
+    "7": {
+     "tmax": 31.8,
+     "tmin": 22.6,
+     "rain_days_ge01": 196,
+     "rain_days_ge1": 144,
+     "precip_avg": 7.5
+    },
+    "8": {
+     "tmax": 30.0,
+     "tmin": 21.3,
+     "rain_days_ge01": 173,
+     "rain_days_ge1": 119,
+     "precip_avg": 5.2
+    },
+    "9": {
+     "tmax": 26.6,
+     "tmin": 16.1,
+     "rain_days_ge01": 86,
+     "rain_days_ge1": 60,
+     "precip_avg": 1.9
+    },
+    "10": {
+     "tmax": 18.6,
+     "tmin": 7.9,
+     "rain_days_ge01": 66,
+     "rain_days_ge1": 41,
+     "precip_avg": 1.0
+    },
+    "11": {
+     "tmax": 9.7,
+     "tmin": 0.1,
+     "rain_days_ge01": 51,
+     "rain_days_ge1": 28,
+     "precip_avg": 0.7
+    },
+    "12": {
+     "tmax": 3.0,
+     "tmin": -5.9,
+     "rain_days_ge01": 19,
+     "rain_days_ge1": 6,
+     "precip_avg": 0.1
+    }
+   }
+  },
+  "tianjin": {
+   "name": "天津",
+   "lat": 39.0842,
+   "lon": 117.201,
+   "months": {
+    "1": {
+     "tmax": 2.4,
+     "tmin": -6.7,
+     "rain_days_ge01": 25,
+     "rain_days_ge1": 11,
+     "precip_avg": 0.1
+    },
+    "2": {
+     "tmax": 6.1,
+     "tmin": -4.4,
+     "rain_days_ge01": 34,
+     "rain_days_ge1": 18,
+     "precip_avg": 0.3
+    },
+    "3": {
+     "tmax": 14.9,
+     "tmin": 2.1,
+     "rain_days_ge01": 64,
+     "rain_days_ge1": 26,
+     "precip_avg": 0.4
+    },
+    "4": {
+     "tmax": 21.3,
+     "tmin": 9.1,
+     "rain_days_ge01": 83,
+     "rain_days_ge1": 42,
+     "precip_avg": 0.9
+    },
+    "5": {
+     "tmax": 27.3,
+     "tmin": 15.3,
+     "rain_days_ge01": 78,
+     "rain_days_ge1": 49,
+     "precip_avg": 1.0
+    },
+    "6": {
+     "tmax": 31.3,
+     "tmin": 20.6,
+     "rain_days_ge01": 116,
+     "rain_days_ge1": 75,
+     "precip_avg": 2.2
+    },
+    "7": {
+     "tmax": 31.7,
+     "tmin": 23.5,
+     "rain_days_ge01": 192,
+     "rain_days_ge1": 134,
+     "precip_avg": 5.7
+    },
+    "8": {
+     "tmax": 30.0,
+     "tmin": 22.5,
+     "rain_days_ge01": 185,
+     "rain_days_ge1": 131,
+     "precip_avg": 5.3
+    },
+    "9": {
+     "tmax": 26.8,
+     "tmin": 17.7,
+     "rain_days_ge01": 96,
+     "rain_days_ge1": 51,
+     "precip_avg": 1.6
+    },
+    "10": {
+     "tmax": 19.0,
+     "tmin": 9.5,
+     "rain_days_ge01": 79,
+     "rain_days_ge1": 41,
+     "precip_avg": 1.0
+    },
+    "11": {
+     "tmax": 10.5,
+     "tmin": 1.7,
+     "rain_days_ge01": 64,
+     "rain_days_ge1": 34,
+     "precip_avg": 0.8
+    },
+    "12": {
+     "tmax": 3.2,
+     "tmin": -5.3,
+     "rain_days_ge01": 18,
+     "rain_days_ge1": 6,
+     "precip_avg": 0.1
+    }
+   }
+  },
+  "chengde": {
+   "name": "承德",
+   "lat": 40.9515,
+   "lon": 117.9634,
+   "months": {
+    "1": {
+     "tmax": -0.2,
+     "tmin": -11.2,
+     "rain_days_ge01": 23,
+     "rain_days_ge1": 7,
+     "precip_avg": 0.1
+    },
+    "2": {
+     "tmax": 3.8,
+     "tmin": -7.8,
+     "rain_days_ge01": 36,
+     "rain_days_ge1": 18,
+     "precip_avg": 0.2
+    },
+    "3": {
+     "tmax": 12.3,
+     "tmin": -2.0,
+     "rain_days_ge01": 64,
+     "rain_days_ge1": 31,
+     "precip_avg": 0.4
+    },
+    "4": {
+     "tmax": 19.6,
+     "tmin": 4.2,
+     "rain_days_ge01": 87,
+     "rain_days_ge1": 41,
+     "precip_avg": 0.9
+    },
+    "5": {
+     "tmax": 26.0,
+     "tmin": 11.0,
+     "rain_days_ge01": 110,
+     "rain_days_ge1": 52,
+     "precip_avg": 1.2
+    },
+    "6": {
+     "tmax": 29.7,
+     "tmin": 16.5,
+     "rain_days_ge01": 153,
+     "rain_days_ge1": 92,
+     "precip_avg": 2.4
+    },
+    "7": {
+     "tmax": 30.2,
+     "tmin": 20.2,
+     "rain_days_ge01": 199,
+     "rain_days_ge1": 136,
+     "precip_avg": 5.7
+    },
+    "8": {
+     "tmax": 28.7,
+     "tmin": 18.8,
+     "rain_days_ge01": 166,
+     "rain_days_ge1": 115,
+     "precip_avg": 4.2
+    },
+    "9": {
+     "tmax": 24.6,
+     "tmin": 13.0,
+     "rain_days_ge01": 118,
+     "rain_days_ge1": 68,
+     "precip_avg": 1.8
+    },
+    "10": {
+     "tmax": 16.5,
+     "tmin": 4.3,
+     "rain_days_ge01": 79,
+     "rain_days_ge1": 47,
+     "precip_avg": 0.8
+    },
+    "11": {
+     "tmax": 7.0,
+     "tmin": -3.0,
+     "rain_days_ge01": 64,
+     "rain_days_ge1": 35,
+     "precip_avg": 0.7
+    },
+    "12": {
+     "tmax": 0.2,
+     "tmin": -9.1,
+     "rain_days_ge01": 19,
+     "rain_days_ge1": 7,
+     "precip_avg": 0.1
+    }
+   }
+  },
+  "qinhuangdao": {
+   "name": "秦皇岛",
+   "lat": 39.9425,
+   "lon": 119.6044,
+   "months": {
+    "1": {
+     "tmax": 0.3,
+     "tmin": -7.5,
+     "rain_days_ge01": 21,
+     "rain_days_ge1": 9,
+     "precip_avg": 0.1
+    },
+    "2": {
+     "tmax": 3.1,
+     "tmin": -5.4,
+     "rain_days_ge01": 36,
+     "rain_days_ge1": 18,
+     "precip_avg": 0.2
+    },
+    "3": {
+     "tmax": 10.0,
+     "tmin": -0.3,
+     "rain_days_ge01": 75,
+     "rain_days_ge1": 31,
+     "precip_avg": 0.3
+    },
+    "4": {
+     "tmax": 16.6,
+     "tmin": 6.7,
+     "rain_days_ge01": 76,
+     "rain_days_ge1": 47,
+     "precip_avg": 1.1
+    },
+    "5": {
+     "tmax": 22.2,
+     "tmin": 12.8,
+     "rain_days_ge01": 95,
+     "rain_days_ge1": 51,
+     "precip_avg": 1.6
+    },
+    "6": {
+     "tmax": 25.8,
+     "tmin": 18.2,
+     "rain_days_ge01": 130,
+     "rain_days_ge1": 75,
+     "precip_avg": 2.1
+    },
+    "7": {
+     "tmax": 28.3,
+     "tmin": 22.3,
+     "rain_days_ge01": 177,
+     "rain_days_ge1": 119,
+     "precip_avg": 4.8
+    },
+    "8": {
+     "tmax": 28.1,
+     "tmin": 21.6,
+     "rain_days_ge01": 170,
+     "rain_days_ge1": 114,
+     "precip_avg": 5.7
+    },
+    "9": {
+     "tmax": 24.7,
+     "tmin": 16.5,
+     "rain_days_ge01": 106,
+     "rain_days_ge1": 72,
+     "precip_avg": 2.0
+    },
+    "10": {
+     "tmax": 17.7,
+     "tmin": 8.4,
+     "rain_days_ge01": 70,
+     "rain_days_ge1": 45,
+     "precip_avg": 0.9
+    },
+    "11": {
+     "tmax": 8.9,
+     "tmin": 0.5,
+     "rain_days_ge01": 61,
+     "rain_days_ge1": 36,
+     "precip_avg": 0.8
+    },
+    "12": {
+     "tmax": 2.0,
+     "tmin": -5.8,
+     "rain_days_ge01": 20,
+     "rain_days_ge1": 9,
+     "precip_avg": 0.1
+    }
+   }
+  },
+  "shanghai": {
+   "name": "上海",
+   "lat": 31.2304,
+   "lon": 121.4737,
+   "months": {
+    "1": {
+     "tmax": 9.3,
+     "tmin": 1.8,
+     "rain_days_ge01": 129,
+     "rain_days_ge1": 83,
+     "precip_avg": 2.2
+    },
+    "2": {
+     "tmax": 10.6,
+     "tmin": 2.7,
+     "rain_days_ge01": 127,
+     "rain_days_ge1": 94,
+     "precip_avg": 2.4
+    },
+    "3": {
+     "tmax": 15.6,
+     "tmin": 6.8,
+     "rain_days_ge01": 159,
+     "rain_days_ge1": 107,
+     "precip_avg": 2.6
+    },
+    "4": {
+     "tmax": 20.5,
+     "tmin": 11.4,
+     "rain_days_ge01": 143,
+     "rain_days_ge1": 100,
+     "precip_avg": 3.4
+    },
+    "5": {
+     "tmax": 24.9,
+     "tmin": 16.3,
+     "rain_days_ge01": 161,
+     "rain_days_ge1": 118,
+     "precip_avg": 4.3
+    },
+    "6": {
+     "tmax": 27.9,
+     "tmin": 20.8,
+     "rain_days_ge01": 213,
+     "rain_days_ge1": 171,
+     "precip_avg": 8.8
+    },
+    "7": {
+     "tmax": 31.8,
+     "tmin": 25.4,
+     "rain_days_ge01": 228,
+     "rain_days_ge1": 180,
+     "precip_avg": 7.0
+    },
+    "8": {
+     "tmax": 32.3,
+     "tmin": 25.7,
+     "rain_days_ge01": 231,
+     "rain_days_ge1": 152,
+     "precip_avg": 4.2
+    },
+    "9": {
+     "tmax": 27.8,
+     "tmin": 21.6,
+     "rain_days_ge01": 203,
+     "rain_days_ge1": 135,
+     "precip_avg": 5.8
+    },
+    "10": {
+     "tmax": 22.6,
+     "tmin": 16.0,
+     "rain_days_ge01": 142,
+     "rain_days_ge1": 80,
+     "precip_avg": 2.5
+    },
+    "11": {
+     "tmax": 17.8,
+     "tmin": 10.5,
+     "rain_days_ge01": 138,
+     "rain_days_ge1": 96,
+     "precip_avg": 2.7
+    },
+    "12": {
+     "tmax": 11.0,
+     "tmin": 3.5,
+     "rain_days_ge01": 104,
+     "rain_days_ge1": 70,
+     "precip_avg": 1.5
+    }
+   }
+  },
+  "nanjing": {
+   "name": "南京",
+   "lat": 32.0603,
+   "lon": 118.7969,
+   "months": {
+    "1": {
+     "tmax": 8.1,
+     "tmin": -0.0,
+     "rain_days_ge01": 114,
+     "rain_days_ge1": 91,
+     "precip_avg": 1.9
+    },
+    "2": {
+     "tmax": 10.5,
+     "tmin": 1.3,
+     "rain_days_ge01": 118,
+     "rain_days_ge1": 83,
+     "precip_avg": 1.9
+    },
+    "3": {
+     "tmax": 16.5,
+     "tmin": 6.7,
+     "rain_days_ge01": 134,
+     "rain_days_ge1": 86,
+     "precip_avg": 2.3
+    },
+    "4": {
+     "tmax": 21.5,
+     "tmin": 11.9,
+     "rain_days_ge01": 135,
+     "rain_days_ge1": 90,
+     "precip_avg": 3.0
+    },
+    "5": {
+     "tmax": 25.9,
+     "tmin": 16.9,
+     "rain_days_ge01": 142,
+     "rain_days_ge1": 98,
+     "precip_avg": 3.8
+    },
+    "6": {
+     "tmax": 29.1,
+     "tmin": 21.2,
+     "rain_days_ge01": 178,
+     "rain_days_ge1": 125,
+     "precip_avg": 7.1
+    },
+    "7": {
+     "tmax": 31.4,
+     "tmin": 25.1,
+     "rain_days_ge01": 223,
+     "rain_days_ge1": 171,
+     "precip_avg": 8.5
+    },
+    "8": {
+     "tmax": 31.9,
+     "tmin": 25.2,
+     "rain_days_ge01": 195,
+     "rain_days_ge1": 131,
+     "precip_avg": 4.6
+    },
+    "9": {
+     "tmax": 27.7,
+     "tmin": 20.5,
+     "rain_days_ge01": 148,
+     "rain_days_ge1": 96,
+     "precip_avg": 3.9
+    },
+    "10": {
+     "tmax": 21.8,
+     "tmin": 14.0,
+     "rain_days_ge01": 122,
+     "rain_days_ge1": 82,
+     "precip_avg": 2.3
+    },
+    "11": {
+     "tmax": 16.7,
+     "tmin": 8.5,
+     "rain_days_ge01": 110,
+     "rain_days_ge1": 75,
+     "precip_avg": 1.5
+    },
+    "12": {
+     "tmax": 9.7,
+     "tmin": 1.3,
+     "rain_days_ge01": 90,
+     "rain_days_ge1": 59,
+     "precip_avg": 1.0
+    }
+   }
+  },
+  "suzhou": {
+   "name": "苏州",
+   "lat": 31.2989,
+   "lon": 120.5853,
+   "months": {
+    "1": {
+     "tmax": 8.9,
+     "tmin": 1.3,
+     "rain_days_ge01": 131,
+     "rain_days_ge1": 93,
+     "precip_avg": 2.2
+    },
+    "2": {
+     "tmax": 10.8,
+     "tmin": 2.3,
+     "rain_days_ge01": 129,
+     "rain_days_ge1": 91,
+     "precip_avg": 2.5
+    },
+    "3": {
+     "tmax": 16.2,
+     "tmin": 6.9,
+     "rain_days_ge01": 155,
+     "rain_days_ge1": 106,
+     "precip_avg": 2.7
+    },
+    "4": {
+     "tmax": 21.2,
+     "tmin": 11.8,
+     "rain_days_ge01": 148,
+     "rain_days_ge1": 111,
+     "precip_avg": 3.3
+    },
+    "5": {
+     "tmax": 25.6,
+     "tmin": 16.7,
+     "rain_days_ge01": 157,
+     "rain_days_ge1": 117,
+     "precip_avg": 4.3
+    },
+    "6": {
+     "tmax": 28.4,
+     "tmin": 21.2,
+     "rain_days_ge01": 198,
+     "rain_days_ge1": 157,
+     "precip_avg": 8.6
+    },
+    "7": {
+     "tmax": 31.9,
+     "tmin": 25.5,
+     "rain_days_ge01": 223,
+     "rain_days_ge1": 165,
+     "precip_avg": 7.0
+    },
+    "8": {
+     "tmax": 32.3,
+     "tmin": 25.7,
+     "rain_days_ge01": 210,
+     "rain_days_ge1": 140,
+     "precip_avg": 5.3
+    },
+    "9": {
+     "tmax": 27.9,
+     "tmin": 21.2,
+     "rain_days_ge01": 188,
+     "rain_days_ge1": 122,
+     "precip_avg": 5.4
+    },
+    "10": {
+     "tmax": 22.6,
+     "tmin": 15.2,
+     "rain_days_ge01": 131,
+     "rain_days_ge1": 88,
+     "precip_avg": 2.3
+    },
+    "11": {
+     "tmax": 17.6,
+     "tmin": 9.8,
+     "rain_days_ge01": 134,
+     "rain_days_ge1": 97,
+     "precip_avg": 2.5
+    },
+    "12": {
+     "tmax": 10.6,
+     "tmin": 2.7,
+     "rain_days_ge01": 105,
+     "rain_days_ge1": 68,
+     "precip_avg": 1.5
+    }
+   }
+  },
+  "wuxi": {
+   "name": "无锡",
+   "lat": 31.4912,
+   "lon": 120.3119,
+   "months": {
+    "1": {
+     "tmax": 8.1,
+     "tmin": 1.6,
+     "rain_days_ge01": 135,
+     "rain_days_ge1": 89,
+     "precip_avg": 2.1
+    },
+    "2": {
+     "tmax": 10.0,
+     "tmin": 2.7,
+     "rain_days_ge01": 130,
+     "rain_days_ge1": 92,
+     "precip_avg": 2.2
+    },
+    "3": {
+     "tmax": 15.4,
+     "tmin": 7.6,
+     "rain_days_ge01": 153,
+     "rain_days_ge1": 101,
+     "precip_avg": 2.5
+    },
+    "4": {
+     "tmax": 20.4,
+     "tmin": 12.6,
+     "rain_days_ge01": 142,
+     "rain_days_ge1": 100,
+     "precip_avg": 3.3
+    },
+    "5": {
+     "tmax": 24.8,
+     "tmin": 17.6,
+     "rain_days_ge01": 151,
+     "rain_days_ge1": 112,
+     "precip_avg": 4.1
+    },
+    "6": {
+     "tmax": 27.8,
+     "tmin": 21.8,
+     "rain_days_ge01": 194,
+     "rain_days_ge1": 148,
+     "precip_avg": 8.6
+    },
+    "7": {
+     "tmax": 31.3,
+     "tmin": 26.2,
+     "rain_days_ge01": 216,
+     "rain_days_ge1": 149,
+     "precip_avg": 6.9
+    },
+    "8": {
+     "tmax": 31.6,
+     "tmin": 26.2,
+     "rain_days_ge01": 188,
+     "rain_days_ge1": 128,
+     "precip_avg": 4.8
+    },
+    "9": {
+     "tmax": 27.5,
+     "tmin": 21.7,
+     "rain_days_ge01": 170,
+     "rain_days_ge1": 110,
+     "precip_avg": 4.5
+    },
+    "10": {
+     "tmax": 21.9,
+     "tmin": 15.5,
+     "rain_days_ge01": 125,
+     "rain_days_ge1": 86,
+     "precip_avg": 2.3
+    },
+    "11": {
+     "tmax": 16.7,
+     "tmin": 10.2,
+     "rain_days_ge01": 128,
+     "rain_days_ge1": 89,
+     "precip_avg": 2.3
+    },
+    "12": {
+     "tmax": 9.7,
+     "tmin": 3.0,
+     "rain_days_ge01": 100,
+     "rain_days_ge1": 66,
+     "precip_avg": 1.4
+    }
+   }
+  },
+  "quanzhou": {
+   "name": "泉州",
+   "lat": 24.8741,
+   "lon": 118.6757,
+   "months": {
+    "1": {
+     "tmax": 18.0,
+     "tmin": 10.1,
+     "rain_days_ge01": 105,
+     "rain_days_ge1": 62,
+     "precip_avg": 1.5
+    },
+    "2": {
+     "tmax": 18.5,
+     "tmin": 10.3,
+     "rain_days_ge01": 112,
+     "rain_days_ge1": 72,
+     "precip_avg": 2.4
+    },
+    "3": {
+     "tmax": 21.6,
+     "tmin": 12.8,
+     "rain_days_ge01": 163,
+     "rain_days_ge1": 119,
+     "precip_avg": 2.9
+    },
+    "4": {
+     "tmax": 25.5,
+     "tmin": 17.0,
+     "rain_days_ge01": 170,
+     "rain_days_ge1": 125,
+     "precip_avg": 3.8
+    },
+    "5": {
+     "tmax": 28.1,
+     "tmin": 21.0,
+     "rain_days_ge01": 224,
+     "rain_days_ge1": 163,
+     "precip_avg": 5.6
+    },
+    "6": {
+     "tmax": 30.4,
+     "tmin": 24.7,
+     "rain_days_ge01": 256,
+     "rain_days_ge1": 198,
+     "precip_avg": 8.9
+    },
+    "7": {
+     "tmax": 33.2,
+     "tmin": 26.2,
+     "rain_days_ge01": 233,
+     "rain_days_ge1": 145,
+     "precip_avg": 5.7
+    },
+    "8": {
+     "tmax": 32.1,
+     "tmin": 25.7,
+     "rain_days_ge01": 267,
+     "rain_days_ge1": 206,
+     "precip_avg": 8.4
+    },
+    "9": {
+     "tmax": 31.2,
+     "tmin": 24.4,
+     "rain_days_ge01": 195,
+     "rain_days_ge1": 138,
+     "precip_avg": 5.7
+    },
+    "10": {
+     "tmax": 28.3,
+     "tmin": 21.3,
+     "rain_days_ge01": 101,
+     "rain_days_ge1": 58,
+     "precip_avg": 1.3
+    },
+    "11": {
+     "tmax": 24.6,
+     "tmin": 17.3,
+     "rain_days_ge01": 98,
+     "rain_days_ge1": 67,
+     "precip_avg": 1.8
+    },
+    "12": {
+     "tmax": 19.5,
+     "tmin": 12.1,
+     "rain_days_ge01": 82,
+     "rain_days_ge1": 43,
+     "precip_avg": 1.4
+    }
+   }
+  },
+  "fuzhou": {
+   "name": "福州",
+   "lat": 26.0745,
+   "lon": 119.2965,
+   "months": {
+    "1": {
+     "tmax": 15.8,
+     "tmin": 8.4,
+     "rain_days_ge01": 126,
+     "rain_days_ge1": 68,
+     "precip_avg": 1.8
+    },
+    "2": {
+     "tmax": 16.5,
+     "tmin": 8.8,
+     "rain_days_ge01": 139,
+     "rain_days_ge1": 97,
+     "precip_avg": 2.4
+    },
+    "3": {
+     "tmax": 20.0,
+     "tmin": 11.6,
+     "rain_days_ge01": 176,
+     "rain_days_ge1": 134,
+     "precip_avg": 3.4
+    },
+    "4": {
+     "tmax": 24.4,
+     "tmin": 16.1,
+     "rain_days_ge01": 184,
+     "rain_days_ge1": 136,
+     "precip_avg": 3.6
+    },
+    "5": {
+     "tmax": 27.5,
+     "tmin": 20.2,
+     "rain_days_ge01": 230,
+     "rain_days_ge1": 159,
+     "precip_avg": 6.2
+    },
+    "6": {
+     "tmax": 30.4,
+     "tmin": 24.2,
+     "rain_days_ge01": 254,
+     "rain_days_ge1": 198,
+     "precip_avg": 9.1
+    },
+    "7": {
+     "tmax": 34.0,
+     "tmin": 26.4,
+     "rain_days_ge01": 225,
+     "rain_days_ge1": 152,
+     "precip_avg": 5.3
+    },
+    "8": {
+     "tmax": 32.7,
+     "tmin": 26.1,
+     "rain_days_ge01": 259,
+     "rain_days_ge1": 198,
+     "precip_avg": 8.0
+    },
+    "9": {
+     "tmax": 30.5,
+     "tmin": 24.0,
+     "rain_days_ge01": 217,
+     "rain_days_ge1": 148,
+     "precip_avg": 6.0
+    },
+    "10": {
+     "tmax": 26.3,
+     "tmin": 19.8,
+     "rain_days_ge01": 159,
+     "rain_days_ge1": 105,
+     "precip_avg": 2.4
+    },
+    "11": {
+     "tmax": 22.3,
+     "tmin": 15.7,
+     "rain_days_ge01": 142,
+     "rain_days_ge1": 96,
+     "precip_avg": 2.3
+    },
+    "12": {
+     "tmax": 17.2,
+     "tmin": 10.2,
+     "rain_days_ge01": 121,
+     "rain_days_ge1": 67,
+     "precip_avg": 1.4
+    }
+   }
+  },
+  "qingdao": {
+   "name": "青岛",
+   "lat": 36.0671,
+   "lon": 120.3826,
+   "months": {
+    "1": {
+     "tmax": 4.2,
+     "tmin": -2.2,
+     "rain_days_ge01": 52,
+     "rain_days_ge1": 23,
+     "precip_avg": 0.4
+    },
+    "2": {
+     "tmax": 5.6,
+     "tmin": -1.1,
+     "rain_days_ge01": 59,
+     "rain_days_ge1": 32,
+     "precip_avg": 0.6
+    },
+    "3": {
+     "tmax": 10.6,
+     "tmin": 3.8,
+     "rain_days_ge01": 58,
+     "rain_days_ge1": 32,
+     "precip_avg": 0.7
+    },
+    "4": {
+     "tmax": 15.6,
+     "tmin": 9.1,
+     "rain_days_ge01": 90,
+     "rain_days_ge1": 50,
+     "precip_avg": 1.2
+    },
+    "5": {
+     "tmax": 20.4,
+     "tmin": 14.3,
+     "rain_days_ge01": 103,
+     "rain_days_ge1": 61,
+     "precip_avg": 1.6
+    },
+    "6": {
+     "tmax": 24.1,
+     "tmin": 19.2,
+     "rain_days_ge01": 109,
+     "rain_days_ge1": 69,
+     "precip_avg": 2.8
+    },
+    "7": {
+     "tmax": 27.4,
+     "tmin": 23.6,
+     "rain_days_ge01": 194,
+     "rain_days_ge1": 118,
+     "precip_avg": 5.7
+    },
+    "8": {
+     "tmax": 28.9,
+     "tmin": 24.3,
+     "rain_days_ge01": 183,
+     "rain_days_ge1": 134,
+     "precip_avg": 5.6
+    },
+    "9": {
+     "tmax": 25.8,
+     "tmin": 20.1,
+     "rain_days_ge01": 108,
+     "rain_days_ge1": 61,
+     "precip_avg": 2.6
+    },
+    "10": {
+     "tmax": 19.8,
+     "tmin": 13.3,
+     "rain_days_ge01": 74,
+     "rain_days_ge1": 44,
+     "precip_avg": 1.2
+    },
+    "11": {
+     "tmax": 13.3,
+     "tmin": 7.1,
+     "rain_days_ge01": 78,
+     "rain_days_ge1": 46,
+     "precip_avg": 1.0
+    },
+    "12": {
+     "tmax": 6.1,
+     "tmin": -0.1,
+     "rain_days_ge01": 46,
+     "rain_days_ge1": 25,
+     "precip_avg": 0.4
+    }
+   }
+  },
+  "jinan": {
+   "name": "济南",
+   "lat": 36.6512,
+   "lon": 117.1201,
+   "months": {
+    "1": {
+     "tmax": 4.3,
+     "tmin": -3.9,
+     "rain_days_ge01": 41,
+     "rain_days_ge1": 20,
+     "precip_avg": 0.3
+    },
+    "2": {
+     "tmax": 8.0,
+     "tmin": -1.4,
+     "rain_days_ge01": 54,
+     "rain_days_ge1": 27,
+     "precip_avg": 0.6
+    },
+    "3": {
+     "tmax": 15.9,
+     "tmin": 4.6,
+     "rain_days_ge01": 63,
+     "rain_days_ge1": 27,
+     "precip_avg": 0.5
+    },
+    "4": {
+     "tmax": 21.1,
+     "tmin": 10.4,
+     "rain_days_ge01": 95,
+     "rain_days_ge1": 58,
+     "precip_avg": 1.3
+    },
+    "5": {
+     "tmax": 26.6,
+     "tmin": 16.2,
+     "rain_days_ge01": 91,
+     "rain_days_ge1": 56,
+     "precip_avg": 1.1
+    },
+    "6": {
+     "tmax": 31.7,
+     "tmin": 21.4,
+     "rain_days_ge01": 117,
+     "rain_days_ge1": 70,
+     "precip_avg": 2.3
+    },
+    "7": {
+     "tmax": 31.5,
+     "tmin": 23.6,
+     "rain_days_ge01": 196,
+     "rain_days_ge1": 144,
+     "precip_avg": 5.3
+    },
+    "8": {
+     "tmax": 29.8,
+     "tmin": 22.5,
+     "rain_days_ge01": 190,
+     "rain_days_ge1": 140,
+     "precip_avg": 5.8
+    },
+    "9": {
+     "tmax": 26.8,
+     "tmin": 18.2,
+     "rain_days_ge01": 119,
+     "rain_days_ge1": 59,
+     "precip_avg": 1.7
+    },
+    "10": {
+     "tmax": 19.9,
+     "tmin": 11.2,
+     "rain_days_ge01": 81,
+     "rain_days_ge1": 47,
+     "precip_avg": 1.3
+    },
+    "11": {
+     "tmax": 12.7,
+     "tmin": 4.4,
+     "rain_days_ge01": 75,
+     "rain_days_ge1": 47,
+     "precip_avg": 1.1
+    },
+    "12": {
+     "tmax": 5.5,
+     "tmin": -2.6,
+     "rain_days_ge01": 39,
+     "rain_days_ge1": 21,
+     "precip_avg": 0.3
+    }
+   }
+  },
+  "taian": {
+   "name": "泰安",
+   "lat": 36.1945,
+   "lon": 117.0885,
+   "months": {
+    "1": {
+     "tmax": 4.5,
+     "tmin": -4.4,
+     "rain_days_ge01": 39,
+     "rain_days_ge1": 25,
+     "precip_avg": 0.3
+    },
+    "2": {
+     "tmax": 7.7,
+     "tmin": -2.3,
+     "rain_days_ge01": 59,
+     "rain_days_ge1": 28,
+     "precip_avg": 0.6
+    },
+    "3": {
+     "tmax": 15.3,
+     "tmin": 3.1,
+     "rain_days_ge01": 57,
+     "rain_days_ge1": 23,
+     "precip_avg": 0.4
+    },
+    "4": {
+     "tmax": 20.6,
+     "tmin": 8.8,
+     "rain_days_ge01": 98,
+     "rain_days_ge1": 55,
+     "precip_avg": 1.3
+    },
+    "5": {
+     "tmax": 25.9,
+     "tmin": 14.4,
+     "rain_days_ge01": 91,
+     "rain_days_ge1": 50,
+     "precip_avg": 1.1
+    },
+    "6": {
+     "tmax": 30.6,
+     "tmin": 19.8,
+     "rain_days_ge01": 126,
+     "rain_days_ge1": 74,
+     "precip_avg": 2.8
+    },
+    "7": {
+     "tmax": 30.3,
+     "tmin": 22.4,
+     "rain_days_ge01": 218,
+     "rain_days_ge1": 152,
+     "precip_avg": 7.2
+    },
+    "8": {
+     "tmax": 29.3,
+     "tmin": 21.9,
+     "rain_days_ge01": 196,
+     "rain_days_ge1": 146,
+     "precip_avg": 6.3
+    },
+    "9": {
+     "tmax": 26.2,
+     "tmin": 17.2,
+     "rain_days_ge01": 114,
+     "rain_days_ge1": 62,
+     "precip_avg": 1.7
+    },
+    "10": {
+     "tmax": 19.3,
+     "tmin": 9.9,
+     "rain_days_ge01": 83,
+     "rain_days_ge1": 48,
+     "precip_avg": 1.4
+    },
+    "11": {
+     "tmax": 12.3,
+     "tmin": 3.3,
+     "rain_days_ge01": 74,
+     "rain_days_ge1": 46,
+     "precip_avg": 1.1
+    },
+    "12": {
+     "tmax": 5.3,
+     "tmin": -3.2,
+     "rain_days_ge01": 37,
+     "rain_days_ge1": 20,
+     "precip_avg": 0.3
+    }
+   }
+  },
+  "qufu": {
+   "name": "曲阜",
+   "lat": 35.5807,
+   "lon": 116.9861,
+   "months": {
+    "1": {
+     "tmax": 6.0,
+     "tmin": -3.8,
+     "rain_days_ge01": 45,
+     "rain_days_ge1": 31,
+     "precip_avg": 0.4
+    },
+    "2": {
+     "tmax": 9.3,
+     "tmin": -1.7,
+     "rain_days_ge01": 55,
+     "rain_days_ge1": 31,
+     "precip_avg": 0.7
+    },
+    "3": {
+     "tmax": 16.6,
+     "tmin": 4.0,
+     "rain_days_ge01": 58,
+     "rain_days_ge1": 30,
+     "precip_avg": 0.5
+    },
+    "4": {
+     "tmax": 21.9,
+     "tmin": 9.9,
+     "rain_days_ge01": 97,
+     "rain_days_ge1": 55,
+     "precip_avg": 1.1
+    },
+    "5": {
+     "tmax": 27.2,
+     "tmin": 15.5,
+     "rain_days_ge01": 84,
+     "rain_days_ge1": 55,
+     "precip_avg": 1.4
+    },
+    "6": {
+     "tmax": 31.9,
+     "tmin": 20.9,
+     "rain_days_ge01": 113,
+     "rain_days_ge1": 67,
+     "precip_avg": 3.6
+    },
+    "7": {
+     "tmax": 31.4,
+     "tmin": 23.4,
+     "rain_days_ge01": 214,
+     "rain_days_ge1": 149,
+     "precip_avg": 7.2
+    },
+    "8": {
+     "tmax": 30.7,
+     "tmin": 22.8,
+     "rain_days_ge01": 195,
+     "rain_days_ge1": 128,
+     "precip_avg": 5.6
+    },
+    "9": {
+     "tmax": 27.6,
+     "tmin": 18.0,
+     "rain_days_ge01": 110,
+     "rain_days_ge1": 60,
+     "precip_avg": 1.8
+    },
+    "10": {
+     "tmax": 20.8,
+     "tmin": 10.7,
+     "rain_days_ge01": 78,
+     "rain_days_ge1": 45,
+     "precip_avg": 1.2
+    },
+    "11": {
+     "tmax": 13.9,
+     "tmin": 4.2,
+     "rain_days_ge01": 78,
+     "rain_days_ge1": 51,
+     "precip_avg": 1.2
+    },
+    "12": {
+     "tmax": 7.0,
+     "tmin": -3.0,
+     "rain_days_ge01": 37,
+     "rain_days_ge1": 24,
+     "precip_avg": 0.4
+    }
+   }
+  },
+  "wuhan": {
+   "name": "武汉",
+   "lat": 30.5928,
+   "lon": 114.3055,
+   "months": {
+    "1": {
+     "tmax": 9.3,
+     "tmin": 1.7,
+     "rain_days_ge01": 122,
+     "rain_days_ge1": 89,
+     "precip_avg": 1.8
+    },
+    "2": {
+     "tmax": 11.7,
+     "tmin": 3.4,
+     "rain_days_ge01": 139,
+     "rain_days_ge1": 97,
+     "precip_avg": 2.4
+    },
+    "3": {
+     "tmax": 17.7,
+     "tmin": 9.1,
+     "rain_days_ge01": 154,
+     "rain_days_ge1": 122,
+     "precip_avg": 3.6
+    },
+    "4": {
+     "tmax": 22.7,
+     "tmin": 14.1,
+     "rain_days_ge01": 159,
+     "rain_days_ge1": 115,
+     "precip_avg": 5.2
+    },
+    "5": {
+     "tmax": 26.6,
+     "tmin": 18.7,
+     "rain_days_ge01": 177,
+     "rain_days_ge1": 134,
+     "precip_avg": 5.9
+    },
+    "6": {
+     "tmax": 29.7,
+     "tmin": 23.0,
+     "rain_days_ge01": 209,
+     "rain_days_ge1": 153,
+     "precip_avg": 8.7
+    },
+    "7": {
+     "tmax": 32.2,
+     "tmin": 26.2,
+     "rain_days_ge01": 202,
+     "rain_days_ge1": 133,
+     "precip_avg": 7.5
+    },
+    "8": {
+     "tmax": 33.3,
+     "tmin": 26.5,
+     "rain_days_ge01": 185,
+     "rain_days_ge1": 102,
+     "precip_avg": 2.9
+    },
+    "9": {
+     "tmax": 29.6,
+     "tmin": 22.0,
+     "rain_days_ge01": 123,
+     "rain_days_ge1": 77,
+     "precip_avg": 2.4
+    },
+    "10": {
+     "tmax": 22.6,
+     "tmin": 15.2,
+     "rain_days_ge01": 130,
+     "rain_days_ge1": 88,
+     "precip_avg": 2.0
+    },
+    "11": {
+     "tmax": 17.3,
+     "tmin": 9.6,
+     "rain_days_ge01": 131,
+     "rain_days_ge1": 90,
+     "precip_avg": 1.8
+    },
+    "12": {
+     "tmax": 10.9,
+     "tmin": 3.1,
+     "rain_days_ge01": 77,
+     "rain_days_ge1": 55,
+     "precip_avg": 0.9
+    }
+   }
+  },
+  "yichang": {
+   "name": "宜昌",
+   "lat": 30.6919,
+   "lon": 111.2865,
+   "months": {
+    "1": {
+     "tmax": 9.6,
+     "tmin": 1.9,
+     "rain_days_ge01": 110,
+     "rain_days_ge1": 61,
+     "precip_avg": 1.1
+    },
+    "2": {
+     "tmax": 12.3,
+     "tmin": 3.1,
+     "rain_days_ge01": 104,
+     "rain_days_ge1": 67,
+     "precip_avg": 1.1
+    },
+    "3": {
+     "tmax": 17.9,
+     "tmin": 8.4,
+     "rain_days_ge01": 161,
+     "rain_days_ge1": 113,
+     "precip_avg": 2.5
+    },
+    "4": {
+     "tmax": 22.5,
+     "tmin": 13.1,
+     "rain_days_ge01": 161,
+     "rain_days_ge1": 116,
+     "precip_avg": 3.5
+    },
+    "5": {
+     "tmax": 26.2,
+     "tmin": 17.7,
+     "rain_days_ge01": 172,
+     "rain_days_ge1": 118,
+     "precip_avg": 3.5
+    },
+    "6": {
+     "tmax": 29.4,
+     "tmin": 21.8,
+     "rain_days_ge01": 184,
+     "rain_days_ge1": 153,
+     "precip_avg": 6.4
+    },
+    "7": {
+     "tmax": 31.8,
+     "tmin": 24.7,
+     "rain_days_ge01": 226,
+     "rain_days_ge1": 177,
+     "precip_avg": 8.6
+    },
+    "8": {
+     "tmax": 32.3,
+     "tmin": 24.8,
+     "rain_days_ge01": 199,
+     "rain_days_ge1": 128,
+     "precip_avg": 4.1
+    },
+    "9": {
+     "tmax": 28.2,
+     "tmin": 20.8,
+     "rain_days_ge01": 144,
+     "rain_days_ge1": 98,
+     "precip_avg": 2.9
+    },
+    "10": {
+     "tmax": 22.0,
+     "tmin": 14.4,
+     "rain_days_ge01": 142,
+     "rain_days_ge1": 94,
+     "precip_avg": 2.4
+    },
+    "11": {
+     "tmax": 17.0,
+     "tmin": 9.3,
+     "rain_days_ge01": 132,
+     "rain_days_ge1": 85,
+     "precip_avg": 1.7
+    },
+    "12": {
+     "tmax": 11.3,
+     "tmin": 3.2,
+     "rain_days_ge01": 74,
+     "rain_days_ge1": 45,
+     "precip_avg": 0.6
+    }
+   }
+  },
+  "changchun": {
+   "name": "长春",
+   "lat": 43.8171,
+   "lon": 125.3235,
+   "months": {
+    "1": {
+     "tmax": -8.3,
+     "tmin": -17.7,
+     "rain_days_ge01": 51,
+     "rain_days_ge1": 17,
+     "precip_avg": 0.2
+    },
+    "2": {
+     "tmax": -3.2,
+     "tmin": -13.7,
+     "rain_days_ge01": 55,
+     "rain_days_ge1": 22,
+     "precip_avg": 0.3
+    },
+    "3": {
+     "tmax": 6.6,
+     "tmin": -5.0,
+     "rain_days_ge01": 83,
+     "rain_days_ge1": 33,
+     "precip_avg": 0.4
+    },
+    "4": {
+     "tmax": 15.1,
+     "tmin": 2.3,
+     "rain_days_ge01": 96,
+     "rain_days_ge1": 53,
+     "precip_avg": 0.9
+    },
+    "5": {
+     "tmax": 21.7,
+     "tmin": 9.7,
+     "rain_days_ge01": 152,
+     "rain_days_ge1": 93,
+     "precip_avg": 2.4
+    },
+    "6": {
+     "tmax": 25.5,
+     "tmin": 15.5,
+     "rain_days_ge01": 196,
+     "rain_days_ge1": 145,
+     "precip_avg": 4.2
+    },
+    "7": {
+     "tmax": 28.4,
+     "tmin": 20.1,
+     "rain_days_ge01": 198,
+     "rain_days_ge1": 154,
+     "precip_avg": 6.0
+    },
+    "8": {
+     "tmax": 26.0,
+     "tmin": 18.4,
+     "rain_days_ge01": 212,
+     "rain_days_ge1": 154,
+     "precip_avg": 5.7
+    },
+    "9": {
+     "tmax": 21.6,
+     "tmin": 12.2,
+     "rain_days_ge01": 144,
+     "rain_days_ge1": 97,
+     "precip_avg": 2.6
+    },
+    "10": {
+     "tmax": 13.0,
+     "tmin": 3.1,
+     "rain_days_ge01": 97,
+     "rain_days_ge1": 54,
+     "precip_avg": 1.0
+    },
+    "11": {
+     "tmax": 2.0,
+     "tmin": -6.1,
+     "rain_days_ge01": 93,
+     "rain_days_ge1": 55,
+     "precip_avg": 1.0
+    },
+    "12": {
+     "tmax": -6.8,
+     "tmin": -14.9,
+     "rain_days_ge01": 49,
+     "rain_days_ge1": 22,
+     "precip_avg": 0.2
+    }
+   }
+  },
+  "shenyang": {
+   "name": "沈阳",
+   "lat": 41.8057,
+   "lon": 123.4315,
+   "months": {
+    "1": {
+     "tmax": -4.1,
+     "tmin": -13.9,
+     "rain_days_ge01": 39,
+     "rain_days_ge1": 16,
+     "precip_avg": 0.2
+    },
+    "2": {
+     "tmax": 0.4,
+     "tmin": -9.9,
+     "rain_days_ge01": 51,
+     "rain_days_ge1": 22,
+     "precip_avg": 0.4
+    },
+    "3": {
+     "tmax": 9.4,
+     "tmin": -2.7,
+     "rain_days_ge01": 65,
+     "rain_days_ge1": 36,
+     "precip_avg": 0.5
+    },
+    "4": {
+     "tmax": 17.4,
+     "tmin": 4.7,
+     "rain_days_ge01": 94,
+     "rain_days_ge1": 55,
+     "precip_avg": 1.2
+    },
+    "5": {
+     "tmax": 24.2,
+     "tmin": 11.6,
+     "rain_days_ge01": 118,
+     "rain_days_ge1": 75,
+     "precip_avg": 2.3
+    },
+    "6": {
+     "tmax": 27.9,
+     "tmin": 17.4,
+     "rain_days_ge01": 161,
+     "rain_days_ge1": 107,
+     "precip_avg": 3.4
+    },
+    "7": {
+     "tmax": 30.1,
+     "tmin": 21.6,
+     "rain_days_ge01": 190,
+     "rain_days_ge1": 135,
+     "precip_avg": 5.3
+    },
+    "8": {
+     "tmax": 28.0,
+     "tmin": 20.1,
+     "rain_days_ge01": 193,
+     "rain_days_ge1": 130,
+     "precip_avg": 6.2
+    },
+    "9": {
+     "tmax": 23.7,
+     "tmin": 14.0,
+     "rain_days_ge01": 127,
+     "rain_days_ge1": 92,
+     "precip_avg": 2.8
+    },
+    "10": {
+     "tmax": 15.6,
+     "tmin": 5.2,
+     "rain_days_ge01": 93,
+     "rain_days_ge1": 59,
+     "precip_avg": 1.5
+    },
+    "11": {
+     "tmax": 5.4,
+     "tmin": -3.4,
+     "rain_days_ge01": 95,
+     "rain_days_ge1": 58,
+     "precip_avg": 1.5
+    },
+    "12": {
+     "tmax": -2.6,
+     "tmin": -11.0,
+     "rain_days_ge01": 41,
+     "rain_days_ge1": 26,
+     "precip_avg": 0.2
+    }
+   }
+  },
+  "dalian": {
+   "name": "大连",
+   "lat": 38.914,
+   "lon": 121.6147,
+   "months": {
+    "1": {
+     "tmax": 0.7,
+     "tmin": -5.1,
+     "rain_days_ge01": 52,
+     "rain_days_ge1": 24,
+     "precip_avg": 0.3
+    },
+    "2": {
+     "tmax": 2.4,
+     "tmin": -3.6,
+     "rain_days_ge01": 40,
+     "rain_days_ge1": 23,
+     "precip_avg": 0.4
+    },
+    "3": {
+     "tmax": 8.3,
+     "tmin": 1.4,
+     "rain_days_ge01": 60,
+     "rain_days_ge1": 30,
+     "precip_avg": 0.6
+    },
+    "4": {
+     "tmax": 14.3,
+     "tmin": 7.3,
+     "rain_days_ge01": 73,
+     "rain_days_ge1": 43,
+     "precip_avg": 1.1
+    },
+    "5": {
+     "tmax": 19.6,
+     "tmin": 13.0,
+     "rain_days_ge01": 95,
+     "rain_days_ge1": 66,
+     "precip_avg": 2.1
+    },
+    "6": {
+     "tmax": 23.6,
+     "tmin": 18.2,
+     "rain_days_ge01": 117,
+     "rain_days_ge1": 84,
+     "precip_avg": 2.4
+    },
+    "7": {
+     "tmax": 26.7,
+     "tmin": 22.5,
+     "rain_days_ge01": 138,
+     "rain_days_ge1": 96,
+     "precip_avg": 4.2
+    },
+    "8": {
+     "tmax": 27.6,
+     "tmin": 23.1,
+     "rain_days_ge01": 177,
+     "rain_days_ge1": 115,
+     "precip_avg": 4.9
+    },
+    "9": {
+     "tmax": 24.2,
+     "tmin": 18.6,
+     "rain_days_ge01": 112,
+     "rain_days_ge1": 63,
+     "precip_avg": 2.1
+    },
+    "10": {
+     "tmax": 17.5,
+     "tmin": 11.3,
+     "rain_days_ge01": 81,
+     "rain_days_ge1": 43,
+     "precip_avg": 1.0
+    },
+    "11": {
+     "tmax": 10.2,
+     "tmin": 4.2,
+     "rain_days_ge01": 85,
+     "rain_days_ge1": 49,
+     "precip_avg": 1.3
+    },
+    "12": {
+     "tmax": 3.1,
+     "tmin": -2.7,
+     "rain_days_ge01": 56,
+     "rain_days_ge1": 26,
+     "precip_avg": 0.4
+    }
+   }
+  },
+  "yangzhou": {
+   "name": "扬州",
+   "lat": 32.3932,
+   "lon": 119.4142,
+   "months": {
+    "1": {
+     "tmax": 8.1,
+     "tmin": -0.4,
+     "rain_days_ge01": 110,
+     "rain_days_ge1": 80,
+     "precip_avg": 1.7
+    },
+    "2": {
+     "tmax": 10.4,
+     "tmin": 0.9,
+     "rain_days_ge01": 114,
+     "rain_days_ge1": 77,
+     "precip_avg": 1.8
+    },
+    "3": {
+     "tmax": 16.2,
+     "tmin": 5.9,
+     "rain_days_ge01": 129,
+     "rain_days_ge1": 76,
+     "precip_avg": 2.0
+    },
+    "4": {
+     "tmax": 21.3,
+     "tmin": 11.2,
+     "rain_days_ge01": 136,
+     "rain_days_ge1": 95,
+     "precip_avg": 2.9
+    },
+    "5": {
+     "tmax": 25.9,
+     "tmin": 16.3,
+     "rain_days_ge01": 139,
+     "rain_days_ge1": 90,
+     "precip_avg": 3.8
+    },
+    "6": {
+     "tmax": 29.3,
+     "tmin": 20.9,
+     "rain_days_ge01": 171,
+     "rain_days_ge1": 117,
+     "precip_avg": 6.8
+    },
+    "7": {
+     "tmax": 31.3,
+     "tmin": 24.9,
+     "rain_days_ge01": 230,
+     "rain_days_ge1": 169,
+     "precip_avg": 9.1
+    },
+    "8": {
+     "tmax": 31.8,
+     "tmin": 24.9,
+     "rain_days_ge01": 220,
+     "rain_days_ge1": 136,
+     "precip_avg": 4.3
+    },
+    "9": {
+     "tmax": 27.8,
+     "tmin": 20.2,
+     "rain_days_ge01": 164,
+     "rain_days_ge1": 104,
+     "precip_avg": 4.1
+    },
+    "10": {
+     "tmax": 22.1,
+     "tmin": 13.8,
+     "rain_days_ge01": 125,
+     "rain_days_ge1": 86,
+     "precip_avg": 2.6
+    },
+    "11": {
+     "tmax": 16.8,
+     "tmin": 8.3,
+     "rain_days_ge01": 112,
+     "rain_days_ge1": 75,
+     "precip_avg": 1.7
+    },
+    "12": {
+     "tmax": 9.8,
+     "tmin": 1.1,
+     "rain_days_ge01": 84,
+     "rain_days_ge1": 55,
+     "precip_avg": 1.0
+    }
+   }
+  },
+  "hangzhou": {
+   "name": "杭州",
+   "lat": 30.2741,
+   "lon": 120.1551,
+   "months": {
+    "1": {
+     "tmax": 9.9,
+     "tmin": 1.6,
+     "rain_days_ge01": 146,
+     "rain_days_ge1": 109,
+     "precip_avg": 2.7
+    },
+    "2": {
+     "tmax": 11.6,
+     "tmin": 2.9,
+     "rain_days_ge01": 144,
+     "rain_days_ge1": 108,
+     "precip_avg": 3.0
+    },
+    "3": {
+     "tmax": 17.1,
+     "tmin": 7.7,
+     "rain_days_ge01": 179,
+     "rain_days_ge1": 132,
+     "precip_avg": 3.5
+    },
+    "4": {
+     "tmax": 22.1,
+     "tmin": 12.5,
+     "rain_days_ge01": 167,
+     "rain_days_ge1": 125,
+     "precip_avg": 4.2
+    },
+    "5": {
+     "tmax": 26.2,
+     "tmin": 17.3,
+     "rain_days_ge01": 186,
+     "rain_days_ge1": 138,
+     "precip_avg": 5.7
+    },
+    "6": {
+     "tmax": 28.6,
+     "tmin": 21.6,
+     "rain_days_ge01": 227,
+     "rain_days_ge1": 183,
+     "precip_avg": 12.4
+    },
+    "7": {
+     "tmax": 32.8,
+     "tmin": 25.6,
+     "rain_days_ge01": 222,
+     "rain_days_ge1": 162,
+     "precip_avg": 6.0
+    },
+    "8": {
+     "tmax": 33.3,
+     "tmin": 25.6,
+     "rain_days_ge01": 216,
+     "rain_days_ge1": 153,
+     "precip_avg": 5.9
+    },
+    "9": {
+     "tmax": 28.3,
+     "tmin": 21.3,
+     "rain_days_ge01": 189,
+     "rain_days_ge1": 129,
+     "precip_avg": 4.2
+    },
+    "10": {
+     "tmax": 22.9,
+     "tmin": 15.2,
+     "rain_days_ge01": 142,
+     "rain_days_ge1": 87,
+     "precip_avg": 1.7
+    },
+    "11": {
+     "tmax": 18.1,
+     "tmin": 9.8,
+     "rain_days_ge01": 150,
+     "rain_days_ge1": 111,
+     "precip_avg": 2.9
+    },
+    "12": {
+     "tmax": 11.3,
+     "tmin": 2.9,
+     "rain_days_ge01": 113,
+     "rain_days_ge1": 79,
+     "precip_avg": 1.9
+    }
+   }
+  },
+  "shaoxing": {
+   "name": "绍兴",
+   "lat": 30.03,
+   "lon": 120.5802,
+   "months": {
+    "1": {
+     "tmax": 10.2,
+     "tmin": 2.0,
+     "rain_days_ge01": 143,
+     "rain_days_ge1": 110,
+     "precip_avg": 2.8
+    },
+    "2": {
+     "tmax": 11.8,
+     "tmin": 3.2,
+     "rain_days_ge01": 144,
+     "rain_days_ge1": 104,
+     "precip_avg": 3.1
+    },
+    "3": {
+     "tmax": 17.2,
+     "tmin": 7.7,
+     "rain_days_ge01": 193,
+     "rain_days_ge1": 140,
+     "precip_avg": 3.7
+    },
+    "4": {
+     "tmax": 22.3,
+     "tmin": 12.5,
+     "rain_days_ge01": 185,
+     "rain_days_ge1": 127,
+     "precip_avg": 4.6
+    },
+    "5": {
+     "tmax": 26.5,
+     "tmin": 17.3,
+     "rain_days_ge01": 179,
+     "rain_days_ge1": 135,
+     "precip_avg": 6.0
+    },
+    "6": {
+     "tmax": 28.9,
+     "tmin": 21.7,
+     "rain_days_ge01": 224,
+     "rain_days_ge1": 189,
+     "precip_avg": 12.4
+    },
+    "7": {
+     "tmax": 33.3,
+     "tmin": 25.8,
+     "rain_days_ge01": 223,
+     "rain_days_ge1": 157,
+     "precip_avg": 6.5
+    },
+    "8": {
+     "tmax": 33.7,
+     "tmin": 25.7,
+     "rain_days_ge01": 219,
+     "rain_days_ge1": 152,
+     "precip_avg": 6.0
+    },
+    "9": {
+     "tmax": 28.5,
+     "tmin": 21.5,
+     "rain_days_ge01": 209,
+     "rain_days_ge1": 137,
+     "precip_avg": 5.0
+    },
+    "10": {
+     "tmax": 23.1,
+     "tmin": 15.6,
+     "rain_days_ge01": 156,
+     "rain_days_ge1": 96,
+     "precip_avg": 2.3
+    },
+    "11": {
+     "tmax": 18.4,
+     "tmin": 10.3,
+     "rain_days_ge01": 149,
+     "rain_days_ge1": 113,
+     "precip_avg": 3.0
+    },
+    "12": {
+     "tmax": 11.5,
+     "tmin": 3.2,
+     "rain_days_ge01": 113,
+     "rain_days_ge1": 81,
+     "precip_avg": 1.9
+    }
+   }
+  },
+  "ningbo": {
+   "name": "宁波",
+   "lat": 29.8683,
+   "lon": 121.544,
+   "months": {
+    "1": {
+     "tmax": 10.7,
+     "tmin": 3.1,
+     "rain_days_ge01": 149,
+     "rain_days_ge1": 101,
+     "precip_avg": 2.5
+    },
+    "2": {
+     "tmax": 11.8,
+     "tmin": 4.0,
+     "rain_days_ge01": 150,
+     "rain_days_ge1": 106,
+     "precip_avg": 2.7
+    },
+    "3": {
+     "tmax": 16.6,
+     "tmin": 7.8,
+     "rain_days_ge01": 177,
+     "rain_days_ge1": 136,
+     "precip_avg": 3.5
+    },
+    "4": {
+     "tmax": 21.4,
+     "tmin": 12.4,
+     "rain_days_ge01": 176,
+     "rain_days_ge1": 118,
+     "precip_avg": 4.0
+    },
+    "5": {
+     "tmax": 25.3,
+     "tmin": 17.0,
+     "rain_days_ge01": 181,
+     "rain_days_ge1": 137,
+     "precip_avg": 5.5
+    },
+    "6": {
+     "tmax": 28.3,
+     "tmin": 21.6,
+     "rain_days_ge01": 226,
+     "rain_days_ge1": 187,
+     "precip_avg": 10.1
+    },
+    "7": {
+     "tmax": 32.5,
+     "tmin": 25.7,
+     "rain_days_ge01": 242,
+     "rain_days_ge1": 173,
+     "precip_avg": 6.8
+    },
+    "8": {
+     "tmax": 32.8,
+     "tmin": 25.8,
+     "rain_days_ge01": 233,
+     "rain_days_ge1": 155,
+     "precip_avg": 5.4
+    },
+    "9": {
+     "tmax": 28.3,
+     "tmin": 22.2,
+     "rain_days_ge01": 219,
+     "rain_days_ge1": 147,
+     "precip_avg": 5.9
+    },
+    "10": {
+     "tmax": 23.2,
+     "tmin": 17.0,
+     "rain_days_ge01": 182,
+     "rain_days_ge1": 105,
+     "precip_avg": 3.5
+    },
+    "11": {
+     "tmax": 18.6,
+     "tmin": 11.5,
+     "rain_days_ge01": 158,
+     "rain_days_ge1": 116,
+     "precip_avg": 3.4
+    },
+    "12": {
+     "tmax": 12.1,
+     "tmin": 4.6,
+     "rain_days_ge01": 110,
+     "rain_days_ge1": 80,
+     "precip_avg": 1.9
+    }
+   }
+  },
+  "huangshan": {
+   "name": "黄山",
+   "lat": 29.7152,
+   "lon": 118.3369,
+   "months": {
+    "1": {
+     "tmax": 10.5,
+     "tmin": 2.1,
+     "rain_days_ge01": 152,
+     "rain_days_ge1": 116,
+     "precip_avg": 2.8
+    },
+    "2": {
+     "tmax": 12.3,
+     "tmin": 3.6,
+     "rain_days_ge01": 153,
+     "rain_days_ge1": 120,
+     "precip_avg": 3.5
+    },
+    "3": {
+     "tmax": 17.6,
+     "tmin": 8.0,
+     "rain_days_ge01": 190,
+     "rain_days_ge1": 142,
+     "precip_avg": 4.8
+    },
+    "4": {
+     "tmax": 22.6,
+     "tmin": 12.6,
+     "rain_days_ge01": 170,
+     "rain_days_ge1": 140,
+     "precip_avg": 6.1
+    },
+    "5": {
+     "tmax": 26.4,
+     "tmin": 17.2,
+     "rain_days_ge01": 185,
+     "rain_days_ge1": 151,
+     "precip_avg": 7.3
+    },
+    "6": {
+     "tmax": 28.6,
+     "tmin": 21.2,
+     "rain_days_ge01": 232,
+     "rain_days_ge1": 193,
+     "precip_avg": 12.3
+    },
+    "7": {
+     "tmax": 32.3,
+     "tmin": 24.5,
+     "rain_days_ge01": 223,
+     "rain_days_ge1": 154,
+     "precip_avg": 6.4
+    },
+    "8": {
+     "tmax": 33.2,
+     "tmin": 24.7,
+     "rain_days_ge01": 209,
+     "rain_days_ge1": 120,
+     "precip_avg": 3.9
+    },
+    "9": {
+     "tmax": 29.4,
+     "tmin": 20.8,
+     "rain_days_ge01": 167,
+     "rain_days_ge1": 99,
+     "precip_avg": 3.0
+    },
+    "10": {
+     "tmax": 23.5,
+     "tmin": 15.0,
+     "rain_days_ge01": 124,
+     "rain_days_ge1": 85,
+     "precip_avg": 1.8
+    },
+    "11": {
+     "tmax": 18.4,
+     "tmin": 9.4,
+     "rain_days_ge01": 137,
+     "rain_days_ge1": 104,
+     "precip_avg": 2.6
+    },
+    "12": {
+     "tmax": 11.8,
+     "tmin": 2.9,
+     "rain_days_ge01": 113,
+     "rain_days_ge1": 83,
+     "precip_avg": 1.9
+    }
+   }
+  },
+  "xiamen": {
+   "name": "厦门",
+   "lat": 24.4798,
+   "lon": 118.0894,
+   "months": {
+    "1": {
+     "tmax": 18.5,
+     "tmin": 11.0,
+     "rain_days_ge01": 107,
+     "rain_days_ge1": 65,
+     "precip_avg": 1.8
+    },
+    "2": {
+     "tmax": 18.7,
+     "tmin": 11.2,
+     "rain_days_ge01": 120,
+     "rain_days_ge1": 79,
+     "precip_avg": 2.5
+    },
+    "3": {
+     "tmax": 21.3,
+     "tmin": 13.8,
+     "rain_days_ge01": 171,
+     "rain_days_ge1": 113,
+     "precip_avg": 2.8
+    },
+    "4": {
+     "tmax": 25.2,
+     "tmin": 17.9,
+     "rain_days_ge01": 175,
+     "rain_days_ge1": 112,
+     "precip_avg": 3.3
+    },
+    "5": {
+     "tmax": 27.9,
+     "tmin": 21.8,
+     "rain_days_ge01": 221,
+     "rain_days_ge1": 159,
+     "precip_avg": 5.3
+    },
+    "6": {
+     "tmax": 30.3,
+     "tmin": 25.3,
+     "rain_days_ge01": 264,
+     "rain_days_ge1": 203,
+     "precip_avg": 7.2
+    },
+    "7": {
+     "tmax": 32.8,
+     "tmin": 26.7,
+     "rain_days_ge01": 246,
+     "rain_days_ge1": 153,
+     "precip_avg": 4.8
+    },
+    "8": {
+     "tmax": 31.8,
+     "tmin": 26.3,
+     "rain_days_ge01": 262,
+     "rain_days_ge1": 194,
+     "precip_avg": 6.8
+    },
+    "9": {
+     "tmax": 31.3,
+     "tmin": 25.0,
+     "rain_days_ge01": 200,
+     "rain_days_ge1": 135,
+     "precip_avg": 4.9
+    },
+    "10": {
+     "tmax": 29.2,
+     "tmin": 22.0,
+     "rain_days_ge01": 108,
+     "rain_days_ge1": 54,
+     "precip_avg": 1.4
+    },
+    "11": {
+     "tmax": 25.4,
+     "tmin": 17.9,
+     "rain_days_ge01": 100,
+     "rain_days_ge1": 59,
+     "precip_avg": 1.7
+    },
+    "12": {
+     "tmax": 20.4,
+     "tmin": 12.8,
+     "rain_days_ge01": 85,
+     "rain_days_ge1": 50,
+     "precip_avg": 1.3
+    }
+   }
+  },
+  "changsha": {
+   "name": "长沙",
+   "lat": 28.2282,
+   "lon": 112.9388,
+   "months": {
+    "1": {
+     "tmax": 10.1,
+     "tmin": 3.2,
+     "rain_days_ge01": 158,
+     "rain_days_ge1": 110,
+     "precip_avg": 2.6
+    },
+    "2": {
+     "tmax": 12.5,
+     "tmin": 4.5,
+     "rain_days_ge01": 168,
+     "rain_days_ge1": 138,
+     "precip_avg": 3.6
+    },
+    "3": {
+     "tmax": 18.0,
+     "tmin": 9.9,
+     "rain_days_ge01": 214,
+     "rain_days_ge1": 174,
+     "precip_avg": 5.0
+    },
+    "4": {
+     "tmax": 22.8,
+     "tmin": 14.4,
+     "rain_days_ge01": 207,
+     "rain_days_ge1": 172,
+     "precip_avg": 6.6
+    },
+    "5": {
+     "tmax": 26.5,
+     "tmin": 18.8,
+     "rain_days_ge01": 219,
+     "rain_days_ge1": 175,
+     "precip_avg": 8.2
+    },
+    "6": {
+     "tmax": 29.7,
+     "tmin": 23.0,
+     "rain_days_ge01": 224,
+     "rain_days_ge1": 179,
+     "precip_avg": 9.7
+    },
+    "7": {
+     "tmax": 32.7,
+     "tmin": 26.0,
+     "rain_days_ge01": 190,
+     "rain_days_ge1": 130,
+     "precip_avg": 7.6
+    },
+    "8": {
+     "tmax": 33.3,
+     "tmin": 26.0,
+     "rain_days_ge01": 192,
+     "rain_days_ge1": 118,
+     "precip_avg": 3.0
+    },
+    "9": {
+     "tmax": 30.0,
+     "tmin": 22.2,
+     "rain_days_ge01": 146,
+     "rain_days_ge1": 85,
+     "precip_avg": 2.5
+    },
+    "10": {
+     "tmax": 23.1,
+     "tmin": 15.8,
+     "rain_days_ge01": 127,
+     "rain_days_ge1": 88,
+     "precip_avg": 2.1
+    },
+    "11": {
+     "tmax": 18.3,
+     "tmin": 10.5,
+     "rain_days_ge01": 139,
+     "rain_days_ge1": 98,
+     "precip_avg": 2.4
+    },
+    "12": {
+     "tmax": 12.0,
+     "tmin": 4.4,
+     "rain_days_ge01": 124,
+     "rain_days_ge1": 77,
+     "precip_avg": 1.4
+    }
+   }
+  },
+  "zhangjiajie": {
+   "name": "张家界",
+   "lat": 29.1171,
+   "lon": 110.4792,
+   "months": {
+    "1": {
+     "tmax": 9.8,
+     "tmin": 3.2,
+     "rain_days_ge01": 152,
+     "rain_days_ge1": 109,
+     "precip_avg": 2.5
+    },
+    "2": {
+     "tmax": 12.1,
+     "tmin": 4.4,
+     "rain_days_ge01": 166,
+     "rain_days_ge1": 122,
+     "precip_avg": 2.8
+    },
+    "3": {
+     "tmax": 17.6,
+     "tmin": 9.5,
+     "rain_days_ge01": 195,
+     "rain_days_ge1": 144,
+     "precip_avg": 4.5
+    },
+    "4": {
+     "tmax": 22.1,
+     "tmin": 13.9,
+     "rain_days_ge01": 201,
+     "rain_days_ge1": 150,
+     "precip_avg": 6.2
+    },
+    "5": {
+     "tmax": 25.8,
+     "tmin": 18.2,
+     "rain_days_ge01": 209,
+     "rain_days_ge1": 155,
+     "precip_avg": 6.3
+    },
+    "6": {
+     "tmax": 29.2,
+     "tmin": 22.0,
+     "rain_days_ge01": 226,
+     "rain_days_ge1": 177,
+     "precip_avg": 8.4
+    },
+    "7": {
+     "tmax": 31.9,
+     "tmin": 24.8,
+     "rain_days_ge01": 239,
+     "rain_days_ge1": 175,
+     "precip_avg": 6.7
+    },
+    "8": {
+     "tmax": 32.2,
+     "tmin": 25.0,
+     "rain_days_ge01": 228,
+     "rain_days_ge1": 145,
+     "precip_avg": 4.7
+    },
+    "9": {
+     "tmax": 28.7,
+     "tmin": 21.4,
+     "rain_days_ge01": 157,
+     "rain_days_ge1": 100,
+     "precip_avg": 3.4
+    },
+    "10": {
+     "tmax": 22.0,
+     "tmin": 15.3,
+     "rain_days_ge01": 147,
+     "rain_days_ge1": 99,
+     "precip_avg": 2.5
+    },
+    "11": {
+     "tmax": 17.2,
+     "tmin": 10.2,
+     "rain_days_ge01": 158,
+     "rain_days_ge1": 117,
+     "precip_avg": 2.4
+    },
+    "12": {
+     "tmax": 11.5,
+     "tmin": 4.4,
+     "rain_days_ge01": 105,
+     "rain_days_ge1": 66,
+     "precip_avg": 1.2
+    }
+   }
+  },
+  "yueyang": {
+   "name": "岳阳",
+   "lat": 29.357,
+   "lon": 113.129,
+   "months": {
+    "1": {
+     "tmax": 9.3,
+     "tmin": 2.5,
+     "rain_days_ge01": 144,
+     "rain_days_ge1": 108,
+     "precip_avg": 2.2
+    },
+    "2": {
+     "tmax": 11.8,
+     "tmin": 4.0,
+     "rain_days_ge01": 156,
+     "rain_days_ge1": 120,
+     "precip_avg": 3.2
+    },
+    "3": {
+     "tmax": 17.5,
+     "tmin": 9.4,
+     "rain_days_ge01": 191,
+     "rain_days_ge1": 144,
+     "precip_avg": 4.3
+    },
+    "4": {
+     "tmax": 22.3,
+     "tmin": 14.2,
+     "rain_days_ge01": 180,
+     "rain_days_ge1": 145,
+     "precip_avg": 6.9
+    },
+    "5": {
+     "tmax": 26.3,
+     "tmin": 18.7,
+     "rain_days_ge01": 186,
+     "rain_days_ge1": 144,
+     "precip_avg": 6.5
+    },
+    "6": {
+     "tmax": 29.4,
+     "tmin": 22.9,
+     "rain_days_ge01": 224,
+     "rain_days_ge1": 170,
+     "precip_avg": 9.1
+    },
+    "7": {
+     "tmax": 32.3,
+     "tmin": 26.1,
+     "rain_days_ge01": 194,
+     "rain_days_ge1": 139,
+     "precip_avg": 6.0
+    },
+    "8": {
+     "tmax": 33.1,
+     "tmin": 26.3,
+     "rain_days_ge01": 187,
+     "rain_days_ge1": 112,
+     "precip_avg": 3.2
+    },
+    "9": {
+     "tmax": 29.5,
+     "tmin": 22.2,
+     "rain_days_ge01": 134,
+     "rain_days_ge1": 74,
+     "precip_avg": 2.5
+    },
+    "10": {
+     "tmax": 22.5,
+     "tmin": 15.5,
+     "rain_days_ge01": 129,
+     "rain_days_ge1": 93,
+     "precip_avg": 2.1
+    },
+    "11": {
+     "tmax": 17.4,
+     "tmin": 10.1,
+     "rain_days_ge01": 129,
+     "rain_days_ge1": 87,
+     "precip_avg": 1.8
+    },
+    "12": {
+     "tmax": 11.1,
+     "tmin": 3.8,
+     "rain_days_ge01": 92,
+     "rain_days_ge1": 60,
+     "precip_avg": 1.1
+    }
+   }
+  },
+  "zhengzhou": {
+   "name": "郑州",
+   "lat": 34.7466,
+   "lon": 113.6254,
+   "months": {
+    "1": {
+     "tmax": 6.9,
+     "tmin": -2.5,
+     "rain_days_ge01": 60,
+     "rain_days_ge1": 33,
+     "precip_avg": 0.5
+    },
+    "2": {
+     "tmax": 10.8,
+     "tmin": -0.2,
+     "rain_days_ge01": 66,
+     "rain_days_ge1": 32,
+     "precip_avg": 0.6
+    },
+    "3": {
+     "tmax": 17.8,
+     "tmin": 6.0,
+     "rain_days_ge01": 70,
+     "rain_days_ge1": 41,
+     "precip_avg": 0.6
+    },
+    "4": {
+     "tmax": 22.8,
+     "tmin": 11.2,
+     "rain_days_ge01": 89,
+     "rain_days_ge1": 55,
+     "precip_avg": 1.3
+    },
+    "5": {
+     "tmax": 28.6,
+     "tmin": 16.9,
+     "rain_days_ge01": 85,
+     "rain_days_ge1": 50,
+     "precip_avg": 1.4
+    },
+    "6": {
+     "tmax": 32.6,
+     "tmin": 22.0,
+     "rain_days_ge01": 114,
+     "rain_days_ge1": 72,
+     "precip_avg": 2.7
+    },
+    "7": {
+     "tmax": 32.6,
+     "tmin": 24.0,
+     "rain_days_ge01": 194,
+     "rain_days_ge1": 124,
+     "precip_avg": 5.3
+    },
+    "8": {
+     "tmax": 31.0,
+     "tmin": 23.1,
+     "rain_days_ge01": 195,
+     "rain_days_ge1": 126,
+     "precip_avg": 4.5
+    },
+    "9": {
+     "tmax": 27.8,
+     "tmin": 18.8,
+     "rain_days_ge01": 122,
+     "rain_days_ge1": 80,
+     "precip_avg": 2.8
+    },
+    "10": {
+     "tmax": 20.9,
+     "tmin": 11.9,
+     "rain_days_ge01": 100,
+     "rain_days_ge1": 70,
+     "precip_avg": 1.6
+    },
+    "11": {
+     "tmax": 14.5,
+     "tmin": 5.7,
+     "rain_days_ge01": 85,
+     "rain_days_ge1": 48,
+     "precip_avg": 0.9
+    },
+    "12": {
+     "tmax": 8.4,
+     "tmin": -0.9,
+     "rain_days_ge01": 37,
+     "rain_days_ge1": 19,
+     "precip_avg": 0.4
+    }
+   }
+  },
+  "luoyang": {
+   "name": "洛阳",
+   "lat": 34.6197,
+   "lon": 112.454,
+   "months": {
+    "1": {
+     "tmax": 7.3,
+     "tmin": -3.1,
+     "rain_days_ge01": 58,
+     "rain_days_ge1": 34,
+     "precip_avg": 0.5
+    },
+    "2": {
+     "tmax": 11.2,
+     "tmin": -0.9,
+     "rain_days_ge01": 73,
+     "rain_days_ge1": 32,
+     "precip_avg": 0.5
+    },
+    "3": {
+     "tmax": 18.4,
+     "tmin": 5.2,
+     "rain_days_ge01": 83,
+     "rain_days_ge1": 31,
+     "precip_avg": 0.6
+    },
+    "4": {
+     "tmax": 23.3,
+     "tmin": 10.4,
+     "rain_days_ge01": 95,
+     "rain_days_ge1": 64,
+     "precip_avg": 1.4
+    },
+    "5": {
+     "tmax": 28.8,
+     "tmin": 16.0,
+     "rain_days_ge01": 92,
+     "rain_days_ge1": 58,
+     "precip_avg": 1.3
+    },
+    "6": {
+     "tmax": 33.0,
+     "tmin": 21.4,
+     "rain_days_ge01": 118,
+     "rain_days_ge1": 69,
+     "precip_avg": 2.3
+    },
+    "7": {
+     "tmax": 33.0,
+     "tmin": 23.5,
+     "rain_days_ge01": 189,
+     "rain_days_ge1": 125,
+     "precip_avg": 4.0
+    },
+    "8": {
+     "tmax": 31.5,
+     "tmin": 22.8,
+     "rain_days_ge01": 190,
+     "rain_days_ge1": 126,
+     "precip_avg": 4.0
+    },
+    "9": {
+     "tmax": 27.6,
+     "tmin": 18.2,
+     "rain_days_ge01": 134,
+     "rain_days_ge1": 87,
+     "precip_avg": 2.9
+    },
+    "10": {
+     "tmax": 20.9,
+     "tmin": 11.2,
+     "rain_days_ge01": 109,
+     "rain_days_ge1": 75,
+     "precip_avg": 1.8
+    },
+    "11": {
+     "tmax": 14.6,
+     "tmin": 5.0,
+     "rain_days_ge01": 86,
+     "rain_days_ge1": 49,
+     "precip_avg": 0.9
+    },
+    "12": {
+     "tmax": 8.9,
+     "tmin": -1.5,
+     "rain_days_ge01": 34,
+     "rain_days_ge1": 17,
+     "precip_avg": 0.3
+    }
+   }
+  },
+  "kaifeng": {
+   "name": "开封",
+   "lat": 34.7971,
+   "lon": 114.3076,
+   "months": {
+    "1": {
+     "tmax": 6.5,
+     "tmin": -3.0,
+     "rain_days_ge01": 58,
+     "rain_days_ge1": 30,
+     "precip_avg": 0.4
+    },
+    "2": {
+     "tmax": 10.4,
+     "tmin": -0.6,
+     "rain_days_ge01": 65,
+     "rain_days_ge1": 34,
+     "precip_avg": 0.6
+    },
+    "3": {
+     "tmax": 17.5,
+     "tmin": 5.6,
+     "rain_days_ge01": 74,
+     "rain_days_ge1": 38,
+     "precip_avg": 0.6
+    },
+    "4": {
+     "tmax": 22.4,
+     "tmin": 11.0,
+     "rain_days_ge01": 92,
+     "rain_days_ge1": 57,
+     "precip_avg": 1.2
+    },
+    "5": {
+     "tmax": 28.4,
+     "tmin": 16.7,
+     "rain_days_ge01": 84,
+     "rain_days_ge1": 53,
+     "precip_avg": 1.4
+    },
+    "6": {
+     "tmax": 32.4,
+     "tmin": 22.0,
+     "rain_days_ge01": 120,
+     "rain_days_ge1": 70,
+     "precip_avg": 2.6
+    },
+    "7": {
+     "tmax": 32.4,
+     "tmin": 24.1,
+     "rain_days_ge01": 183,
+     "rain_days_ge1": 116,
+     "precip_avg": 4.9
+    },
+    "8": {
+     "tmax": 30.9,
+     "tmin": 23.3,
+     "rain_days_ge01": 182,
+     "rain_days_ge1": 114,
+     "precip_avg": 4.8
+    },
+    "9": {
+     "tmax": 27.7,
+     "tmin": 18.7,
+     "rain_days_ge01": 117,
+     "rain_days_ge1": 73,
+     "precip_avg": 2.7
+    },
+    "10": {
+     "tmax": 20.9,
+     "tmin": 11.6,
+     "rain_days_ge01": 93,
+     "rain_days_ge1": 59,
+     "precip_avg": 1.4
+    },
+    "11": {
+     "tmax": 14.5,
+     "tmin": 5.4,
+     "rain_days_ge01": 75,
+     "rain_days_ge1": 51,
+     "precip_avg": 1.0
+    },
+    "12": {
+     "tmax": 8.0,
+     "tmin": -1.7,
+     "rain_days_ge01": 35,
+     "rain_days_ge1": 21,
+     "precip_avg": 0.3
+    }
+   }
+  },
+  "guangzhou": {
+   "name": "广州",
+   "lat": 23.1291,
+   "lon": 113.2644,
+   "months": {
+    "1": {
+     "tmax": 19.5,
+     "tmin": 11.3,
+     "rain_days_ge01": 137,
+     "rain_days_ge1": 71,
+     "precip_avg": 2.0
+    },
+    "2": {
+     "tmax": 20.7,
+     "tmin": 12.4,
+     "rain_days_ge01": 149,
+     "rain_days_ge1": 88,
+     "precip_avg": 2.6
+    },
+    "3": {
+     "tmax": 24.0,
+     "tmin": 16.4,
+     "rain_days_ge01": 236,
+     "rain_days_ge1": 152,
+     "precip_avg": 4.6
+    },
+    "4": {
+     "tmax": 27.1,
+     "tmin": 19.7,
+     "rain_days_ge01": 242,
+     "rain_days_ge1": 171,
+     "precip_avg": 8.5
+    },
+    "5": {
+     "tmax": 29.6,
+     "tmin": 23.3,
+     "rain_days_ge01": 273,
+     "rain_days_ge1": 225,
+     "precip_avg": 10.8
+    },
+    "6": {
+     "tmax": 31.1,
+     "tmin": 25.5,
+     "rain_days_ge01": 291,
+     "rain_days_ge1": 258,
+     "precip_avg": 13.4
+    },
+    "7": {
+     "tmax": 32.4,
+     "tmin": 26.1,
+     "rain_days_ge01": 275,
+     "rain_days_ge1": 225,
+     "precip_avg": 7.9
+    },
+    "8": {
+     "tmax": 31.5,
+     "tmin": 25.7,
+     "rain_days_ge01": 292,
+     "rain_days_ge1": 251,
+     "precip_avg": 11.6
+    },
+    "9": {
+     "tmax": 31.0,
+     "tmin": 24.7,
+     "rain_days_ge01": 246,
+     "rain_days_ge1": 196,
+     "precip_avg": 8.3
+    },
+    "10": {
+     "tmax": 28.2,
+     "tmin": 21.0,
+     "rain_days_ge01": 146,
+     "rain_days_ge1": 84,
+     "precip_avg": 3.4
+    },
+    "11": {
+     "tmax": 24.9,
+     "tmin": 17.4,
+     "rain_days_ge01": 125,
+     "rain_days_ge1": 65,
+     "precip_avg": 1.5
+    },
+    "12": {
+     "tmax": 19.9,
+     "tmin": 11.8,
+     "rain_days_ge01": 88,
+     "rain_days_ge1": 47,
+     "precip_avg": 1.1
+    }
+   }
+  },
+  "shenzhen": {
+   "name": "深圳",
+   "lat": 22.5431,
+   "lon": 114.0579,
+   "months": {
+    "1": {
+     "tmax": 20.0,
+     "tmin": 12.4,
+     "rain_days_ge01": 117,
+     "rain_days_ge1": 61,
+     "precip_avg": 1.4
+    },
+    "2": {
+     "tmax": 21.2,
+     "tmin": 13.5,
+     "rain_days_ge01": 135,
+     "rain_days_ge1": 69,
+     "precip_avg": 1.6
+    },
+    "3": {
+     "tmax": 23.9,
+     "tmin": 17.0,
+     "rain_days_ge01": 208,
+     "rain_days_ge1": 113,
+     "precip_avg": 3.0
+    },
+    "4": {
+     "tmax": 26.7,
+     "tmin": 20.1,
+     "rain_days_ge01": 216,
+     "rain_days_ge1": 141,
+     "precip_avg": 5.2
+    },
+    "5": {
+     "tmax": 28.8,
+     "tmin": 23.4,
+     "rain_days_ge01": 266,
+     "rain_days_ge1": 211,
+     "precip_avg": 9.0
+    },
+    "6": {
+     "tmax": 30.2,
+     "tmin": 25.6,
+     "rain_days_ge01": 296,
+     "rain_days_ge1": 248,
+     "precip_avg": 10.2
+    },
+    "7": {
+     "tmax": 31.2,
+     "tmin": 26.0,
+     "rain_days_ge01": 293,
+     "rain_days_ge1": 236,
+     "precip_avg": 6.5
+    },
+    "8": {
+     "tmax": 30.6,
+     "tmin": 25.6,
+     "rain_days_ge01": 292,
+     "rain_days_ge1": 254,
+     "precip_avg": 11.1
+    },
+    "9": {
+     "tmax": 30.4,
+     "tmin": 24.7,
+     "rain_days_ge01": 254,
+     "rain_days_ge1": 206,
+     "precip_avg": 7.8
+    },
+    "10": {
+     "tmax": 28.0,
+     "tmin": 21.5,
+     "rain_days_ge01": 152,
+     "rain_days_ge1": 94,
+     "precip_avg": 4.2
+    },
+    "11": {
+     "tmax": 25.4,
+     "tmin": 18.2,
+     "rain_days_ge01": 123,
+     "rain_days_ge1": 67,
+     "precip_avg": 2.1
+    },
+    "12": {
+     "tmax": 20.7,
+     "tmin": 12.9,
+     "rain_days_ge01": 82,
+     "rain_days_ge1": 36,
+     "precip_avg": 0.7
+    }
+   }
+  },
+  "guilin": {
+   "name": "桂林",
+   "lat": 25.2736,
+   "lon": 110.29,
+   "months": {
+    "1": {
+     "tmax": 13.1,
+     "tmin": 6.3,
+     "rain_days_ge01": 194,
+     "rain_days_ge1": 151,
+     "precip_avg": 4.1
+    },
+    "2": {
+     "tmax": 14.9,
+     "tmin": 7.3,
+     "rain_days_ge01": 185,
+     "rain_days_ge1": 155,
+     "precip_avg": 5.4
+    },
+    "3": {
+     "tmax": 19.5,
+     "tmin": 12.3,
+     "rain_days_ge01": 268,
+     "rain_days_ge1": 235,
+     "precip_avg": 9.7
+    },
+    "4": {
+     "tmax": 23.7,
+     "tmin": 16.1,
+     "rain_days_ge01": 241,
+     "rain_days_ge1": 217,
+     "precip_avg": 12.7
+    },
+    "5": {
+     "tmax": 27.0,
+     "tmin": 20.1,
+     "rain_days_ge01": 258,
+     "rain_days_ge1": 232,
+     "precip_avg": 13.1
+    },
+    "6": {
+     "tmax": 29.5,
+     "tmin": 23.3,
+     "rain_days_ge01": 276,
+     "rain_days_ge1": 249,
+     "precip_avg": 17.9
+    },
+    "7": {
+     "tmax": 31.3,
+     "tmin": 24.7,
+     "rain_days_ge01": 265,
+     "rain_days_ge1": 205,
+     "precip_avg": 9.4
+    },
+    "8": {
+     "tmax": 31.5,
+     "tmin": 24.6,
+     "rain_days_ge01": 260,
+     "rain_days_ge1": 191,
+     "precip_avg": 6.0
+    },
+    "9": {
+     "tmax": 30.5,
+     "tmin": 23.0,
+     "rain_days_ge01": 188,
+     "rain_days_ge1": 119,
+     "precip_avg": 3.1
+    },
+    "10": {
+     "tmax": 25.3,
+     "tmin": 17.7,
+     "rain_days_ge01": 125,
+     "rain_days_ge1": 81,
+     "precip_avg": 3.0
+    },
+    "11": {
+     "tmax": 20.5,
+     "tmin": 13.1,
+     "rain_days_ge01": 154,
+     "rain_days_ge1": 120,
+     "precip_avg": 5.5
+    },
+    "12": {
+     "tmax": 14.7,
+     "tmin": 7.1,
+     "rain_days_ge01": 122,
+     "rain_days_ge1": 95,
+     "precip_avg": 2.4
+    }
+   }
+  },
+  "yangshuo": {
+   "name": "阳朔",
+   "lat": 24.7785,
+   "lon": 110.4966,
+   "months": {
+    "1": {
+     "tmax": 14.8,
+     "tmin": 7.2,
+     "rain_days_ge01": 198,
+     "rain_days_ge1": 121,
+     "precip_avg": 2.7
+    },
+    "2": {
+     "tmax": 16.5,
+     "tmin": 8.2,
+     "rain_days_ge01": 170,
+     "rain_days_ge1": 122,
+     "precip_avg": 3.6
+    },
+    "3": {
+     "tmax": 21.0,
+     "tmin": 13.2,
+     "rain_days_ge01": 247,
+     "rain_days_ge1": 198,
+     "precip_avg": 5.6
+    },
+    "4": {
+     "tmax": 24.8,
+     "tmin": 16.9,
+     "rain_days_ge01": 241,
+     "rain_days_ge1": 198,
+     "precip_avg": 7.9
+    },
+    "5": {
+     "tmax": 28.0,
+     "tmin": 20.7,
+     "rain_days_ge01": 262,
+     "rain_days_ge1": 221,
+     "precip_avg": 8.5
+    },
+    "6": {
+     "tmax": 30.3,
+     "tmin": 23.7,
+     "rain_days_ge01": 280,
+     "rain_days_ge1": 231,
+     "precip_avg": 11.2
+    },
+    "7": {
+     "tmax": 32.0,
+     "tmin": 24.9,
+     "rain_days_ge01": 263,
+     "rain_days_ge1": 191,
+     "precip_avg": 6.5
+    },
+    "8": {
+     "tmax": 31.9,
+     "tmin": 24.7,
+     "rain_days_ge01": 274,
+     "rain_days_ge1": 207,
+     "precip_avg": 6.4
+    },
+    "9": {
+     "tmax": 31.1,
+     "tmin": 23.2,
+     "rain_days_ge01": 208,
+     "rain_days_ge1": 144,
+     "precip_avg": 3.3
+    },
+    "10": {
+     "tmax": 26.6,
+     "tmin": 17.9,
+     "rain_days_ge01": 127,
+     "rain_days_ge1": 86,
+     "precip_avg": 2.6
+    },
+    "11": {
+     "tmax": 21.8,
+     "tmin": 13.5,
+     "rain_days_ge01": 150,
+     "rain_days_ge1": 105,
+     "precip_avg": 3.3
+    },
+    "12": {
+     "tmax": 16.0,
+     "tmin": 7.5,
+     "rain_days_ge01": 129,
+     "rain_days_ge1": 100,
+     "precip_avg": 1.7
+    }
+   }
+  },
+  "beihai": {
+   "name": "北海",
+   "lat": 21.481,
+   "lon": 109.12,
+   "months": {
+    "1": {
+     "tmax": 19.6,
+     "tmin": 13.9,
+     "rain_days_ge01": 138,
+     "rain_days_ge1": 73,
+     "precip_avg": 1.7
+    },
+    "2": {
+     "tmax": 20.5,
+     "tmin": 14.9,
+     "rain_days_ge01": 124,
+     "rain_days_ge1": 69,
+     "precip_avg": 1.6
+    },
+    "3": {
+     "tmax": 24.1,
+     "tmin": 18.9,
+     "rain_days_ge01": 170,
+     "rain_days_ge1": 89,
+     "precip_avg": 1.6
+    },
+    "4": {
+     "tmax": 27.0,
+     "tmin": 22.1,
+     "rain_days_ge01": 168,
+     "rain_days_ge1": 102,
+     "precip_avg": 2.4
+    },
+    "5": {
+     "tmax": 29.6,
+     "tmin": 25.6,
+     "rain_days_ge01": 233,
+     "rain_days_ge1": 174,
+     "precip_avg": 5.0
+    },
+    "6": {
+     "tmax": 30.9,
+     "tmin": 27.7,
+     "rain_days_ge01": 265,
+     "rain_days_ge1": 202,
+     "precip_avg": 7.4
+    },
+    "7": {
+     "tmax": 31.0,
+     "tmin": 27.7,
+     "rain_days_ge01": 284,
+     "rain_days_ge1": 214,
+     "precip_avg": 9.1
+    },
+    "8": {
+     "tmax": 30.4,
+     "tmin": 27.2,
+     "rain_days_ge01": 292,
+     "rain_days_ge1": 248,
+     "precip_avg": 11.0
+    },
+    "9": {
+     "tmax": 30.1,
+     "tmin": 26.2,
+     "rain_days_ge01": 256,
+     "rain_days_ge1": 207,
+     "precip_avg": 6.6
+    },
+    "10": {
+     "tmax": 28.0,
+     "tmin": 22.7,
+     "rain_days_ge01": 168,
+     "rain_days_ge1": 117,
+     "precip_avg": 4.9
+    },
+    "11": {
+     "tmax": 25.4,
+     "tmin": 19.7,
+     "rain_days_ge01": 121,
+     "rain_days_ge1": 74,
+     "precip_avg": 1.5
+    },
+    "12": {
+     "tmax": 20.3,
+     "tmin": 14.4,
+     "rain_days_ge01": 104,
+     "rain_days_ge1": 55,
+     "precip_avg": 0.8
+    }
+   }
+  },
+  "sanya": {
+   "name": "三亚",
+   "lat": 18.2528,
+   "lon": 109.5119,
+   "months": {
+    "1": {
+     "tmax": 24.4,
+     "tmin": 19.0,
+     "rain_days_ge01": 106,
+     "rain_days_ge1": 41,
+     "precip_avg": 0.8
+    },
+    "2": {
+     "tmax": 25.0,
+     "tmin": 19.5,
+     "rain_days_ge01": 99,
+     "rain_days_ge1": 34,
+     "precip_avg": 0.5
+    },
+    "3": {
+     "tmax": 27.1,
+     "tmin": 22.1,
+     "rain_days_ge01": 149,
+     "rain_days_ge1": 55,
+     "precip_avg": 0.6
+    },
+    "4": {
+     "tmax": 29.1,
+     "tmin": 24.4,
+     "rain_days_ge01": 199,
+     "rain_days_ge1": 102,
+     "precip_avg": 1.2
+    },
+    "5": {
+     "tmax": 30.6,
+     "tmin": 26.4,
+     "rain_days_ge01": 261,
+     "rain_days_ge1": 181,
+     "precip_avg": 3.6
+    },
+    "6": {
+     "tmax": 30.9,
+     "tmin": 27.3,
+     "rain_days_ge01": 289,
+     "rain_days_ge1": 224,
+     "precip_avg": 6.3
+    },
+    "7": {
+     "tmax": 30.3,
+     "tmin": 26.8,
+     "rain_days_ge01": 287,
+     "rain_days_ge1": 239,
+     "precip_avg": 8.7
+    },
+    "8": {
+     "tmax": 30.4,
+     "tmin": 26.6,
+     "rain_days_ge01": 289,
+     "rain_days_ge1": 228,
+     "precip_avg": 6.7
+    },
+    "9": {
+     "tmax": 30.0,
+     "tmin": 25.8,
+     "rain_days_ge01": 278,
+     "rain_days_ge1": 217,
+     "precip_avg": 7.0
+    },
+    "10": {
+     "tmax": 28.8,
+     "tmin": 24.3,
+     "rain_days_ge01": 234,
+     "rain_days_ge1": 172,
+     "precip_avg": 7.5
+    },
+    "11": {
+     "tmax": 27.8,
+     "tmin": 22.7,
+     "rain_days_ge01": 136,
+     "rain_days_ge1": 63,
+     "precip_avg": 1.3
+    },
+    "12": {
+     "tmax": 25.3,
+     "tmin": 19.8,
+     "rain_days_ge01": 75,
+     "rain_days_ge1": 30,
+     "precip_avg": 0.7
+    }
+   }
+  },
+  "haikou": {
+   "name": "海口",
+   "lat": 20.044,
+   "lon": 110.1999,
+   "months": {
+    "1": {
+     "tmax": 21.3,
+     "tmin": 17.0,
+     "rain_days_ge01": 192,
+     "rain_days_ge1": 96,
+     "precip_avg": 1.5
+    },
+    "2": {
+     "tmax": 22.8,
+     "tmin": 17.6,
+     "rain_days_ge01": 156,
+     "rain_days_ge1": 71,
+     "precip_avg": 1.3
+    },
+    "3": {
+     "tmax": 26.8,
+     "tmin": 20.8,
+     "rain_days_ge01": 162,
+     "rain_days_ge1": 84,
+     "precip_avg": 1.2
+    },
+    "4": {
+     "tmax": 29.7,
+     "tmin": 23.3,
+     "rain_days_ge01": 194,
+     "rain_days_ge1": 125,
+     "precip_avg": 2.5
+    },
+    "5": {
+     "tmax": 31.4,
+     "tmin": 25.6,
+     "rain_days_ge01": 254,
+     "rain_days_ge1": 185,
+     "precip_avg": 5.0
+    },
+    "6": {
+     "tmax": 32.6,
+     "tmin": 26.9,
+     "rain_days_ge01": 248,
+     "rain_days_ge1": 179,
+     "precip_avg": 5.9
+    },
+    "7": {
+     "tmax": 32.0,
+     "tmin": 26.7,
+     "rain_days_ge01": 269,
+     "rain_days_ge1": 189,
+     "precip_avg": 6.4
+    },
+    "8": {
+     "tmax": 31.2,
+     "tmin": 26.4,
+     "rain_days_ge01": 271,
+     "rain_days_ge1": 215,
+     "precip_avg": 9.5
+    },
+    "9": {
+     "tmax": 30.1,
+     "tmin": 25.6,
+     "rain_days_ge01": 258,
+     "rain_days_ge1": 193,
+     "precip_avg": 6.5
+    },
+    "10": {
+     "tmax": 27.8,
+     "tmin": 23.9,
+     "rain_days_ge01": 237,
+     "rain_days_ge1": 181,
+     "precip_avg": 6.8
+    },
+    "11": {
+     "tmax": 25.7,
+     "tmin": 22.0,
+     "rain_days_ge01": 194,
+     "rain_days_ge1": 106,
+     "precip_avg": 2.3
+    },
+    "12": {
+     "tmax": 21.8,
+     "tmin": 18.4,
+     "rain_days_ge01": 166,
+     "rain_days_ge1": 66,
+     "precip_avg": 0.9
+    }
+   }
+  },
+  "chengdu": {
+   "name": "成都",
+   "lat": 30.5728,
+   "lon": 104.0668,
+   "months": {
+    "1": {
+     "tmax": 10.7,
+     "tmin": 3.7,
+     "rain_days_ge01": 138,
+     "rain_days_ge1": 46,
+     "precip_avg": 0.5
+    },
+    "2": {
+     "tmax": 13.1,
+     "tmin": 5.2,
+     "rain_days_ge01": 152,
+     "rain_days_ge1": 62,
+     "precip_avg": 0.6
+    },
+    "3": {
+     "tmax": 19.0,
+     "tmin": 10.3,
+     "rain_days_ge01": 211,
+     "rain_days_ge1": 110,
+     "precip_avg": 1.2
+    },
+    "4": {
+     "tmax": 23.7,
+     "tmin": 14.2,
+     "rain_days_ge01": 211,
+     "rain_days_ge1": 128,
+     "precip_avg": 2.8
+    },
+    "5": {
+     "tmax": 27.2,
+     "tmin": 17.9,
+     "rain_days_ge01": 205,
+     "rain_days_ge1": 135,
+     "precip_avg": 3.1
+    },
+    "6": {
+     "tmax": 29.9,
+     "tmin": 21.3,
+     "rain_days_ge01": 205,
+     "rain_days_ge1": 140,
+     "precip_avg": 3.8
+    },
+    "7": {
+     "tmax": 30.7,
+     "tmin": 22.9,
+     "rain_days_ge01": 250,
+     "rain_days_ge1": 202,
+     "precip_avg": 9.2
+    },
+    "8": {
+     "tmax": 31.0,
+     "tmin": 23.3,
+     "rain_days_ge01": 242,
+     "rain_days_ge1": 192,
+     "precip_avg": 8.7
+    },
+    "9": {
+     "tmax": 26.4,
+     "tmin": 19.8,
+     "rain_days_ge01": 238,
+     "rain_days_ge1": 163,
+     "precip_avg": 4.0
+    },
+    "10": {
+     "tmax": 21.0,
+     "tmin": 15.1,
+     "rain_days_ge01": 222,
+     "rain_days_ge1": 128,
+     "precip_avg": 1.7
+    },
+    "11": {
+     "tmax": 16.6,
+     "tmin": 10.1,
+     "rain_days_ge01": 155,
+     "rain_days_ge1": 54,
+     "precip_avg": 0.6
+    },
+    "12": {
+     "tmax": 11.3,
+     "tmin": 4.6,
+     "rain_days_ge01": 121,
+     "rain_days_ge1": 49,
+     "precip_avg": 0.5
+    }
+   }
+  },
+  "leshan": {
+   "name": "乐山",
+   "lat": 29.5521,
+   "lon": 103.7656,
+   "months": {
+    "1": {
+     "tmax": 11.0,
+     "tmin": 4.7,
+     "rain_days_ge01": 179,
+     "rain_days_ge1": 80,
+     "precip_avg": 1.0
+    },
+    "2": {
+     "tmax": 13.6,
+     "tmin": 6.3,
+     "rain_days_ge01": 175,
+     "rain_days_ge1": 94,
+     "precip_avg": 1.2
+    },
+    "3": {
+     "tmax": 19.4,
+     "tmin": 11.3,
+     "rain_days_ge01": 206,
+     "rain_days_ge1": 121,
+     "precip_avg": 1.8
+    },
+    "4": {
+     "tmax": 23.8,
+     "tmin": 14.9,
+     "rain_days_ge01": 209,
+     "rain_days_ge1": 151,
+     "precip_avg": 3.6
+    },
+    "5": {
+     "tmax": 27.2,
+     "tmin": 18.3,
+     "rain_days_ge01": 201,
+     "rain_days_ge1": 146,
+     "precip_avg": 3.6
+    },
+    "6": {
+     "tmax": 29.7,
+     "tmin": 21.7,
+     "rain_days_ge01": 212,
+     "rain_days_ge1": 147,
+     "precip_avg": 4.3
+    },
+    "7": {
+     "tmax": 31.3,
+     "tmin": 23.6,
+     "rain_days_ge01": 239,
+     "rain_days_ge1": 189,
+     "precip_avg": 8.4
+    },
+    "8": {
+     "tmax": 31.3,
+     "tmin": 23.8,
+     "rain_days_ge01": 228,
+     "rain_days_ge1": 189,
+     "precip_avg": 8.9
+    },
+    "9": {
+     "tmax": 26.9,
+     "tmin": 20.6,
+     "rain_days_ge01": 221,
+     "rain_days_ge1": 183,
+     "precip_avg": 5.5
+    },
+    "10": {
+     "tmax": 21.6,
+     "tmin": 16.1,
+     "rain_days_ge01": 235,
+     "rain_days_ge1": 163,
+     "precip_avg": 2.5
+    },
+    "11": {
+     "tmax": 17.3,
+     "tmin": 11.4,
+     "rain_days_ge01": 193,
+     "rain_days_ge1": 112,
+     "precip_avg": 1.7
+    },
+    "12": {
+     "tmax": 11.8,
+     "tmin": 5.9,
+     "rain_days_ge01": 175,
+     "rain_days_ge1": 87,
+     "precip_avg": 1.0
+    }
+   }
+  },
+  "emeishan": {
+   "name": "峨眉山",
+   "lat": 29.6012,
+   "lon": 103.4843,
+   "months": {
+    "1": {
+     "tmax": 10.4,
+     "tmin": 5.5,
+     "rain_days_ge01": 174,
+     "rain_days_ge1": 90,
+     "precip_avg": 1.1
+    },
+    "2": {
+     "tmax": 12.8,
+     "tmin": 6.9,
+     "rain_days_ge01": 179,
+     "rain_days_ge1": 79,
+     "precip_avg": 1.0
+    },
+    "3": {
+     "tmax": 18.4,
+     "tmin": 11.7,
+     "rain_days_ge01": 194,
+     "rain_days_ge1": 109,
+     "precip_avg": 1.7
+    },
+    "4": {
+     "tmax": 22.8,
+     "tmin": 15.3,
+     "rain_days_ge01": 205,
+     "rain_days_ge1": 145,
+     "precip_avg": 3.7
+    },
+    "5": {
+     "tmax": 26.2,
+     "tmin": 18.7,
+     "rain_days_ge01": 198,
+     "rain_days_ge1": 139,
+     "precip_avg": 3.6
+    },
+    "6": {
+     "tmax": 28.9,
+     "tmin": 22.0,
+     "rain_days_ge01": 206,
+     "rain_days_ge1": 149,
+     "precip_avg": 4.7
+    },
+    "7": {
+     "tmax": 30.7,
+     "tmin": 23.8,
+     "rain_days_ge01": 229,
+     "rain_days_ge1": 185,
+     "precip_avg": 7.6
+    },
+    "8": {
+     "tmax": 30.6,
+     "tmin": 24.0,
+     "rain_days_ge01": 241,
+     "rain_days_ge1": 194,
+     "precip_avg": 8.4
+    },
+    "9": {
+     "tmax": 26.3,
+     "tmin": 20.8,
+     "rain_days_ge01": 226,
+     "rain_days_ge1": 181,
+     "precip_avg": 5.6
+    },
+    "10": {
+     "tmax": 20.9,
+     "tmin": 16.3,
+     "rain_days_ge01": 233,
+     "rain_days_ge1": 152,
+     "precip_avg": 2.4
+    },
+    "11": {
+     "tmax": 16.6,
+     "tmin": 11.8,
+     "rain_days_ge01": 178,
+     "rain_days_ge1": 100,
+     "precip_avg": 1.4
+    },
+    "12": {
+     "tmax": 11.3,
+     "tmin": 6.6,
+     "rain_days_ge01": 180,
+     "rain_days_ge1": 83,
+     "precip_avg": 1.0
+    }
+   }
+  },
+  "jiuzhaigou": {
+   "name": "九寨沟",
+   "lat": 33.26,
+   "lon": 103.92,
+   "months": {
+    "1": {
+     "tmax": 1.1,
+     "tmin": -8.3,
+     "rain_days_ge01": 136,
+     "rain_days_ge1": 55,
+     "precip_avg": 0.5
+    },
+    "2": {
+     "tmax": 2.4,
+     "tmin": -7.3,
+     "rain_days_ge01": 164,
+     "rain_days_ge1": 79,
+     "precip_avg": 0.9
+    },
+    "3": {
+     "tmax": 7.6,
+     "tmin": -1.9,
+     "rain_days_ge01": 211,
+     "rain_days_ge1": 139,
+     "precip_avg": 2.1
+    },
+    "4": {
+     "tmax": 12.9,
+     "tmin": 3.1,
+     "rain_days_ge01": 252,
+     "rain_days_ge1": 185,
+     "precip_avg": 3.6
+    },
+    "5": {
+     "tmax": 16.6,
+     "tmin": 7.3,
+     "rain_days_ge01": 278,
+     "rain_days_ge1": 211,
+     "precip_avg": 4.6
+    },
+    "6": {
+     "tmax": 19.5,
+     "tmin": 11.8,
+     "rain_days_ge01": 282,
+     "rain_days_ge1": 233,
+     "precip_avg": 5.2
+    },
+    "7": {
+     "tmax": 21.9,
+     "tmin": 14.1,
+     "rain_days_ge01": 281,
+     "rain_days_ge1": 220,
+     "precip_avg": 5.7
+    },
+    "8": {
+     "tmax": 21.6,
+     "tmin": 14.5,
+     "rain_days_ge01": 283,
+     "rain_days_ge1": 223,
+     "precip_avg": 4.8
+    },
+    "9": {
+     "tmax": 17.8,
+     "tmin": 11.3,
+     "rain_days_ge01": 283,
+     "rain_days_ge1": 230,
+     "precip_avg": 4.8
+    },
+    "10": {
+     "tmax": 12.7,
+     "tmin": 5.8,
+     "rain_days_ge01": 272,
+     "rain_days_ge1": 207,
+     "precip_avg": 3.4
+    },
+    "11": {
+     "tmax": 8.9,
+     "tmin": -0.6,
+     "rain_days_ge01": 161,
+     "rain_days_ge1": 95,
+     "precip_avg": 1.3
+    },
+    "12": {
+     "tmax": 3.2,
+     "tmin": -6.9,
+     "rain_days_ge01": 105,
+     "rain_days_ge1": 50,
+     "precip_avg": 0.5
+    }
+   }
+  },
+  "guiyang": {
+   "name": "贵阳",
+   "lat": 26.647,
+   "lon": 106.6302,
+   "months": {
+    "1": {
+     "tmax": 8.5,
+     "tmin": 2.0,
+     "rain_days_ge01": 231,
+     "rain_days_ge1": 172,
+     "precip_avg": 2.9
+    },
+    "2": {
+     "tmax": 10.8,
+     "tmin": 3.1,
+     "rain_days_ge01": 209,
+     "rain_days_ge1": 150,
+     "precip_avg": 2.1
+    },
+    "3": {
+     "tmax": 15.8,
+     "tmin": 7.9,
+     "rain_days_ge01": 268,
+     "rain_days_ge1": 198,
+     "precip_avg": 3.7
+    },
+    "4": {
+     "tmax": 19.6,
+     "tmin": 11.5,
+     "rain_days_ge01": 249,
+     "rain_days_ge1": 197,
+     "precip_avg": 5.4
+    },
+    "5": {
+     "tmax": 22.3,
+     "tmin": 14.8,
+     "rain_days_ge01": 274,
+     "rain_days_ge1": 227,
+     "precip_avg": 7.1
+    },
+    "6": {
+     "tmax": 24.6,
+     "tmin": 17.9,
+     "rain_days_ge01": 265,
+     "rain_days_ge1": 224,
+     "precip_avg": 10.7
+    },
+    "7": {
+     "tmax": 26.3,
+     "tmin": 19.3,
+     "rain_days_ge01": 265,
+     "rain_days_ge1": 199,
+     "precip_avg": 5.9
+    },
+    "8": {
+     "tmax": 26.5,
+     "tmin": 19.1,
+     "rain_days_ge01": 272,
+     "rain_days_ge1": 201,
+     "precip_avg": 5.0
+    },
+    "9": {
+     "tmax": 23.9,
+     "tmin": 16.8,
+     "rain_days_ge01": 234,
+     "rain_days_ge1": 162,
+     "precip_avg": 4.9
+    },
+    "10": {
+     "tmax": 18.8,
+     "tmin": 12.1,
+     "rain_days_ge01": 222,
+     "rain_days_ge1": 161,
+     "precip_avg": 3.6
+    },
+    "11": {
+     "tmax": 15.0,
+     "tmin": 7.9,
+     "rain_days_ge01": 209,
+     "rain_days_ge1": 160,
+     "precip_avg": 2.7
+    },
+    "12": {
+     "tmax": 9.0,
+     "tmin": 2.5,
+     "rain_days_ge01": 191,
+     "rain_days_ge1": 124,
+     "precip_avg": 1.6
+    }
+   }
+  },
+  "anshun": {
+   "name": "安顺",
+   "lat": 26.2455,
+   "lon": 105.9476,
+   "months": {
+    "1": {
+     "tmax": 9.4,
+     "tmin": 2.8,
+     "rain_days_ge01": 234,
+     "rain_days_ge1": 155,
+     "precip_avg": 2.2
+    },
+    "2": {
+     "tmax": 11.7,
+     "tmin": 3.8,
+     "rain_days_ge01": 209,
+     "rain_days_ge1": 130,
+     "precip_avg": 1.6
+    },
+    "3": {
+     "tmax": 16.6,
+     "tmin": 8.3,
+     "rain_days_ge01": 257,
+     "rain_days_ge1": 178,
+     "precip_avg": 2.8
+    },
+    "4": {
+     "tmax": 20.7,
+     "tmin": 11.9,
+     "rain_days_ge01": 236,
+     "rain_days_ge1": 178,
+     "precip_avg": 3.9
+    },
+    "5": {
+     "tmax": 23.0,
+     "tmin": 14.9,
+     "rain_days_ge01": 265,
+     "rain_days_ge1": 207,
+     "precip_avg": 6.9
+    },
+    "6": {
+     "tmax": 24.8,
+     "tmin": 17.7,
+     "rain_days_ge01": 271,
+     "rain_days_ge1": 240,
+     "precip_avg": 11.3
+    },
+    "7": {
+     "tmax": 25.9,
+     "tmin": 18.9,
+     "rain_days_ge01": 269,
+     "rain_days_ge1": 218,
+     "precip_avg": 6.5
+    },
+    "8": {
+     "tmax": 25.9,
+     "tmin": 18.6,
+     "rain_days_ge01": 273,
+     "rain_days_ge1": 214,
+     "precip_avg": 6.1
+    },
+    "9": {
+     "tmax": 23.7,
+     "tmin": 16.6,
+     "rain_days_ge01": 250,
+     "rain_days_ge1": 171,
+     "precip_avg": 5.5
+    },
+    "10": {
+     "tmax": 19.1,
+     "tmin": 12.3,
+     "rain_days_ge01": 225,
+     "rain_days_ge1": 155,
+     "precip_avg": 3.4
+    },
+    "11": {
+     "tmax": 15.6,
+     "tmin": 8.4,
+     "rain_days_ge01": 204,
+     "rain_days_ge1": 144,
+     "precip_avg": 2.1
+    },
+    "12": {
+     "tmax": 9.6,
+     "tmin": 3.1,
+     "rain_days_ge01": 198,
+     "rain_days_ge1": 123,
+     "precip_avg": 1.3
+    }
+   }
+  },
+  "kunming": {
+   "name": "昆明",
+   "lat": 24.8801,
+   "lon": 102.8329,
+   "months": {
+    "1": {
+     "tmax": 14.2,
+     "tmin": 5.4,
+     "rain_days_ge01": 127,
+     "rain_days_ge1": 70,
+     "precip_avg": 1.6
+    },
+    "2": {
+     "tmax": 16.7,
+     "tmin": 7.0,
+     "rain_days_ge01": 104,
+     "rain_days_ge1": 50,
+     "precip_avg": 0.8
+    },
+    "3": {
+     "tmax": 21.6,
+     "tmin": 10.8,
+     "rain_days_ge01": 132,
+     "rain_days_ge1": 55,
+     "precip_avg": 0.9
+    },
+    "4": {
+     "tmax": 23.5,
+     "tmin": 13.2,
+     "rain_days_ge01": 154,
+     "rain_days_ge1": 90,
+     "precip_avg": 1.9
+    },
+    "5": {
+     "tmax": 25.1,
+     "tmin": 15.5,
+     "rain_days_ge01": 210,
+     "rain_days_ge1": 127,
+     "precip_avg": 3.2
+    },
+    "6": {
+     "tmax": 24.5,
+     "tmin": 17.0,
+     "rain_days_ge01": 279,
+     "rain_days_ge1": 243,
+     "precip_avg": 8.1
+    },
+    "7": {
+     "tmax": 23.8,
+     "tmin": 17.0,
+     "rain_days_ge01": 294,
+     "rain_days_ge1": 247,
+     "precip_avg": 6.8
+    },
+    "8": {
+     "tmax": 23.7,
+     "tmin": 16.7,
+     "rain_days_ge01": 297,
+     "rain_days_ge1": 257,
+     "precip_avg": 7.6
+    },
+    "9": {
+     "tmax": 22.4,
+     "tmin": 15.5,
+     "rain_days_ge01": 272,
+     "rain_days_ge1": 212,
+     "precip_avg": 4.9
+    },
+    "10": {
+     "tmax": 19.7,
+     "tmin": 12.8,
+     "rain_days_ge01": 245,
+     "rain_days_ge1": 162,
+     "precip_avg": 3.2
+    },
+    "11": {
+     "tmax": 17.8,
+     "tmin": 9.6,
+     "rain_days_ge01": 120,
+     "rain_days_ge1": 61,
+     "precip_avg": 0.9
+    },
+    "12": {
+     "tmax": 14.9,
+     "tmin": 6.5,
+     "rain_days_ge01": 135,
+     "rain_days_ge1": 53,
+     "precip_avg": 0.7
+    }
+   }
+  },
+  "dali": {
+   "name": "大理",
+   "lat": 25.6065,
+   "lon": 100.2676,
+   "months": {
+    "1": {
+     "tmax": 14.5,
+     "tmin": 4.2,
+     "rain_days_ge01": 73,
+     "rain_days_ge1": 48,
+     "precip_avg": 1.0
+    },
+    "2": {
+     "tmax": 16.7,
+     "tmin": 5.2,
+     "rain_days_ge01": 79,
+     "rain_days_ge1": 44,
+     "precip_avg": 0.8
+    },
+    "3": {
+     "tmax": 20.9,
+     "tmin": 7.9,
+     "rain_days_ge01": 92,
+     "rain_days_ge1": 34,
+     "precip_avg": 0.5
+    },
+    "4": {
+     "tmax": 23.0,
+     "tmin": 10.7,
+     "rain_days_ge01": 144,
+     "rain_days_ge1": 66,
+     "precip_avg": 1.2
+    },
+    "5": {
+     "tmax": 25.4,
+     "tmin": 14.0,
+     "rain_days_ge01": 166,
+     "rain_days_ge1": 74,
+     "precip_avg": 1.7
+    },
+    "6": {
+     "tmax": 25.7,
+     "tmin": 16.9,
+     "rain_days_ge01": 272,
+     "rain_days_ge1": 176,
+     "precip_avg": 3.7
+    },
+    "7": {
+     "tmax": 24.2,
+     "tmin": 17.2,
+     "rain_days_ge01": 292,
+     "rain_days_ge1": 236,
+     "precip_avg": 7.7
+    },
+    "8": {
+     "tmax": 24.0,
+     "tmin": 17.0,
+     "rain_days_ge01": 293,
+     "rain_days_ge1": 257,
+     "precip_avg": 9.8
+    },
+    "9": {
+     "tmax": 23.2,
+     "tmin": 16.2,
+     "rain_days_ge01": 280,
+     "rain_days_ge1": 195,
+     "precip_avg": 5.9
+    },
+    "10": {
+     "tmax": 20.9,
+     "tmin": 13.6,
+     "rain_days_ge01": 228,
+     "rain_days_ge1": 127,
+     "precip_avg": 2.5
+    },
+    "11": {
+     "tmax": 18.3,
+     "tmin": 9.0,
+     "rain_days_ge01": 70,
+     "rain_days_ge1": 30,
+     "precip_avg": 0.7
+    },
+    "12": {
+     "tmax": 15.5,
+     "tmin": 6.0,
+     "rain_days_ge01": 73,
+     "rain_days_ge1": 24,
+     "precip_avg": 0.4
+    }
+   }
+  },
+  "lijiang": {
+   "name": "丽江",
+   "lat": 26.8721,
+   "lon": 100.2299,
+   "months": {
+    "1": {
+     "tmax": 12.2,
+     "tmin": -1.6,
+     "rain_days_ge01": 87,
+     "rain_days_ge1": 38,
+     "precip_avg": 0.6
+    },
+    "2": {
+     "tmax": 13.9,
+     "tmin": -0.7,
+     "rain_days_ge01": 112,
+     "rain_days_ge1": 54,
+     "precip_avg": 0.9
+    },
+    "3": {
+     "tmax": 17.7,
+     "tmin": 2.8,
+     "rain_days_ge01": 154,
+     "rain_days_ge1": 63,
+     "precip_avg": 0.8
+    },
+    "4": {
+     "tmax": 19.9,
+     "tmin": 5.9,
+     "rain_days_ge01": 192,
+     "rain_days_ge1": 82,
+     "precip_avg": 1.6
+    },
+    "5": {
+     "tmax": 22.3,
+     "tmin": 9.5,
+     "rain_days_ge01": 203,
+     "rain_days_ge1": 119,
+     "precip_avg": 3.3
+    },
+    "6": {
+     "tmax": 23.3,
+     "tmin": 13.0,
+     "rain_days_ge01": 264,
+     "rain_days_ge1": 213,
+     "precip_avg": 7.7
+    },
+    "7": {
+     "tmax": 21.7,
+     "tmin": 13.3,
+     "rain_days_ge01": 300,
+     "rain_days_ge1": 261,
+     "precip_avg": 9.5
+    },
+    "8": {
+     "tmax": 21.6,
+     "tmin": 13.1,
+     "rain_days_ge01": 300,
+     "rain_days_ge1": 249,
+     "precip_avg": 8.1
+    },
+    "9": {
+     "tmax": 20.3,
+     "tmin": 12.0,
+     "rain_days_ge01": 285,
+     "rain_days_ge1": 248,
+     "precip_avg": 8.7
+    },
+    "10": {
+     "tmax": 18.1,
+     "tmin": 8.7,
+     "rain_days_ge01": 231,
+     "rain_days_ge1": 177,
+     "precip_avg": 4.5
+    },
+    "11": {
+     "tmax": 15.9,
+     "tmin": 3.0,
+     "rain_days_ge01": 72,
+     "rain_days_ge1": 37,
+     "precip_avg": 1.0
+    },
+    "12": {
+     "tmax": 13.6,
+     "tmin": -0.3,
+     "rain_days_ge01": 57,
+     "rain_days_ge1": 24,
+     "precip_avg": 0.3
+    }
+   }
+  },
+  "jinghong": {
+   "name": "景洪",
+   "lat": 22.0105,
+   "lon": 100.7974,
+   "months": {
+    "1": {
+     "tmax": 23.9,
+     "tmin": 12.2,
+     "rain_days_ge01": 114,
+     "rain_days_ge1": 67,
+     "precip_avg": 1.6
+    },
+    "2": {
+     "tmax": 27.3,
+     "tmin": 12.6,
+     "rain_days_ge01": 73,
+     "rain_days_ge1": 32,
+     "precip_avg": 0.9
+    },
+    "3": {
+     "tmax": 31.5,
+     "tmin": 15.9,
+     "rain_days_ge01": 79,
+     "rain_days_ge1": 41,
+     "precip_avg": 0.9
+    },
+    "4": {
+     "tmax": 32.5,
+     "tmin": 18.8,
+     "rain_days_ge01": 119,
+     "rain_days_ge1": 75,
+     "precip_avg": 2.2
+    },
+    "5": {
+     "tmax": 33.1,
+     "tmin": 21.5,
+     "rain_days_ge01": 212,
+     "rain_days_ge1": 135,
+     "precip_avg": 4.4
+    },
+    "6": {
+     "tmax": 31.2,
+     "tmin": 23.0,
+     "rain_days_ge01": 289,
+     "rain_days_ge1": 251,
+     "precip_avg": 7.6
+    },
+    "7": {
+     "tmax": 30.5,
+     "tmin": 22.9,
+     "rain_days_ge01": 300,
+     "rain_days_ge1": 247,
+     "precip_avg": 10.7
+    },
+    "8": {
+     "tmax": 29.8,
+     "tmin": 22.7,
+     "rain_days_ge01": 296,
+     "rain_days_ge1": 272,
+     "precip_avg": 12.3
+    },
+    "9": {
+     "tmax": 30.0,
+     "tmin": 22.0,
+     "rain_days_ge01": 271,
+     "rain_days_ge1": 218,
+     "precip_avg": 8.8
+    },
+    "10": {
+     "tmax": 28.4,
+     "tmin": 20.3,
+     "rain_days_ge01": 259,
+     "rain_days_ge1": 183,
+     "precip_avg": 6.5
+    },
+    "11": {
+     "tmax": 26.6,
+     "tmin": 17.0,
+     "rain_days_ge01": 151,
+     "rain_days_ge1": 85,
+     "precip_avg": 2.5
+    },
+    "12": {
+     "tmax": 24.0,
+     "tmin": 13.8,
+     "rain_days_ge01": 130,
+     "rain_days_ge1": 73,
+     "precip_avg": 1.4
+    }
+   }
+  },
+  "shangrila": {
+   "name": "香格里拉",
+   "lat": 27.831,
+   "lon": 99.7088,
+   "months": {
+    "1": {
+     "tmax": 3.2,
+     "tmin": -8.6,
+     "rain_days_ge01": 98,
+     "rain_days_ge1": 53,
+     "precip_avg": 0.8
+    },
+    "2": {
+     "tmax": 4.4,
+     "tmin": -6.1,
+     "rain_days_ge01": 126,
+     "rain_days_ge1": 72,
+     "precip_avg": 1.2
+    },
+    "3": {
+     "tmax": 8.0,
+     "tmin": -2.7,
+     "rain_days_ge01": 190,
+     "rain_days_ge1": 102,
+     "precip_avg": 1.3
+    },
+    "4": {
+     "tmax": 11.4,
+     "tmin": 1.0,
+     "rain_days_ge01": 238,
+     "rain_days_ge1": 144,
+     "precip_avg": 2.2
+    },
+    "5": {
+     "tmax": 15.0,
+     "tmin": 5.0,
+     "rain_days_ge01": 260,
+     "rain_days_ge1": 161,
+     "precip_avg": 2.9
+    },
+    "6": {
+     "tmax": 18.1,
+     "tmin": 9.5,
+     "rain_days_ge01": 291,
+     "rain_days_ge1": 216,
+     "precip_avg": 4.1
+    },
+    "7": {
+     "tmax": 17.9,
+     "tmin": 10.5,
+     "rain_days_ge01": 309,
+     "rain_days_ge1": 282,
+     "precip_avg": 6.3
+    },
+    "8": {
+     "tmax": 18.2,
+     "tmin": 10.3,
+     "rain_days_ge01": 303,
+     "rain_days_ge1": 246,
+     "precip_avg": 5.4
+    },
+    "9": {
+     "tmax": 16.7,
+     "tmin": 9.0,
+     "rain_days_ge01": 288,
+     "rain_days_ge1": 222,
+     "precip_avg": 3.5
+    },
+    "10": {
+     "tmax": 13.6,
+     "tmin": 4.5,
+     "rain_days_ge01": 206,
+     "rain_days_ge1": 109,
+     "precip_avg": 1.8
+    },
+    "11": {
+     "tmax": 9.5,
+     "tmin": -1.8,
+     "rain_days_ge01": 72,
+     "rain_days_ge1": 26,
+     "precip_avg": 0.6
+    },
+    "12": {
+     "tmax": 6.5,
+     "tmin": -5.0,
+     "rain_days_ge01": 56,
+     "rain_days_ge1": 21,
+     "precip_avg": 0.3
+    }
+   }
+  },
+  "lhasa": {
+   "name": "拉萨",
+   "lat": 29.645,
+   "lon": 91.1409,
+   "months": {
+    "1": {
+     "tmax": 4.8,
+     "tmin": -6.9,
+     "rain_days_ge01": 48,
+     "rain_days_ge1": 10,
+     "precip_avg": 0.1
+    },
+    "2": {
+     "tmax": 7.5,
+     "tmin": -4.1,
+     "rain_days_ge01": 65,
+     "rain_days_ge1": 16,
+     "precip_avg": 0.2
+    },
+    "3": {
+     "tmax": 11.0,
+     "tmin": -1.5,
+     "rain_days_ge01": 125,
+     "rain_days_ge1": 36,
+     "precip_avg": 0.4
+    },
+    "4": {
+     "tmax": 14.3,
+     "tmin": 1.3,
+     "rain_days_ge01": 195,
+     "rain_days_ge1": 83,
+     "precip_avg": 1.0
+    },
+    "5": {
+     "tmax": 17.8,
+     "tmin": 5.1,
+     "rain_days_ge01": 239,
+     "rain_days_ge1": 135,
+     "precip_avg": 2.3
+    },
+    "6": {
+     "tmax": 22.2,
+     "tmin": 10.2,
+     "rain_days_ge01": 243,
+     "rain_days_ge1": 160,
+     "precip_avg": 2.5
+    },
+    "7": {
+     "tmax": 21.0,
+     "tmin": 11.5,
+     "rain_days_ge01": 282,
+     "rain_days_ge1": 226,
+     "precip_avg": 5.5
+    },
+    "8": {
+     "tmax": 20.4,
+     "tmin": 11.1,
+     "rain_days_ge01": 291,
+     "rain_days_ge1": 235,
+     "precip_avg": 5.1
+    },
+    "9": {
+     "tmax": 19.5,
+     "tmin": 9.4,
+     "rain_days_ge01": 237,
+     "rain_days_ge1": 157,
+     "precip_avg": 2.4
+    },
+    "10": {
+     "tmax": 15.9,
+     "tmin": 4.5,
+     "rain_days_ge01": 142,
+     "rain_days_ge1": 52,
+     "precip_avg": 0.6
+    },
+    "11": {
+     "tmax": 11.1,
+     "tmin": -0.4,
+     "rain_days_ge01": 39,
+     "rain_days_ge1": 8,
+     "precip_avg": 0.1
+    },
+    "12": {
+     "tmax": 7.8,
+     "tmin": -3.4,
+     "rain_days_ge01": 35,
+     "rain_days_ge1": 6,
+     "precip_avg": 0.1
+    }
+   }
+  },
+  "nyingchi": {
+   "name": "林芝",
+   "lat": 29.6488,
+   "lon": 94.3615,
+   "months": {
+    "1": {
+     "tmax": 1.2,
+     "tmin": -7.3,
+     "rain_days_ge01": 209,
+     "rain_days_ge1": 178,
+     "precip_avg": 4.5
+    },
+    "2": {
+     "tmax": 2.6,
+     "tmin": -5.0,
+     "rain_days_ge01": 223,
+     "rain_days_ge1": 186,
+     "precip_avg": 7.1
+    },
+    "3": {
+     "tmax": 6.1,
+     "tmin": -0.6,
+     "rain_days_ge01": 258,
+     "rain_days_ge1": 223,
+     "precip_avg": 9.4
+    },
+    "4": {
+     "tmax": 9.1,
+     "tmin": 3.3,
+     "rain_days_ge01": 258,
+     "rain_days_ge1": 224,
+     "precip_avg": 9.1
+    },
+    "5": {
+     "tmax": 13.3,
+     "tmin": 6.6,
+     "rain_days_ge01": 266,
+     "rain_days_ge1": 240,
+     "precip_avg": 8.2
+    },
+    "6": {
+     "tmax": 19.0,
+     "tmin": 12.2,
+     "rain_days_ge01": 294,
+     "rain_days_ge1": 272,
+     "precip_avg": 8.6
+    },
+    "7": {
+     "tmax": 20.2,
+     "tmin": 13.5,
+     "rain_days_ge01": 300,
+     "rain_days_ge1": 250,
+     "precip_avg": 6.6
+    },
+    "8": {
+     "tmax": 20.9,
+     "tmin": 13.3,
+     "rain_days_ge01": 284,
+     "rain_days_ge1": 189,
+     "precip_avg": 4.2
+    },
+    "9": {
+     "tmax": 18.7,
+     "tmin": 11.9,
+     "rain_days_ge01": 276,
+     "rain_days_ge1": 224,
+     "precip_avg": 6.1
+    },
+    "10": {
+     "tmax": 13.4,
+     "tmin": 6.8,
+     "rain_days_ge01": 275,
+     "rain_days_ge1": 245,
+     "precip_avg": 8.7
+    },
+    "11": {
+     "tmax": 7.7,
+     "tmin": -0.6,
+     "rain_days_ge01": 204,
+     "rain_days_ge1": 167,
+     "precip_avg": 5.4
+    },
+    "12": {
+     "tmax": 4.3,
+     "tmin": -5.1,
+     "rain_days_ge01": 199,
+     "rain_days_ge1": 159,
+     "precip_avg": 4.2
+    }
+   }
+  },
+  "xian": {
+   "name": "西安",
+   "lat": 34.3416,
+   "lon": 108.9398,
+   "months": {
+    "1": {
+     "tmax": 6.3,
+     "tmin": -3.2,
+     "rain_days_ge01": 61,
+     "rain_days_ge1": 33,
+     "precip_avg": 0.3
+    },
+    "2": {
+     "tmax": 10.3,
+     "tmin": -0.8,
+     "rain_days_ge01": 84,
+     "rain_days_ge1": 40,
+     "precip_avg": 0.6
+    },
+    "3": {
+     "tmax": 17.8,
+     "tmin": 5.6,
+     "rain_days_ge01": 94,
+     "rain_days_ge1": 42,
+     "precip_avg": 0.8
+    },
+    "4": {
+     "tmax": 23.0,
+     "tmin": 10.7,
+     "rain_days_ge01": 113,
+     "rain_days_ge1": 82,
+     "precip_avg": 1.8
+    },
+    "5": {
+     "tmax": 27.7,
+     "tmin": 15.3,
+     "rain_days_ge01": 114,
+     "rain_days_ge1": 70,
+     "precip_avg": 1.7
+    },
+    "6": {
+     "tmax": 31.6,
+     "tmin": 20.2,
+     "rain_days_ge01": 118,
+     "rain_days_ge1": 84,
+     "precip_avg": 3.2
+    },
+    "7": {
+     "tmax": 33.0,
+     "tmin": 22.8,
+     "rain_days_ge01": 144,
+     "rain_days_ge1": 99,
+     "precip_avg": 3.6
+    },
+    "8": {
+     "tmax": 32.3,
+     "tmin": 22.6,
+     "rain_days_ge01": 148,
+     "rain_days_ge1": 95,
+     "precip_avg": 3.1
+    },
+    "9": {
+     "tmax": 26.5,
+     "tmin": 17.6,
+     "rain_days_ge01": 137,
+     "rain_days_ge1": 102,
+     "precip_avg": 3.7
+    },
+    "10": {
+     "tmax": 19.1,
+     "tmin": 10.7,
+     "rain_days_ge01": 145,
+     "rain_days_ge1": 92,
+     "precip_avg": 2.3
+    },
+    "11": {
+     "tmax": 13.4,
+     "tmin": 4.4,
+     "rain_days_ge01": 93,
+     "rain_days_ge1": 58,
+     "precip_avg": 0.9
+    },
+    "12": {
+     "tmax": 7.4,
+     "tmin": -2.1,
+     "rain_days_ge01": 43,
+     "rain_days_ge1": 19,
+     "precip_avg": 0.2
+    }
+   }
+  },
+  "lanzhou": {
+   "name": "兰州",
+   "lat": 36.0611,
+   "lon": 103.8343,
+   "months": {
+    "1": {
+     "tmax": 2.2,
+     "tmin": -8.0,
+     "rain_days_ge01": 56,
+     "rain_days_ge1": 5,
+     "precip_avg": 0.1
+    },
+    "2": {
+     "tmax": 6.0,
+     "tmin": -5.0,
+     "rain_days_ge01": 71,
+     "rain_days_ge1": 26,
+     "precip_avg": 0.3
+    },
+    "3": {
+     "tmax": 14.3,
+     "tmin": 1.3,
+     "rain_days_ge01": 78,
+     "rain_days_ge1": 23,
+     "precip_avg": 0.3
+    },
+    "4": {
+     "tmax": 19.5,
+     "tmin": 6.5,
+     "rain_days_ge01": 114,
+     "rain_days_ge1": 56,
+     "precip_avg": 0.8
+    },
+    "5": {
+     "tmax": 24.3,
+     "tmin": 11.2,
+     "rain_days_ge01": 111,
+     "rain_days_ge1": 58,
+     "precip_avg": 1.1
+    },
+    "6": {
+     "tmax": 28.2,
+     "tmin": 16.1,
+     "rain_days_ge01": 130,
+     "rain_days_ge1": 67,
+     "precip_avg": 1.2
+    },
+    "7": {
+     "tmax": 30.1,
+     "tmin": 18.1,
+     "rain_days_ge01": 138,
+     "rain_days_ge1": 84,
+     "precip_avg": 1.9
+    },
+    "8": {
+     "tmax": 28.6,
+     "tmin": 17.7,
+     "rain_days_ge01": 160,
+     "rain_days_ge1": 99,
+     "precip_avg": 2.2
+    },
+    "9": {
+     "tmax": 23.4,
+     "tmin": 13.3,
+     "rain_days_ge01": 170,
+     "rain_days_ge1": 110,
+     "precip_avg": 2.0
+    },
+    "10": {
+     "tmax": 16.6,
+     "tmin": 6.5,
+     "rain_days_ge01": 133,
+     "rain_days_ge1": 75,
+     "precip_avg": 1.3
+    },
+    "11": {
+     "tmax": 9.5,
+     "tmin": -0.6,
+     "rain_days_ge01": 60,
+     "rain_days_ge1": 23,
+     "precip_avg": 0.2
+    },
+    "12": {
+     "tmax": 2.7,
+     "tmin": -6.8,
+     "rain_days_ge01": 29,
+     "rain_days_ge1": 6,
+     "precip_avg": 0.1
+    }
+   }
+  },
+  "dunhuang": {
+   "name": "敦煌",
+   "lat": 40.1421,
+   "lon": 94.6619,
+   "months": {
+    "1": {
+     "tmax": -1.6,
+     "tmin": -11.0,
+     "rain_days_ge01": 23,
+     "rain_days_ge1": 2,
+     "precip_avg": 0.0
+    },
+    "2": {
+     "tmax": 4.6,
+     "tmin": -6.5,
+     "rain_days_ge01": 19,
+     "rain_days_ge1": 2,
+     "precip_avg": 0.0
+    },
+    "3": {
+     "tmax": 14.6,
+     "tmin": 0.7,
+     "rain_days_ge01": 20,
+     "rain_days_ge1": 3,
+     "precip_avg": 0.0
+    },
+    "4": {
+     "tmax": 21.5,
+     "tmin": 7.4,
+     "rain_days_ge01": 30,
+     "rain_days_ge1": 9,
+     "precip_avg": 0.1
+    },
+    "5": {
+     "tmax": 27.3,
+     "tmin": 13.6,
+     "rain_days_ge01": 41,
+     "rain_days_ge1": 21,
+     "precip_avg": 0.2
+    },
+    "6": {
+     "tmax": 32.1,
+     "tmin": 19.2,
+     "rain_days_ge01": 47,
+     "rain_days_ge1": 19,
+     "precip_avg": 0.2
+    },
+    "7": {
+     "tmax": 34.4,
+     "tmin": 21.6,
+     "rain_days_ge01": 47,
+     "rain_days_ge1": 21,
+     "precip_avg": 0.4
+    },
+    "8": {
+     "tmax": 32.6,
+     "tmin": 20.3,
+     "rain_days_ge01": 39,
+     "rain_days_ge1": 26,
+     "precip_avg": 0.4
+    },
+    "9": {
+     "tmax": 27.4,
+     "tmin": 14.3,
+     "rain_days_ge01": 22,
+     "rain_days_ge1": 8,
+     "precip_avg": 0.1
+    },
+    "10": {
+     "tmax": 17.6,
+     "tmin": 5.2,
+     "rain_days_ge01": 5,
+     "rain_days_ge1": 1,
+     "precip_avg": 0.0
+    },
+    "11": {
+     "tmax": 7.2,
+     "tmin": -2.6,
+     "rain_days_ge01": 27,
+     "rain_days_ge1": 4,
+     "precip_avg": 0.0
+    },
+    "12": {
+     "tmax": -1.0,
+     "tmin": -9.2,
+     "rain_days_ge01": 20,
+     "rain_days_ge1": 3,
+     "precip_avg": 0.0
+    }
+   }
+  },
+  "jiayuguan": {
+   "name": "嘉峪关",
+   "lat": 39.7733,
+   "lon": 98.2896,
+   "months": {
+    "1": {
+     "tmax": -2.8,
+     "tmin": -12.9,
+     "rain_days_ge01": 41,
+     "rain_days_ge1": 9,
+     "precip_avg": 0.1
+    },
+    "2": {
+     "tmax": 1.4,
+     "tmin": -9.3,
+     "rain_days_ge01": 47,
+     "rain_days_ge1": 15,
+     "precip_avg": 0.1
+    },
+    "3": {
+     "tmax": 10.5,
+     "tmin": -1.6,
+     "rain_days_ge01": 44,
+     "rain_days_ge1": 13,
+     "precip_avg": 0.1
+    },
+    "4": {
+     "tmax": 16.4,
+     "tmin": 4.1,
+     "rain_days_ge01": 80,
+     "rain_days_ge1": 35,
+     "precip_avg": 0.4
+    },
+    "5": {
+     "tmax": 22.1,
+     "tmin": 9.7,
+     "rain_days_ge01": 88,
+     "rain_days_ge1": 45,
+     "precip_avg": 0.6
+    },
+    "6": {
+     "tmax": 26.5,
+     "tmin": 15.1,
+     "rain_days_ge01": 117,
+     "rain_days_ge1": 50,
+     "precip_avg": 0.8
+    },
+    "7": {
+     "tmax": 29.1,
+     "tmin": 17.7,
+     "rain_days_ge01": 87,
+     "rain_days_ge1": 56,
+     "precip_avg": 0.8
+    },
+    "8": {
+     "tmax": 27.1,
+     "tmin": 16.4,
+     "rain_days_ge01": 84,
+     "rain_days_ge1": 52,
+     "precip_avg": 0.9
+    },
+    "9": {
+     "tmax": 22.1,
+     "tmin": 11.3,
+     "rain_days_ge01": 55,
+     "rain_days_ge1": 25,
+     "precip_avg": 0.3
+    },
+    "10": {
+     "tmax": 13.7,
+     "tmin": 3.0,
+     "rain_days_ge01": 29,
+     "rain_days_ge1": 11,
+     "precip_avg": 0.1
+    },
+    "11": {
+     "tmax": 5.4,
+     "tmin": -4.4,
+     "rain_days_ge01": 50,
+     "rain_days_ge1": 12,
+     "precip_avg": 0.1
+    },
+    "12": {
+     "tmax": -1.9,
+     "tmin": -11.7,
+     "rain_days_ge01": 47,
+     "rain_days_ge1": 12,
+     "precip_avg": 0.1
+    }
+   }
+  },
+  "xining": {
+   "name": "西宁",
+   "lat": 36.6171,
+   "lon": 101.7782,
+   "months": {
+    "1": {
+     "tmax": 0.8,
+     "tmin": -12.0,
+     "rain_days_ge01": 57,
+     "rain_days_ge1": 14,
+     "precip_avg": 0.1
+    },
+    "2": {
+     "tmax": 3.9,
+     "tmin": -8.7,
+     "rain_days_ge01": 77,
+     "rain_days_ge1": 23,
+     "precip_avg": 0.2
+    },
+    "3": {
+     "tmax": 10.5,
+     "tmin": -3.4,
+     "rain_days_ge01": 94,
+     "rain_days_ge1": 31,
+     "precip_avg": 0.4
+    },
+    "4": {
+     "tmax": 15.0,
+     "tmin": 0.9,
+     "rain_days_ge01": 159,
+     "rain_days_ge1": 87,
+     "precip_avg": 1.3
+    },
+    "5": {
+     "tmax": 19.3,
+     "tmin": 5.8,
+     "rain_days_ge01": 193,
+     "rain_days_ge1": 121,
+     "precip_avg": 1.8
+    },
+    "6": {
+     "tmax": 22.4,
+     "tmin": 10.5,
+     "rain_days_ge01": 214,
+     "rain_days_ge1": 134,
+     "precip_avg": 2.4
+    },
+    "7": {
+     "tmax": 24.8,
+     "tmin": 13.0,
+     "rain_days_ge01": 187,
+     "rain_days_ge1": 128,
+     "precip_avg": 3.2
+    },
+    "8": {
+     "tmax": 23.5,
+     "tmin": 13.1,
+     "rain_days_ge01": 210,
+     "rain_days_ge1": 147,
+     "precip_avg": 3.5
+    },
+    "9": {
+     "tmax": 19.0,
+     "tmin": 8.9,
+     "rain_days_ge01": 214,
+     "rain_days_ge1": 151,
+     "precip_avg": 2.8
+    },
+    "10": {
+     "tmax": 12.9,
+     "tmin": 2.2,
+     "rain_days_ge01": 152,
+     "rain_days_ge1": 90,
+     "precip_avg": 1.4
+    },
+    "11": {
+     "tmax": 7.2,
+     "tmin": -4.7,
+     "rain_days_ge01": 67,
+     "rain_days_ge1": 24,
+     "precip_avg": 0.2
+    },
+    "12": {
+     "tmax": 2.0,
+     "tmin": -9.9,
+     "rain_days_ge01": 29,
+     "rain_days_ge1": 9,
+     "precip_avg": 0.1
+    }
+   }
+  },
+  "yinchuan": {
+   "name": "银川",
+   "lat": 38.4872,
+   "lon": 106.2309,
+   "months": {
+    "1": {
+     "tmax": 0.7,
+     "tmin": -10.6,
+     "rain_days_ge01": 24,
+     "rain_days_ge1": 4,
+     "precip_avg": 0.1
+    },
+    "2": {
+     "tmax": 4.9,
+     "tmin": -7.4,
+     "rain_days_ge01": 41,
+     "rain_days_ge1": 14,
+     "precip_avg": 0.2
+    },
+    "3": {
+     "tmax": 13.7,
+     "tmin": -0.7,
+     "rain_days_ge01": 42,
+     "rain_days_ge1": 15,
+     "precip_avg": 0.4
+    },
+    "4": {
+     "tmax": 19.8,
+     "tmin": 6.0,
+     "rain_days_ge01": 86,
+     "rain_days_ge1": 38,
+     "precip_avg": 0.7
+    },
+    "5": {
+     "tmax": 25.5,
+     "tmin": 11.7,
+     "rain_days_ge01": 74,
+     "rain_days_ge1": 39,
+     "precip_avg": 0.6
+    },
+    "6": {
+     "tmax": 29.7,
+     "tmin": 16.8,
+     "rain_days_ge01": 91,
+     "rain_days_ge1": 56,
+     "precip_avg": 1.2
+    },
+    "7": {
+     "tmax": 31.6,
+     "tmin": 19.3,
+     "rain_days_ge01": 111,
+     "rain_days_ge1": 50,
+     "precip_avg": 1.8
+    },
+    "8": {
+     "tmax": 29.0,
+     "tmin": 18.1,
+     "rain_days_ge01": 136,
+     "rain_days_ge1": 80,
+     "precip_avg": 2.3
+    },
+    "9": {
+     "tmax": 24.3,
+     "tmin": 13.1,
+     "rain_days_ge01": 112,
+     "rain_days_ge1": 64,
+     "precip_avg": 1.4
+    },
+    "10": {
+     "tmax": 16.8,
+     "tmin": 5.0,
+     "rain_days_ge01": 75,
+     "rain_days_ge1": 43,
+     "precip_avg": 0.6
+    },
+    "11": {
+     "tmax": 8.7,
+     "tmin": -2.5,
+     "rain_days_ge01": 42,
+     "rain_days_ge1": 18,
+     "precip_avg": 0.3
+    },
+    "12": {
+     "tmax": 1.3,
+     "tmin": -9.2,
+     "rain_days_ge01": 21,
+     "rain_days_ge1": 7,
+     "precip_avg": 0.0
+    }
+   }
+  },
+  "urumqi": {
+   "name": "乌鲁木齐",
+   "lat": 43.8266,
+   "lon": 87.6168,
+   "months": {
+    "1": {
+     "tmax": -7.5,
+     "tmin": -15.6,
+     "rain_days_ge01": 56,
+     "rain_days_ge1": 21,
+     "precip_avg": 0.2
+    },
+    "2": {
+     "tmax": -4.2,
+     "tmin": -12.1,
+     "rain_days_ge01": 71,
+     "rain_days_ge1": 24,
+     "precip_avg": 0.3
+    },
+    "3": {
+     "tmax": 7.6,
+     "tmin": -2.5,
+     "rain_days_ge01": 91,
+     "rain_days_ge1": 43,
+     "precip_avg": 0.7
+    },
+    "4": {
+     "tmax": 17.9,
+     "tmin": 6.0,
+     "rain_days_ge01": 101,
+     "rain_days_ge1": 58,
+     "precip_avg": 0.9
+    },
+    "5": {
+     "tmax": 23.8,
+     "tmin": 12.1,
+     "rain_days_ge01": 118,
+     "rain_days_ge1": 68,
+     "precip_avg": 1.0
+    },
+    "6": {
+     "tmax": 28.7,
+     "tmin": 17.1,
+     "rain_days_ge01": 109,
+     "rain_days_ge1": 50,
+     "precip_avg": 0.9
+    },
+    "7": {
+     "tmax": 31.2,
+     "tmin": 19.8,
+     "rain_days_ge01": 85,
+     "rain_days_ge1": 41,
+     "precip_avg": 0.7
+    },
+    "8": {
+     "tmax": 28.8,
+     "tmin": 17.9,
+     "rain_days_ge01": 101,
+     "rain_days_ge1": 54,
+     "precip_avg": 0.9
+    },
+    "9": {
+     "tmax": 22.8,
+     "tmin": 11.9,
+     "rain_days_ge01": 90,
+     "rain_days_ge1": 54,
+     "precip_avg": 0.8
+    },
+    "10": {
+     "tmax": 13.9,
+     "tmin": 4.1,
+     "rain_days_ge01": 80,
+     "rain_days_ge1": 47,
+     "precip_avg": 0.9
+    },
+    "11": {
+     "tmax": 3.3,
+     "tmin": -4.9,
+     "rain_days_ge01": 91,
+     "rain_days_ge1": 52,
+     "precip_avg": 0.9
+    },
+    "12": {
+     "tmax": -5.5,
+     "tmin": -13.4,
+     "rain_days_ge01": 66,
+     "rain_days_ge1": 37,
+     "precip_avg": 0.4
+    }
+   }
+  },
+  "kashgar": {
+   "name": "喀什",
+   "lat": 39.4704,
+   "lon": 75.9898,
+   "months": {
+    "1": {
+     "tmax": 0.4,
+     "tmin": -8.6,
+     "rain_days_ge01": 71,
+     "rain_days_ge1": 17,
+     "precip_avg": 0.2
+    },
+    "2": {
+     "tmax": 6.3,
+     "tmin": -4.5,
+     "rain_days_ge01": 71,
+     "rain_days_ge1": 19,
+     "precip_avg": 0.3
+    },
+    "3": {
+     "tmax": 16.5,
+     "tmin": 2.8,
+     "rain_days_ge01": 70,
+     "rain_days_ge1": 19,
+     "precip_avg": 0.2
+    },
+    "4": {
+     "tmax": 22.8,
+     "tmin": 9.6,
+     "rain_days_ge01": 78,
+     "rain_days_ge1": 35,
+     "precip_avg": 0.6
+    },
+    "5": {
+     "tmax": 28.0,
+     "tmin": 14.6,
+     "rain_days_ge01": 89,
+     "rain_days_ge1": 33,
+     "precip_avg": 0.5
+    },
+    "6": {
+     "tmax": 31.8,
+     "tmin": 18.4,
+     "rain_days_ge01": 95,
+     "rain_days_ge1": 33,
+     "precip_avg": 0.5
+    },
+    "7": {
+     "tmax": 34.4,
+     "tmin": 21.7,
+     "rain_days_ge01": 71,
+     "rain_days_ge1": 28,
+     "precip_avg": 0.3
+    },
+    "8": {
+     "tmax": 30.8,
+     "tmin": 19.5,
+     "rain_days_ge01": 99,
+     "rain_days_ge1": 46,
+     "precip_avg": 1.1
+    },
+    "9": {
+     "tmax": 27.1,
+     "tmin": 14.7,
+     "rain_days_ge01": 78,
+     "rain_days_ge1": 33,
+     "precip_avg": 0.5
+    },
+    "10": {
+     "tmax": 19.4,
+     "tmin": 7.5,
+     "rain_days_ge01": 51,
+     "rain_days_ge1": 9,
+     "precip_avg": 0.1
+    },
+    "11": {
+     "tmax": 10.2,
+     "tmin": -0.3,
+     "rain_days_ge01": 57,
+     "rain_days_ge1": 14,
+     "precip_avg": 0.2
+    },
+    "12": {
+     "tmax": 1.4,
+     "tmin": -7.1,
+     "rain_days_ge01": 52,
+     "rain_days_ge1": 11,
+     "precip_avg": 0.1
+    }
+   }
+  },
+  "turpan": {
+   "name": "吐鲁番",
+   "lat": 42.9476,
+   "lon": 89.1859,
+   "months": {
+    "1": {
+     "tmax": -1.6,
+     "tmin": -9.0,
+     "rain_days_ge01": 11,
+     "rain_days_ge1": 1,
+     "precip_avg": 0.0
+    },
+    "2": {
+     "tmax": 5.9,
+     "tmin": -3.5,
+     "rain_days_ge01": 9,
+     "rain_days_ge1": 2,
+     "precip_avg": 0.0
+    },
+    "3": {
+     "tmax": 18.5,
+     "tmin": 6.1,
+     "rain_days_ge01": 20,
+     "rain_days_ge1": 6,
+     "precip_avg": 0.1
+    },
+    "4": {
+     "tmax": 27.3,
+     "tmin": 14.5,
+     "rain_days_ge01": 40,
+     "rain_days_ge1": 15,
+     "precip_avg": 0.1
+    },
+    "5": {
+     "tmax": 33.8,
+     "tmin": 21.0,
+     "rain_days_ge01": 43,
+     "rain_days_ge1": 11,
+     "precip_avg": 0.1
+    },
+    "6": {
+     "tmax": 38.9,
+     "tmin": 26.4,
+     "rain_days_ge01": 38,
+     "rain_days_ge1": 15,
+     "precip_avg": 0.2
+    },
+    "7": {
+     "tmax": 41.2,
+     "tmin": 29.4,
+     "rain_days_ge01": 31,
+     "rain_days_ge1": 9,
+     "precip_avg": 0.1
+    },
+    "8": {
+     "tmax": 39.1,
+     "tmin": 27.7,
+     "rain_days_ge01": 32,
+     "rain_days_ge1": 15,
+     "precip_avg": 0.2
+    },
+    "9": {
+     "tmax": 32.5,
+     "tmin": 21.0,
+     "rain_days_ge01": 23,
+     "rain_days_ge1": 5,
+     "precip_avg": 0.0
+    },
+    "10": {
+     "tmax": 21.4,
+     "tmin": 11.0,
+     "rain_days_ge01": 18,
+     "rain_days_ge1": 9,
+     "precip_avg": 0.1
+    },
+    "11": {
+     "tmax": 9.0,
+     "tmin": 1.0,
+     "rain_days_ge01": 19,
+     "rain_days_ge1": 5,
+     "precip_avg": 0.1
+    },
+    "12": {
+     "tmax": -1.0,
+     "tmin": -7.4,
+     "rain_days_ge01": 9,
+     "rain_days_ge1": 0,
+     "precip_avg": 0.0
+    }
+   }
+  },
+  "harbin": {
+   "name": "哈尔滨",
+   "lat": 45.8038,
+   "lon": 126.5349,
+   "months": {
+    "1": {
+     "tmax": -11.7,
+     "tmin": -21.7,
+     "rain_days_ge01": 52,
+     "rain_days_ge1": 14,
+     "precip_avg": 0.1
+    },
+    "2": {
+     "tmax": -5.7,
+     "tmin": -16.8,
+     "rain_days_ge01": 53,
+     "rain_days_ge1": 23,
+     "precip_avg": 0.3
+    },
+    "3": {
+     "tmax": 5.3,
+     "tmin": -6.5,
+     "rain_days_ge01": 84,
+     "rain_days_ge1": 33,
+     "precip_avg": 0.4
+    },
+    "4": {
+     "tmax": 14.4,
+     "tmin": 1.4,
+     "rain_days_ge01": 97,
+     "rain_days_ge1": 44,
+     "precip_avg": 0.7
+    },
+    "5": {
+     "tmax": 20.9,
+     "tmin": 8.8,
+     "rain_days_ge01": 156,
+     "rain_days_ge1": 95,
+     "precip_avg": 2.5
+    },
+    "6": {
+     "tmax": 25.3,
+     "tmin": 15.1,
+     "rain_days_ge01": 196,
+     "rain_days_ge1": 140,
+     "precip_avg": 3.8
+    },
+    "7": {
+     "tmax": 28.3,
+     "tmin": 19.8,
+     "rain_days_ge01": 199,
+     "rain_days_ge1": 145,
+     "precip_avg": 4.6
+    },
+    "8": {
+     "tmax": 25.6,
+     "tmin": 18.0,
+     "rain_days_ge01": 217,
+     "rain_days_ge1": 146,
+     "precip_avg": 4.8
+    },
+    "9": {
+     "tmax": 21.0,
+     "tmin": 11.7,
+     "rain_days_ge01": 138,
+     "rain_days_ge1": 102,
+     "precip_avg": 2.6
+    },
+    "10": {
+     "tmax": 12.1,
+     "tmin": 2.3,
+     "rain_days_ge01": 91,
+     "rain_days_ge1": 54,
+     "precip_avg": 0.9
+    },
+    "11": {
+     "tmax": -0.3,
+     "tmin": -8.2,
+     "rain_days_ge01": 92,
+     "rain_days_ge1": 47,
+     "precip_avg": 0.8
+    },
+    "12": {
+     "tmax": -10.2,
+     "tmin": -18.2,
+     "rain_days_ge01": 60,
+     "rain_days_ge1": 20,
+     "precip_avg": 0.3
+    }
+   }
+  }
+ }
+}
