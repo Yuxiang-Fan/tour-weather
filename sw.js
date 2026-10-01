@@ -1,24 +1,27 @@
-/* sw.js — 离线缓存：静态资源缓存优先，天气数据走网络 */
-var CACHE = "tour-weather-v1";
+/* sw.js — 网络优先策略：在线时始终获取最新内容并更新缓存；离线时回退到缓存。
+   （v1 的"缓存优先"导致更新数据后仍显示旧内容，v2 已修正） */
+var CACHE = "tour-weather-v2";
+
+var ASSETS = [
+  "./",
+  "./index.html",
+  "./style.css",
+  "./app.js",
+  "./lib.js",
+  "./echarts.min.js",
+  "./china.json",
+  "./data/cities.json",
+  "./data/climate.json",
+  "./manifest.webmanifest",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon-512-maskable.png"
+];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      return cache.addAll([
-        "./",
-        "./index.html",
-        "./style.css",
-        "./app.js",
-        "./lib.js",
-        "./echarts.min.js",
-        "./china.json",
-        "./data/cities.json",
-        "./data/climate.json",
-        "./manifest.webmanifest",
-        "./icons/icon-192.png",
-        "./icons/icon-512.png",
-        "./icons/icon-512-maskable.png"
-      ]);
+      return cache.addAll(ASSETS);
     }).then(function () { return self.skipWaiting(); })
   );
 });
@@ -33,21 +36,24 @@ self.addEventListener("activate", function (e) {
 });
 
 self.addEventListener("fetch", function (e) {
+  if (e.request.method !== "GET") return;
   var url = e.request.url;
-  // 天气/POI/地理编码等外部 API：只走网络，不缓存
-  if (/api\.open-meteo|qweatherapi|restapi\.amap|geocoding-api/.test(url)) {
-    return;
-  }
-  // 静态资源：缓存优先，回退网络
+  // 外部天气/POI API：不拦截（走网络）
+  if (/api\.open-meteo|qweatherapi|restapi\.amap|geocoding-api/.test(url)) return;
+  // 非同源的不处理
+  try {
+    if (new URL(url).origin !== self.location.origin) return;
+  } catch (err) { return; }
+  // 同源资源：网络优先，失败回退缓存
   e.respondWith(
-    caches.match(e.request).then(function (hit) {
-      return hit || fetch(e.request).then(function (resp) {
-        if (resp && resp.status === 200) {
-          var copy = resp.clone();
-          caches.open(CACHE).then(function (cache) { cache.put(e.request, copy); });
-        }
-        return resp;
-      });
+    fetch(e.request).then(function (resp) {
+      if (resp && resp.status === 200) {
+        var copy = resp.clone();
+        caches.open(CACHE).then(function (cache) { cache.put(e.request, copy); });
+      }
+      return resp;
+    }).catch(function () {
+      return caches.match(e.request);
     })
   );
 });

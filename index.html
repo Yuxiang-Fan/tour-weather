@@ -200,6 +200,10 @@
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('sw.js').catch(function () {});
+    var refreshed = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!refreshed) { refreshed = true; window.location.reload(); }
+    });
   });
 }
 </script>
