@@ -271,7 +271,7 @@
     allMode = !!all;
     $("btnAnalyze").disabled = true;
     $("btnAll").disabled = true;
-    var label = all ? "正在分析全部 " + cities.length + " 个城市，首次约需十几秒…" : "分析中…";
+    var label = all ? ("正在分析全部 " + cities.length + " 个城市，首次约需 1-2 分钟…") : "分析中…";
     $("btnAnalyze").textContent = label;
     resultMap = {};
     activeCityId = null;

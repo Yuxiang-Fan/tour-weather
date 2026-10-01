@@ -44,6 +44,34 @@
     });
   }
 
+  /* ---------------- 缓存 ----------------
+     - 城市地理编码：localStorage 永久缓存（省重复请求）
+     - 天气预报(和风7天/Open-Meteo16天)：本会话内存缓存，30 分钟有效 */
+  var GEO_LS_KEY = "tourWeatherGeoCacheV1";
+  var geoMem = null;
+  function geoCacheGet(name) {
+    if (!geoMem) {
+      try { geoMem = JSON.parse(localStorage.getItem(GEO_LS_KEY) || "{}"); } catch (e) { geoMem = {}; }
+    }
+    return geoMem[name] || null;
+  }
+  function geoCacheSet(name, val) {
+    if (!geoMem) geoCacheGet("");
+    geoMem[name] = val;
+    try { localStorage.setItem(GEO_LS_KEY, JSON.stringify(geoMem)); } catch (e) {}
+  }
+
+  var memCache = {};
+  function cached(key, ttlMs, fetcher) {
+    var hit = memCache[key];
+    var now = Date.now();
+    if (hit && now - hit.t < ttlMs) return Promise.resolve(hit.v);
+    return fetcher().then(function (v) {
+      if (v != null) memCache[key] = { t: now, v: v };
+      return v;
+    });
+  }
+
   /* ---------------- 配置（localStorage） ---------------- */
   function loadConfig() {
     var cfg = {};
@@ -90,12 +118,17 @@
   function qwGeo(cfg, cityName) {
     var base = qwBase(cfg);
     if (!base || !cfg.qweather_key) return Promise.resolve(null);
+    var ck = base + "|" + cityName;
+    var cachedGeo = geoCacheGet(ck);
+    if (cachedGeo) return Promise.resolve(cachedGeo);
     var url = base + "/geo/v2/city/lookup?location=" + encodeURIComponent(cityName) +
               "&number=5&key=" + encodeURIComponent(cfg.qweather_key);
     return fetchJSON(url).then(function (resp) {
       if (resp.code === "200" && resp.location && resp.location.length) {
         var loc = resp.location[0];
-        return { id: loc.id, lat: +loc.lat, lon: +loc.lon };
+        var out = { id: loc.id, lat: +loc.lat, lon: +loc.lon };
+        geoCacheSet(ck, out);
+        return out;
       }
       return null;
     }).catch(function () { return null; });
@@ -104,11 +137,13 @@
   function qw7d(cfg, locationId) {
     var base = qwBase(cfg);
     if (!base) return Promise.resolve(null);
-    var url = base + "/v7/weather/7d?location=" + encodeURIComponent(locationId) +
-              "&key=" + encodeURIComponent(cfg.qweather_key);
-    return fetchJSON(url).then(function (resp) {
-      return resp.code === "200" && resp.daily ? resp.daily : null;
-    }).catch(function () { return null; });
+    return cached("qw7d:" + locationId, 30 * 60 * 1000, function () {
+      var url = base + "/v7/weather/7d?location=" + encodeURIComponent(locationId) +
+                "&key=" + encodeURIComponent(cfg.qweather_key);
+      return fetchJSON(url).then(function (resp) {
+        return resp.code === "200" && resp.daily ? resp.daily : null;
+      }).catch(function () { return null; });
+    });
   }
 
   function qwIndices(cfg, locationId) {
@@ -123,23 +158,25 @@
 
   /* ---------------- Open-Meteo ---------------- */
   function om16d(lat, lon) {
-    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
-              "&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max" +
-              "&timezone=Asia%2FShanghai&forecast_days=16";
-    return fetchJSON(url).then(function (resp) {
-      var daily = resp.daily;
-      if (!daily) return [];
-      var out = [];
-      for (var i = 0; i < daily.time.length; i++) {
-        out.push({
-          date: daily.time[i], code: daily.weathercode[i],
-          tmax: daily.temperature_2m_max[i], tmin: daily.temperature_2m_min[i],
-          precip: daily.precipitation_sum[i] || 0,
-          pop: daily.precipitation_probability_max[i]
-        });
-      }
-      return out;
-    }).catch(function () { return []; });
+    return cached("om16:" + (+lat).toFixed(3) + "," + (+lon).toFixed(3), 30 * 60 * 1000, function () {
+      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
+                "&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max" +
+                "&timezone=Asia%2FShanghai&forecast_days=16";
+      return fetchJSON(url).then(function (resp) {
+        var daily = resp.daily;
+        if (!daily) return [];
+        var out = [];
+        for (var i = 0; i < daily.time.length; i++) {
+          out.push({
+            date: daily.time[i], code: daily.weathercode[i],
+            tmax: daily.temperature_2m_max[i], tmin: daily.temperature_2m_min[i],
+            precip: daily.precipitation_sum[i] || 0,
+            pop: daily.precipitation_probability_max[i]
+          });
+        }
+        return out;
+      }).catch(function () { return []; });
+    });
   }
 
   function geocode(name) {
@@ -320,18 +357,41 @@
              tmax: null, tmin: null, precip: null, pop: null, estimated: true };
   }
 
+  /* 并发池：限制同时进行的请求数，避免 337 城全量分析时触发 API 限流 */
+  function mapPool(items, limit, fn) {
+    return new Promise(function (resolve) {
+      var results = new Array(items.length);
+      var nextIdx = 0, active = 0, done = 0;
+      if (!items.length) return resolve(results);
+      function next() {
+        while (active < limit && nextIdx < items.length) {
+          (function (idx) {
+            active++;
+            Promise.resolve(fn(items[idx])).then(function (r) { results[idx] = r; })
+              .catch(function () { results[idx] = null; })
+              .then(function () {
+                active--; done++;
+                if (done === items.length) resolve(results);
+                else next();
+              });
+          })(nextIdx++);
+        }
+      }
+      next();
+    });
+  }
+
   /* ---------------- 对外主接口：一次拉取多个城市 ---------------- */
   function getWeather(cfg, cityIds, cities, startStr, endStr, origin, mode) {
     var startDate = parseDate(startStr), endDate = parseDate(endStr);
     var tripDays = Math.round((endDate - startDate) / 86400000) + 1;
+    var cityById = {};
+    cities.forEach(function (c) { cityById[c.id] = c; });
     var climateP = fetchJSON("data/climate.json").catch(function () { return null; });
     return climateP.then(function (climateData) {
-      var jobs = cityIds.map(function (cid) {
-        var city = null;
-        for (var i = 0; i < cities.length; i++) {
-          if (cities[i].id === cid) { city = cities[i]; break; }
-        }
-        if (!city) return Promise.resolve(null);
+      return mapPool(cityIds, 12, function (cid) {
+        var city = cityById[cid];
+        if (!city) return null;
         return buildCitySeries(cfg, city, startDate, endDate, climateData).then(function (days) {
           var dist = haversineKm(origin.lat, origin.lon, city.lat, city.lon);
           var tf = travelFit(dist, mode, tripDays);
@@ -344,8 +404,7 @@
             travel_h: tf.oneWayH, travel_fit: tf.fit
           };
         });
-      });
-      return Promise.all(jobs).then(function (results) {
+      }).then(function (results) {
         return {
           cities: results.filter(function (r) { return !!r; }),
           trip_days: tripDays
