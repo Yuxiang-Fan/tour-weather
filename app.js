@@ -277,7 +277,11 @@
     activeCityId = null;
     var ids = all ? cities.map(function (c) { return c.id; }) : selectedIds.slice();
 
-    APP.getWeather(config, ids, cities, start, end, origin, travelMode)
+    APP.getWeather(config, ids, cities, start, end, origin, travelMode, function (done, total) {
+      if (all) {
+        $("btnAnalyze").textContent = "分析中… " + done + "/" + total;
+      }
+    })
       .then(function (data) {
         $("btnAnalyze").disabled = false;
         $("btnAll").disabled = false;
@@ -591,7 +595,7 @@
     box.appendChild(idxTitle);
     var idxBox = el("div", "idx-chips");
     box.appendChild(idxBox);
-    APP.getIndices(config, c.name).then(function (idxArr) {
+    APP.getIndices(config, cityObj).then(function (idxArr) {
       var idx = idxArr && idxArr.length ? idxArr : localIndices(c);
       idxBox.innerHTML = "";
       idx.forEach(function (it) {

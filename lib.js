@@ -28,16 +28,37 @@
     95: "雷阵雨", 96: "雷阵雨", 99: "雷阵雨"
   };
 
+  /* 单次 fetch 带超时（防止代理/网络挂起导致分析卡死） */
+  function fetchOnce(url, timeoutMs) {
+    return new Promise(function (resolve, reject) {
+      var timer = null;
+      var ctrl = null;
+      try { ctrl = new AbortController(); } catch (e) { ctrl = null; }
+      timer = setTimeout(function () {
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+        reject(new Error("请求超时"));
+      }, timeoutMs || 10000);
+      var opts = ctrl ? { signal: ctrl.signal } : undefined;
+      fetch(url, opts).then(function (r) {
+        clearTimeout(timer);
+        resolve(r);
+      }).catch(function (e) {
+        clearTimeout(timer);
+        reject(e);
+      });
+    });
+  }
+
   function fetchJSON(url, retries) {
-    retries = retries || 3;
+    retries = retries || 2;
     var attempt = 0;
     return new Promise(function (resolve, reject) {
       var run = function () {
-        fetch(url).then(function (r) { return r.json(); })
+        fetchOnce(url, 10000).then(function (r) { return r.json(); })
           .then(resolve)
           .catch(function (e) {
             attempt++;
-            if (attempt < retries) { setTimeout(run, 800 * attempt); } else { reject(e); }
+            if (attempt < retries) { setTimeout(run, 500 * attempt); } else { reject(e); }
           });
       };
       run();
@@ -115,30 +136,16 @@
     return h.replace(/\/+$/, "");
   }
 
-  function qwGeo(cfg, cityName) {
-    var base = qwBase(cfg);
-    if (!base || !cfg.qweather_key) return Promise.resolve(null);
-    var ck = base + "|" + cityName;
-    var cachedGeo = geoCacheGet(ck);
-    if (cachedGeo) return Promise.resolve(cachedGeo);
-    var url = base + "/geo/v2/city/lookup?location=" + encodeURIComponent(cityName) +
-              "&number=5&key=" + encodeURIComponent(cfg.qweather_key);
-    return fetchJSON(url).then(function (resp) {
-      if (resp.code === "200" && resp.location && resp.location.length) {
-        var loc = resp.location[0];
-        var out = { id: loc.id, lat: +loc.lat, lon: +loc.lon };
-        geoCacheSet(ck, out);
-        return out;
-      }
-      return null;
-    }).catch(function () { return null; });
+  /* 用经纬度作为和风位置（lon,lat 两位小数），省去地理编码请求 */
+  function qwLoc(city) {
+    return (+city.lon).toFixed(2) + "," + (+city.lat).toFixed(2);
   }
 
-  function qw7d(cfg, locationId) {
+  function qw7d(cfg, loc) {
     var base = qwBase(cfg);
     if (!base) return Promise.resolve(null);
-    return cached("qw7d:" + locationId, 30 * 60 * 1000, function () {
-      var url = base + "/v7/weather/7d?location=" + encodeURIComponent(locationId) +
+    return cached("qw7d:" + loc, 30 * 60 * 1000, function () {
+      var url = base + "/v7/weather/7d?location=" + encodeURIComponent(loc) +
                 "&key=" + encodeURIComponent(cfg.qweather_key);
       return fetchJSON(url).then(function (resp) {
         return resp.code === "200" && resp.daily ? resp.daily : null;
@@ -146,10 +153,10 @@
     });
   }
 
-  function qwIndices(cfg, locationId) {
+  function qwIndices(cfg, loc) {
     var base = qwBase(cfg);
     if (!base) return Promise.resolve(null);
-    var url = base + "/v7/indices/1d?location=" + encodeURIComponent(locationId) +
+    var url = base + "/v7/indices/1d?location=" + encodeURIComponent(loc) +
               "&type=0&key=" + encodeURIComponent(cfg.qweather_key);
     return fetchJSON(url).then(function (resp) {
       return resp.code === "200" && resp.daily ? resp.daily : null;
@@ -301,14 +308,12 @@
   }
 
   function buildCitySeries(cfg, city, startDate, endDate, climateData) {
-    var qwLocP = cfg.qweather_key && cfg.qweather_host ? qwGeo(cfg, city.name) : Promise.resolve(null);
+    var loc = qwLoc(city);
+    var qwP = (cfg.qweather_key && cfg.qweather_host) ? qw7d(cfg, loc) : Promise.resolve(null);
     var omP = om16d(city.lat, city.lon);
-    return Promise.all([qwLocP, omP]).then(function (res) {
-      var qwLoc = res[0], om = res[1];
-      var qw7 = null;
-      var p = qwLoc ? qw7d(cfg, qwLoc.id) : Promise.resolve(null);
-      return p.then(function (qw7dData) {
-        qw7 = qw7dData;
+    return Promise.all([qwP, omP]).then(function (res) {
+      var qw7 = res[0], om = res[1];
+      {
         var qw7Map = {};
         (qw7 || []).forEach(function (d) { qw7Map[d.fxDate] = d; });
         var omMap = {};
@@ -348,7 +353,7 @@
           d.setDate(d.getDate() + 1);
         }
         return days;
-      });
+      }
     });
   }
 
@@ -358,7 +363,7 @@
   }
 
   /* 并发池：限制同时进行的请求数，避免 337 城全量分析时触发 API 限流 */
-  function mapPool(items, limit, fn) {
+  function mapPool(items, limit, fn, onProgress) {
     return new Promise(function (resolve) {
       var results = new Array(items.length);
       var nextIdx = 0, active = 0, done = 0;
@@ -371,6 +376,7 @@
               .catch(function () { results[idx] = null; })
               .then(function () {
                 active--; done++;
+                if (onProgress) { try { onProgress(done, items.length); } catch (e) {} }
                 if (done === items.length) resolve(results);
                 else next();
               });
@@ -382,14 +388,14 @@
   }
 
   /* ---------------- 对外主接口：一次拉取多个城市 ---------------- */
-  function getWeather(cfg, cityIds, cities, startStr, endStr, origin, mode) {
+  function getWeather(cfg, cityIds, cities, startStr, endStr, origin, mode, onProgress) {
     var startDate = parseDate(startStr), endDate = parseDate(endStr);
     var tripDays = Math.round((endDate - startDate) / 86400000) + 1;
     var cityById = {};
     cities.forEach(function (c) { cityById[c.id] = c; });
     var climateP = fetchJSON("data/climate.json").catch(function () { return null; });
     return climateP.then(function (climateData) {
-      return mapPool(cityIds, 12, function (cid) {
+      return mapPool(cityIds, 8, function (cid) {
         var city = cityById[cid];
         if (!city) return null;
         return buildCitySeries(cfg, city, startDate, endDate, climateData).then(function (days) {
@@ -404,7 +410,7 @@
             travel_h: tf.oneWayH, travel_fit: tf.fit
           };
         });
-      }).then(function (results) {
+      }, onProgress).then(function (results) {
         return {
           cities: results.filter(function (r) { return !!r; }),
           trip_days: tripDays
@@ -446,15 +452,12 @@
     saveConfig: saveConfig,
     configView: configView,
     getWeather: getWeather,
-    getIndices: function (cfg, cityName) {
+    getIndices: function (cfg, city) {
       if (!cfg.qweather_key || !cfg.qweather_host) return Promise.resolve(null);
-      return qwGeo(cfg, cityName).then(function (loc) {
-        if (!loc) return null;
-        return qwIndices(cfg, loc.id).then(function (daily) {
-          if (!daily) return null;
-          return daily.slice(0, 6).map(function (i) {
-            return { name: i.name, category: i.category, text: (i.text || "").split("。")[0] };
-          });
+      return qwIndices(cfg, qwLoc(city)).then(function (daily) {
+        if (!daily) return null;
+        return daily.slice(0, 6).map(function (i) {
+          return { name: i.name, category: i.category, text: (i.text || "").split("。")[0] };
         });
       });
     },
