@@ -117,7 +117,22 @@
       <div class="card">
         <div class="card-head">
           <h2>🏆 城市匹配排行</h2>
-          <input id="rankFilter" class="rank-filter" type="text" placeholder="筛选城市…">
+          <div class="rank-tools">
+            <div class="sort-toggle" id="sortToggle">
+              <button class="sort-btn active" data-sort="overall">综合分</button>
+              <button class="sort-btn" data-sort="tourism">旅游分</button>
+            </div>
+            <input id="rankFilter" class="rank-filter" type="text" placeholder="筛选城市…">
+          </div>
+        </div>
+        <div class="rain-filter" id="rainFilterBar">
+          <span class="rain-label">下雨天数：</span>
+          <button class="rain-chip active" data-rain="all">不限</button>
+          <button class="rain-chip" data-rain="0">0天</button>
+          <button class="rain-chip" data-rain="1">1天</button>
+          <button class="rain-chip" data-rain="2">2天</button>
+          <button class="rain-chip" data-rain="3">3天</button>
+          <button class="rain-chip" data-rain="4">4天及以上</button>
         </div>
         <div id="rankList"></div>
         <div id="rankMore" class="rank-more hidden"><button class="mini-btn">显示全部</button></div>

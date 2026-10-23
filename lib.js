@@ -14,7 +14,8 @@
     qweather_key: "",
     amap_key: "",
     travel_mode: "rail",
-    origin: { name: "浙江德清", lat: 30.52, lon: 119.98 }
+    origin: { name: "浙江德清", lat: 30.52, lon: 119.98 },
+    visited: []
   };
 
   var WMO_CATEGORY = {
@@ -106,6 +107,7 @@
     });
     if (!cfg.origin || !cfg.origin.lat) cfg.origin = DEFAULTS.origin;
     if (cfg.travel_mode !== "air") cfg.travel_mode = "rail";
+    if (!Array.isArray(cfg.visited)) cfg.visited = [];
     return cfg;
   }
 
@@ -250,17 +252,32 @@
     return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
 
+  /* 高铁单程耗时估算（校准版）：
+     - 直线距离折算为铁路里程（约 ×1.2）
+     - 按距离分档的平均旅行速度（含沿途停站）
+     - 计入进出站、换乘、候车时间（按上午10-11点代表性班次的典型用时口径） */
+  function railHours(distKm) {
+    var railKm = distKm * 1.2;
+    var speed;
+    if (distKm < 200) speed = 160;
+    else if (distKm < 800) speed = 200;
+    else if (distKm < 1600) speed = 250;
+    else speed = 220;
+    var overhead = 0.7 + Math.min(1.0, distKm / 1000);
+    return railKm / speed + overhead;
+  }
+
   function travelInfo(distKm, mode) {
     if (mode === "air") {
       if (distKm >= 350) {
-        return { oneWayH: distKm / 800 + 2.5, feasible: true };
+        return { oneWayH: distKm / 750 + 2.2, feasible: true };
       }
-      return { oneWayH: distKm / 240 + 1.0, feasible: false };
+      return { oneWayH: railHours(distKm), feasible: false };
     }
     if (distKm <= 2200) {
-      return { oneWayH: distKm / 240 + 1.0, feasible: true };
+      return { oneWayH: railHours(distKm), feasible: true };
     }
-    return { oneWayH: distKm / 200 + 1.5, feasible: false };
+    return { oneWayH: distKm / 180 + 2.0, feasible: false };
   }
 
   function travelFit(distKm, mode, tripDays) {

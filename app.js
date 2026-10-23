@@ -11,6 +11,9 @@
   var allMode = false;   // 是否处于"分析全部城市"模式
   var rankFilter = "";   // 排行筛选关键字
   var rankShowAll = false; // 排行是否显示全部
+  var sortMode = "overall"; // overall=综合分, tourism=旅游分
+  var rainFilter = [];   // 空=不限；否则为允许的下雨天数（4 表示 4 天及以上）
+  var visitedSet = {};   // cityId -> true
   var origin = { name: "浙江德清", lat: 30.52, lon: 119.98 };
   var travelMode = "rail";
   var mapChart = null;
@@ -54,6 +57,10 @@
       origin = { name: config.origin.name, lat: config.origin.lat, lon: config.origin.lon };
     }
     if (config.travel_mode) travelMode = config.travel_mode;
+    if (Array.isArray(config.visited)) {
+      visitedSet = {};
+      config.visited.forEach(function (id) { visitedSet[id] = true; });
+    }
     fetchJSON("data/cities.json")
       .then(function (res) {
         cities = res.cities;
@@ -158,6 +165,44 @@
         renderRanking();
       });
     }
+
+    // 排序方式切换（综合分 / 旅游分）
+    Array.prototype.forEach.call(document.querySelectorAll("#sortToggle .sort-btn"), function (btn) {
+      btn.addEventListener("click", function () {
+        sortMode = btn.getAttribute("data-sort");
+        Array.prototype.forEach.call(document.querySelectorAll("#sortToggle .sort-btn"), function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+        rankShowAll = false;
+        renderRanking();
+        renderMap();
+      });
+    });
+
+    // 下雨天数筛选（多选；"不限"为清除）
+    Array.prototype.forEach.call(document.querySelectorAll("#rainFilterBar .rain-chip"), function (chip) {
+      chip.addEventListener("click", function () {
+        var v = chip.getAttribute("data-rain");
+        if (v === "all") {
+          rainFilter = [];
+        } else {
+          var n = parseInt(v, 10);
+          var idx = rainFilter.indexOf(n);
+          if (idx >= 0) rainFilter.splice(idx, 1);
+          else rainFilter.push(n);
+          rainFilter.sort(function (a, b) { return a - b; });
+        }
+        // 更新按钮状态
+        Array.prototype.forEach.call(document.querySelectorAll("#rainFilterBar .rain-chip"), function (c) {
+          var cv = c.getAttribute("data-rain");
+          if (cv === "all") c.classList.toggle("active", rainFilter.length === 0);
+          else c.classList.toggle("active", rainFilter.indexOf(parseInt(cv, 10)) >= 0);
+        });
+        rankShowAll = false;
+        renderRanking();
+        renderMap();
+      });
+    });
 
     // 滑块
     var sync = function () {
@@ -405,61 +450,123 @@
     return "#ef4444";
   }
 
+  function scoreOf(id, mode) {
+    var sc = resultMap[id].score;
+    return mode === "tourism" ? sc.tourism : sc.overall;
+  }
+
+  function passesRainFilter(id) {
+    if (!rainFilter.length) return true;
+    var rainy = resultMap[id].score.rainy;
+    for (var i = 0; i < rainFilter.length; i++) {
+      var v = rainFilter[i];
+      if (v >= 4) { if (rainy >= 4) return true; }
+      else if (rainy === v) return true;
+    }
+    return false;
+  }
+
+  function filteredIds() {
+    var fq = rankFilter.trim().toLowerCase();
+    return Object.keys(resultMap).filter(function (id) {
+      if (!passesRainFilter(id)) return false;
+      if (fq && resultMap[id].data.name.indexOf(fq) < 0) return false;
+      return true;
+    });
+  }
+
+  function toggleVisited(id) {
+    if (visitedSet[id]) { delete visitedSet[id]; }
+    else { visitedSet[id] = true; }
+    config = APP.loadConfig();
+    config.visited = Object.keys(visitedSet);
+    APP.saveConfig(config);
+    renderRanking();
+    if (activeCityId === id) showDetail(id);
+    toast(visitedSet[id] ? "已标记为去过" : "已标记为没去过");
+  }
+
+  function renderRankItem(id, i, best) {
+    var r = resultMap[id];
+    var c = r.data;
+    var sc = r.score;
+    var metric = scoreOf(id, sortMode);
+    var color = scoreColor(metric);
+    var item = el("div", "rank-item" + (id === activeCityId ? " active" : ""));
+    var modeIco = travelMode === "air" ? "✈" : "🚄";
+    var isVisited = !!visitedSet[id];
+    var otherMetric = sortMode === "tourism" ? ("综合" + sc.overall) : ("★旅游" + sc.tourism);
+    item.innerHTML =
+      "<span class='rank-idx' style='background:" + color + "'>" + (i + 1) + "</span>" +
+      "<div class='rank-body'>" +
+        "<div class='rank-top'><span class='rank-name'>" + esc(c.name) + "</span>" +
+        "<span class='rank-score' style='color:" + color + "'>" + metric + "</span></div>" +
+        "<div class='rank-bar'><div class='rank-fill' style='width:" + Math.round(100 * metric / (best || 1)) + "%;background:" + color + "'></div></div>" +
+        "<div class='rank-meta'>" +
+          "<span>" + otherMetric + "</span>" +
+          "<span>天气分 " + sc.weather + "</span>" +
+          "<span>高" + sc.high + "%</span><span>低" + sc.low + "%</span>" +
+          "<span>" + (sc.rainy <= inputs().rainDays ? "<span class='ok'>✓</span>" : "<span class='no'>✗</span>") + " 雨" + sc.rainy + "天</span>" +
+          (sc.estCount ? "<span class='est'>估算" + sc.estCount + "天</span>" : "") +
+        "</div>" +
+        "<div class='rank-meta rank-meta2'>" +
+          "<span>" + modeIco + " " + c.dist_km + "km</span>" +
+          "<span>单程" + c.travel_h + "h</span>" +
+          "<span>契合" + sc.travelFit + "</span>" +
+        "</div>" +
+      "</div>" +
+      "<div class='rank-actions'>" +
+        "<button class='mini-btn'>详情</button>" +
+        (sc.weather < 80 ? "<button class='mini-btn'>调整</button>" : "") +
+        "<button class='visited-btn" + (isVisited ? " on" : "") + "'>" + (isVisited ? "✅ 去过" : "☐ 去过") + "</button>" +
+      "</div>";
+    var btns = item.querySelectorAll("button");
+    btns[0].onclick = function () { showDetail(id); };
+    var adjBtn = null, visitBtn = null;
+    for (var k = 1; k < btns.length; k++) {
+      if (btns[k].classList.contains("visited-btn")) visitBtn = btns[k];
+      else adjBtn = btns[k];
+    }
+    if (adjBtn) adjBtn.onclick = function () { suggestForCity(c, sc); };
+    if (visitBtn) visitBtn.onclick = function (e) { e.stopPropagation(); toggleVisited(id); };
+    item.onclick = function (e) { if (!e.target.closest("button")) showDetail(id); };
+    return item;
+  }
+
   function renderRanking() {
     var box = $("rankList");
     box.innerHTML = "";
-    var sorted = Object.keys(resultMap).sort(function (a, b) {
+    var ids = filteredIds();
+    var unvisited = [], visited = [];
+    ids.forEach(function (id) { (visitedSet[id] ? visited : unvisited).push(id); });
+    var cmp = function (a, b) {
+      var d = scoreOf(b, sortMode) - scoreOf(a, sortMode);
+      if (d !== 0) return d;
       return resultMap[b].score.overall - resultMap[a].score.overall;
-    });
-    var fq = rankFilter.trim().toLowerCase();
-    if (fq) {
-      sorted = sorted.filter(function (id) {
-        var c = resultMap[id].data;
-        return c.name.indexOf(fq) >= 0 || resultMap[id].data.name.indexOf(fq) >= 0;
-      });
+    };
+    unvisited.sort(cmp);
+    visited.sort(cmp);
+
+    function renderGroup(title, icon, list) {
+      if (!list.length) return;
+      var limit = rankShowAll ? list.length : 20;
+      var shown = list.slice(0, limit);
+      var best = list.length ? scoreOf(list[0], sortMode) : 0;
+      box.appendChild(el("div", "rank-group-title", icon + " " + title + " <span class='cnt'>" + list.length + " 个</span>"));
+      shown.forEach(function (id, i) { box.appendChild(renderRankItem(id, i, best)); });
     }
-    var total = sorted.length;
-    var limit = rankShowAll ? total : 20;
-    var shown = sorted.slice(0, limit);
-    var best = shown.length && resultMap[shown[0]] ? resultMap[shown[0]].score.overall : 0;
-    shown.forEach(function (id, i) {
-      var r = resultMap[id];
-      var c = r.data;
-      var sc = r.score;
-      var color = scoreColor(sc.overall);
-      var item = el("div", "rank-item" + (id === activeCityId ? " active" : ""));
-      var modeIco = travelMode === "air" ? "✈" : "🚄";
-      item.innerHTML =
-        "<span class='rank-idx' style='background:" + color + "'>" + (i + 1) + "</span>" +
-        "<div class='rank-body'>" +
-          "<div class='rank-top'><span class='rank-name'>" + esc(c.name) + "</span>" +
-          "<span class='rank-score' style='color:" + color + "'>" + sc.overall + "</span></div>" +
-          "<div class='rank-bar'><div class='rank-fill' style='width:" + Math.round(100 * sc.overall / (best || 1)) + "%;background:" + color + "'></div></div>" +
-          "<div class='rank-meta'>" +
-            "<span>天气分 " + sc.weather + "</span>" +
-            "<span>高" + sc.high + "%</span><span>低" + sc.low + "%</span>" +
-            "<span>" + (sc.rainy <= inputs().rainDays ? "<span class='ok'>✓</span>" : "<span class='no'>✗</span>") + " 雨" + sc.rainy + "天</span>" +
-            (sc.estCount ? "<span class='est'>估算" + sc.estCount + "天</span>" : "") +
-          "</div>" +
-          "<div class='rank-meta rank-meta2'>" +
-            "<span>★旅游 " + sc.tourism + "</span>" +
-            "<span>" + modeIco + " " + c.dist_km + "km</span>" +
-            "<span>单程" + c.travel_h + "h</span>" +
-            "<span>契合" + sc.travelFit + "</span>" +
-          "</div>" +
-        "</div>" +
-        "<div class='rank-actions'><button class='mini-btn'>详情</button>" +
-        (sc.weather < 80 ? "<button class='mini-btn'>调整</button>" : "") + "</div>";
-      var btns = item.querySelectorAll(".mini-btn");
-      btns[0].onclick = function () { showDetail(id); };
-      if (btns[1]) btns[1].onclick = function () { suggestForCity(c, sc); };
-      item.onclick = function (e) { if (!e.target.closest("button")) showDetail(id); };
-      box.appendChild(item);
-    });
+
+    renderGroup("没去过", "🆕", unvisited);
+    renderGroup("去过", "✅", visited);
+    if (!unvisited.length && !visited.length) {
+      box.appendChild(el("div", "rank-empty", "没有符合当前筛选条件的城市"));
+    }
+
     var more = $("rankMore");
-    if (total > limit) {
+    var truncated = unvisited.length > 20 || visited.length > 20;
+    if (truncated && !rankShowAll) {
       more.classList.remove("hidden");
-      more.firstElementChild.textContent = "显示全部 " + total + " 个城市";
+      more.firstElementChild.textContent = "显示全部 " + ids.length + " 个城市";
       more.firstElementChild.onclick = function () { rankShowAll = true; renderRanking(); };
     } else {
       more.classList.add("hidden");
@@ -489,19 +596,19 @@
   }
 
   function buildMapOption() {
-    var data = Object.keys(resultMap).map(function (id) {
+    var data = Object.keys(resultMap).filter(passesRainFilter).map(function (id) {
       var r = resultMap[id];
       var cityObj = cities.find(function (x) { return x.id === id; });
       return {
-        name: r.data.name, value: [cityObj.lon, cityObj.lat, r.score.overall],
-        cid: id, score: r.score.overall
+        name: r.data.name, value: [cityObj.lon, cityObj.lat, scoreOf(id, sortMode)],
+        cid: id, score: scoreOf(id, sortMode), visited: !!visitedSet[id]
       };
     });
     return {
       tooltip: {
         formatter: function (p) {
           if (p.seriesType === "scatter") {
-            return "<b>" + esc(p.name) + "</b><br/>匹配度：" + p.value[2] + " / 100";
+            return "<b>" + esc(p.name) + "</b><br/>" + (sortMode === "tourism" ? "旅游分：" : "综合分：") + p.value[2] + (p.data.visited ? "<br/>✅ 去过" : "");
           }
           return p.name;
         }
@@ -522,7 +629,7 @@
         {
           type: "scatter", coordinateSystem: "geo", data: data,
           symbolSize: function (v) { return 9 + v[2] / 120 * 14; },
-          itemStyle: { color: function (p) { return scoreColor(p.data.score); }, borderColor: "#fff", borderWidth: 1.4 },
+          itemStyle: { color: function (p) { return scoreColor(p.data.score); }, borderColor: function (p) { return p.data.visited ? "#f59e0b" : "#fff"; }, borderWidth: function (p) { return p.data.visited ? 2.4 : 1.4; } },
           label: { show: true, position: "right", formatter: "{b}", fontSize: 11, color: "#1f2733" },
           zlevel: 2
         }
@@ -550,7 +657,10 @@
     dh.innerHTML =
       "<h3>" + esc(c.name) + " <span class='muted' style='font-size:13px'>" + esc(c.province) + "</span></h3>" +
       "<span class='score-pill' style='background:" + scoreColor(sc.overall) + "'>匹配度 " + sc.overall + "</span>" +
-      (cityObj.tags ? cityObj.tags.map(function (t) { return "<span class='tag'>" + esc(t) + "</span>"; }).join("") : "");
+      (cityObj.tags ? cityObj.tags.map(function (t) { return "<span class='tag'>" + esc(t) + "</span>"; }).join("") : "") +
+      "<button class='my-visited-toggle" + (visitedSet[id] ? " on" : "") + "'>" + (visitedSet[id] ? "✅ 去过" : "☐ 标记去过") + "</button>";
+    var vt = dh.querySelector(".my-visited-toggle");
+    if (vt) vt.onclick = function () { toggleVisited(id); };
     box.appendChild(dh);
 
     var ss = el("div", "stat-strip");
