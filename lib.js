@@ -318,9 +318,8 @@
     return { oneWayH: distKm / 180 + 2.0, feasible: false };
   }
 
-  function travelFit(distKm, mode, tripDays) {
-    var info = travelInfo(distKm, mode);
-    var roundTripH = 2 * info.oneWayH;
+  function travelFitFromHours(oneWayH, tripDays, distKm, feasible) {
+    var roundTripH = 2 * oneWayH;
     var ratio = roundTripH / (tripDays * 24);
     var score;
     if (ratio > 0.45) {
@@ -331,8 +330,13 @@
       score = 100;
     }
     if (tripDays <= 4 && distKm > 1500) score = Math.min(score, 75);
-    if (!info.feasible) score = Math.min(score, 60);
-    return { fit: Math.round(score), oneWayH: Math.round(info.oneWayH * 10) / 10, roundTripH: Math.round(roundTripH * 10) / 10 };
+    if (!feasible) score = Math.min(score, 60);
+    return { fit: Math.round(score), oneWayH: Math.round(oneWayH * 10) / 10, roundTripH: Math.round(roundTripH * 10) / 10 };
+  }
+
+  function travelFit(distKm, mode, tripDays) {
+    var info = travelInfo(distKm, mode);
+    return travelFitFromHours(info.oneWayH, tripDays, distKm, info.feasible);
   }
 
   /* ---------------- 逐日合并（移植自 app.py build_city_series） ---------------- */
@@ -442,27 +446,59 @@
     });
   }
 
+  /* ---------------- 真实高铁时长表（12306 离线快照） ---------------- */
+  var railTimesCache = null;
+  function loadRailTimes() {
+    if (railTimesCache) return Promise.resolve(railTimesCache);
+    return fetchJSON("data/rail_times.json").then(function (r) {
+      railTimesCache = r || {};
+      return railTimesCache;
+    }).catch(function () { railTimesCache = {}; return railTimesCache; });
+  }
+
+  function originKey(origin) {
+    if (!origin) return null;
+    if (origin.name === "浙江德清") return "deqing";
+    if (origin.name === "上海") return "shanghai";
+    return null;
+  }
+
   /* ---------------- 对外主接口：一次拉取多个城市 ---------------- */
   function getWeather(cfg, cityIds, cities, startStr, endStr, origin, mode, onProgress) {
     var startDate = parseDate(startStr), endDate = parseDate(endStr);
     var tripDays = Math.round((endDate - startDate) / 86400000) + 1;
     var cityById = {};
     cities.forEach(function (c) { cityById[c.id] = c; });
+    var okey = originKey(origin);
     var climateP = fetchJSON("data/climate.json").catch(function () { return null; });
-    return climateP.then(function (climateData) {
+    var railP = loadRailTimes();
+    return Promise.all([climateP, railP]).then(function (res) {
+      var climateData = res[0];
+      var railData = res[1];
+      var railSet = (railData && railData.origins && okey && railData.origins[okey]) ? railData.origins[okey].cities : null;
       return mapPool(cityIds, 8, function (cid) {
         var city = cityById[cid];
         if (!city) return null;
         return buildCitySeries(cfg, city, startDate, endDate, climateData).then(function (days) {
           var dist = haversineKm(origin.lat, origin.lon, city.lat, city.lon);
-          var tf = travelFit(dist, mode, tripDays);
+          var baked = (mode === "rail" && railSet) ? railSet[cid] : null;
+          var tf;
+          if (baked) {
+            tf = travelFitFromHours(baked.h, tripDays, dist, true);
+          } else {
+            tf = travelFit(dist, mode, tripDays);
+          }
           var srcs = [];
           days.forEach(function (d) { if (srcs.indexOf(d.source) < 0) srcs.push(d.source); });
           return {
             id: cid, name: city.name, province: city.province, days: days, sources: srcs,
             tourism: city.tourism != null ? city.tourism : 80,
             dist_km: Math.round(dist),
-            travel_h: tf.oneWayH, travel_fit: tf.fit
+            travel_h: tf.oneWayH, travel_fit: tf.fit,
+            travel_real: !!baked,
+            travel_via: baked && baked.via ? baked.via : "",
+            travel_train: baked && baked.train ? baked.train : "",
+            travel_dep: baked && baked.dep ? baked.dep : ""
           };
         });
       }, onProgress).then(function (results) {

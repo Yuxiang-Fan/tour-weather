@@ -13,6 +13,7 @@
   var rankShowAll = false; // 排行是否显示全部
   var sortMode = "overall"; // overall=综合分, tourism=旅游分
   var rainFilter = [];   // 空=不限；否则为允许的下雨天数（4 表示 4 天及以上）
+  var railFilter = [];   // 空=不限；0=≤2h,1=2-3h,2=3-5h,3=5-7h,4=>7h
   var visitedSet = {};   // cityId -> true
   var origin = { name: "浙江德清", lat: 30.52, lon: 119.98 };
   var travelMode = "rail";
@@ -172,6 +173,30 @@
         sortMode = btn.getAttribute("data-sort");
         Array.prototype.forEach.call(document.querySelectorAll("#sortToggle .sort-btn"), function (b) {
           b.classList.toggle("active", b === btn);
+        });
+        rankShowAll = false;
+        renderRanking();
+        renderMap();
+      });
+    });
+
+    // 高铁时长筛选（多选；"不限"为清除）
+    Array.prototype.forEach.call(document.querySelectorAll("#railFilterBar .rain-chip"), function (chip) {
+      chip.addEventListener("click", function () {
+        var v = chip.getAttribute("data-rail");
+        if (v === "all") {
+          railFilter = [];
+        } else {
+          var n = parseInt(v, 10);
+          var idx = railFilter.indexOf(n);
+          if (idx >= 0) railFilter.splice(idx, 1);
+          else railFilter.push(n);
+          railFilter.sort(function (a, b) { return a - b; });
+        }
+        Array.prototype.forEach.call(document.querySelectorAll("#railFilterBar .rain-chip"), function (c) {
+          var cv = c.getAttribute("data-rail");
+          if (cv === "all") c.classList.toggle("active", railFilter.length === 0);
+          else c.classList.toggle("active", railFilter.indexOf(parseInt(cv, 10)) >= 0);
         });
         rankShowAll = false;
         renderRanking();
@@ -466,10 +491,26 @@
     return false;
   }
 
+  function railBucket(h) {
+    if (h == null) return 4;
+    if (h < 2) return 0;
+    if (h < 3) return 1;
+    if (h < 5) return 2;
+    if (h < 7) return 3;
+    return 4;
+  }
+
+  function passesRailFilter(id) {
+    if (!railFilter.length) return true;
+    var b = railBucket(resultMap[id].data.travel_h);
+    return railFilter.indexOf(b) >= 0;
+  }
+
   function filteredIds() {
     var fq = rankFilter.trim().toLowerCase();
     return Object.keys(resultMap).filter(function (id) {
       if (!passesRainFilter(id)) return false;
+      if (!passesRailFilter(id)) return false;
       if (fq && resultMap[id].data.name.indexOf(fq) < 0) return false;
       return true;
     });
@@ -507,6 +548,7 @@
           "<span>天气分 " + sc.weather + "</span>" +
           "<span>高" + sc.high + "%</span><span>低" + sc.low + "%</span>" +
           "<span>" + (sc.rainy <= inputs().rainDays ? "<span class='ok'>✓</span>" : "<span class='no'>✗</span>") + " 雨" + sc.rainy + "天</span>" +
+          "<span>🚄" + c.travel_h + "h" + (c.travel_real ? "" : "估") + (c.travel_via ? "·中转" : "") + "</span>" +
           (sc.estCount ? "<span class='est'>估算" + sc.estCount + "天</span>" : "") +
         "</div>" +
         "<div class='rank-meta rank-meta2'>" +
@@ -596,7 +638,7 @@
   }
 
   function buildMapOption() {
-    var data = Object.keys(resultMap).filter(passesRainFilter).map(function (id) {
+    var data = Object.keys(resultMap).filter(function (id) { return passesRainFilter(id) && passesRailFilter(id); }).map(function (id) {
       var r = resultMap[id];
       var cityObj = cities.find(function (x) { return x.id === id; });
       return {

@@ -12,6 +12,7 @@ var ASSETS = [
   "./china.json",
   "./data/cities.json",
   "./data/climate.json",
+  "./data/rail_times.json",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
