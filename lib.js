@@ -199,27 +199,65 @@
     }).catch(function () { return null; });
   }
 
-  /* ---------------- 高德 POI ---------------- */
+  /* ---------------- 高德 POI（严格筛选：只保留值得去的旅游资源） ---------------- */
+  var TOUR_TYPE_PRIORITY = { "110201": 0, "110202": 1, "110203": 2, "110200": 3 };
+  var FAMOUS_MEMORIAL = /(南京大屠杀|侵华日军|七三一|九一八|抗日战争|抗战纪念馆|毛泽东|周恩来|邓小平|孙中山|刘少奇|朱德|彭德怀|西柏坡|遵义会议|井冈山|延安革命|八一起义|南昌起义|古田会议|渡江战役|辽沈战役|淮海战役|平津战役|抗美援朝|红岩|雨花台|韶山|甲午|伪满皇宫|革命军事博物馆|国家博物馆|中山陵)/;
+  var FAMOUS_TEMPLE = /(少林寺|白马寺|灵隐寺|大昭寺|小昭寺|扎什伦布寺|塔尔寺|拉卜楞寺|色拉寺|哲蚌寺|甘丹寺|雍和宫|潭柘寺|戒台寺|红螺寺|独乐寺|隆兴寺|悬空寺|大相国寺|寒山寺|栖霞寺|鸡鸣寺|灵岩寺|国清寺|大慈恩寺|法门寺|兴教寺|大明寺|金山寺|天宁寺|广教寺|湛山寺|极乐寺|般若寺|慈恩寺|大佛寺|炳灵寺|艾提尕尔|清净寺|怀圣寺|凤凰寺|仙鹤寺|南关清真大寺|东关清真大寺|五当召|大召寺|席力图召|归元寺|麓山寺|开福寺|南普陀寺|开元寺|光孝寺|六榕寺|青羊宫|文殊院|昭觉寺|大慈寺|上清宫|崇圣寺|松赞林寺|普济寺|法雨寺|慧济寺|显通寺|塔院寺|菩萨顶|殊像寺|报国寺|万年寺|化城寺|肉身宝殿|广济寺|报恩寺|灵山寺|净慈寺|径山寺|阿育王寺|天童寺|七塔寺|雪窦寺|高明寺|南华寺|庆云寺|云门寺|东林寺|真如寺|玉佛寺|静安寺|龙华寺|西园寺|定慧寺|高旻寺|宝光寺|建福宫|天师洞|老君阁|太清宫|白云观|东岳庙)/;
+  var POI_BAD_NAME = /(公园|广场|游园|绿地|街心|步行街|商业街|小区|水上乐园|游乐场|游乐园|水世界|海世界|水上世界|动物园|植物园|海洋馆|水族馆|牧场|农庄|采摘|生态园|农业园|观光园|网红|弹幕墙|大观园|度假村|度假区|康养|温泉小镇|风光带|观光带|生态岛|撒欢|艺术岛|滨江带|景观带)/;
+  var POI_GOOD_PARK = /(国家森林公园|国家地质公园|国家湿地公园|世界地质公园|国家矿山公园|国家公园|遗址公园|国家级自然保护区|自然保护区)/;
+  var POI_SAME_CAP = { "森林公园": 2, "地质公园": 2, "湿地公园": 1, "遗址公园": 1, "国家公园": 1 };
+
+  function pickTourPois(pois, limit) {
+    var scored = [], seen = {};
+    (pois || []).forEach(function (p) {
+      var name = (p.name || "").trim();
+      if (!name) return;
+      var codes = (p.typecode || "").split("|").filter(Boolean);
+      var allowed = false, prio = 9;
+      codes.forEach(function (c) {
+        if (TOUR_TYPE_PRIORITY.hasOwnProperty(c)) { allowed = true; prio = Math.min(prio, TOUR_TYPE_PRIORITY[c]); }
+      });
+      var famous = FAMOUS_MEMORIAL.test(name) || FAMOUS_TEMPLE.test(name);
+      if (!allowed && !famous) return;
+      if (/城市湿地公园/.test(name)) return;
+      if (POI_BAD_NAME.test(name) && !POI_GOOD_PARK.test(name) && !famous) return;
+      var base = name.split(/[-—·(（]/)[0].trim();
+      if (seen[base]) return;
+      seen[base] = 1;
+      if (!allowed) prio = 6;
+      var rating = 0;
+      if (p.biz_ext && p.biz_ext.rating) rating = parseFloat(p.biz_ext.rating) || 0;
+      var loc = (p.location || "").split(",");
+      scored.push({
+        prio: prio, rating: rating, name: name,
+        type: (p.type || "").split(";").pop(),
+        address: p.address || p.adname || "",
+        tel: p.tel || "",
+        lng: loc.length > 1 ? +loc[0] : null,
+        lat: loc.length > 1 ? +loc[1] : null
+      });
+    });
+    scored.sort(function (a, b) { return (a.prio - b.prio) || (b.rating - a.rating); });
+    var counts = {}, out = [];
+    scored.forEach(function (it) {
+      var kind = null;
+      for (var k in POI_SAME_CAP) { if (it.name.indexOf(k) >= 0) { kind = k; break; } }
+      if (kind && (counts[kind] || 0) >= POI_SAME_CAP[kind]) return;
+      if (kind) counts[kind] = (counts[kind] || 0) + 1;
+      out.push(it);
+    });
+    return out.slice(0, limit);
+  }
+
   function amapPoi(cfg, cityName, keywords) {
     if (!cfg.amap_key) return Promise.resolve(null);
     var url = "https://restapi.amap.com/v3/place/text?key=" + encodeURIComponent(cfg.amap_key) +
-              "&city=" + encodeURIComponent(cityName) + "&citylimit=true&types=110000&offset=15&page=1" +
+              "&city=" + encodeURIComponent(cityName) + "&citylimit=true&types=110200&offset=30&page=1" +
               "&keywords=" + encodeURIComponent(keywords || "景点");
     return fetchJSON(url).then(function (resp) {
       if (resp.status !== "1" || !resp.pois) return null;
-      return resp.pois.slice(0, 12).map(function (p) {
-        var loc = (p.location || "").split(",");
-        var ext = p.biz_ext || {};
-        return {
-          name: p.name,
-          type: (p.type || "").split(";").pop(),
-          address: p.address || p.adname || "",
-          tel: p.tel || "",
-          rating: ext.rating || "",
-          lng: loc.length > 1 ? +loc[0] : null,
-          lat: loc.length > 1 ? +loc[1] : null
-        };
-      });
+      var picked = pickTourPois(resp.pois, 10);
+      return picked.length ? picked : null;
     }).catch(function () { return null; });
   }
 
