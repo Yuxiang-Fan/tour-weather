@@ -387,7 +387,7 @@
               date: iso, source: "qweather", source_label: "和风预报",
               condition: normalizeCondition(qd.textDay), condition_text: qd.textDay,
               tmax: +qd.tempMax, tmin: +qd.tempMin,
-              precip: +qd.precip, pop: +qd.pop, estimated: false
+              precip: +qd.precip, pop: (qd.pop !== undefined && qd.pop !== null && qd.pop !== "") ? +qd.pop : null, estimated: false
             });
           } else if (omMap[iso]) {
             var od = omMap[iso];
