@@ -287,13 +287,19 @@
 <script src="lib.js"></script>
 <script src="app.js"></script>
 <script>
+/* PWA：注册 Service Worker。
+   注意 controllerchange 的处理：首次安装时 SW 立刻接管，此时不能刷新页面，
+   否则用户刚好在操作（比如点了「开始分析」）会被整页刷新打断。只有原本就
+   有 SW 在管、后来换成新版本时，才刷新一次以用上新资源。 */
 if ('serviceWorker' in navigator) {
+  var hadController = !!navigator.serviceWorker.controller;
+  var reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!hadController) { hadController = true; return; }
+    if (!reloaded) { reloaded = true; window.location.reload(); }
+  });
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('sw.js').catch(function () {});
-    var refreshed = false;
-    navigator.serviceWorker.addEventListener('controllerchange', function () {
-      if (!refreshed) { refreshed = true; window.location.reload(); }
-    });
   });
 }
 </script>
