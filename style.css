@@ -57,6 +57,7 @@ main { max-width: 1280px; margin: 20px auto; padding: 0 18px; }
 .query-card .q-grid {
   display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;
 }
+.query-card .q-row-prov { grid-template-columns: 1fr 2fr; margin-top: 14px; align-items: start; }
 .query-card .q-row2 { grid-template-columns: 1fr 1fr 1fr 1fr; margin-top: 14px; }
 .query-card .q-row3 { grid-template-columns: 1fr 1fr 2fr; margin-top: 14px; }
 
@@ -132,6 +133,44 @@ input[type="range"] { width: 100%; accent-color: var(--brand); }
 .two-col { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
 .two-col .card { margin-bottom: 0; }
 .map-box { height: 460px; }
+
+/* 省份示意 */
+.province-card { border-left: 4px solid var(--brand); }
+.prov-body { display: grid; grid-template-columns: minmax(0, 680px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.prov-map-box { height: 520px; }
+.prov-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.prov-side-head { display: flex; align-items: baseline; gap: 8px; }
+.prov-side-title { font-weight: 700; font-size: 14px; }
+.prov-side-tip { margin-top: 2px; }
+.prov-preview { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
+.prov-summary {
+  display: flex; flex-direction: column; gap: 6px;
+  font-size: 12.5px; color: #4a5a70; line-height: 1.55;
+  border-top: 1px dashed var(--line); padding-top: 10px;
+}
+.prov-summary b { color: #1f2733; }
+.prov-chip {
+  border: 1px solid var(--line); background: #fbfcfe; color: #4a5a70;
+  font-size: 12.5px; padding: 5px 12px; border-radius: 999px; cursor: pointer;
+  font-family: inherit; transition: border-color .15s, background .15s;
+}
+.prov-chip:hover { border-color: var(--brand); color: var(--brand); }
+.prov-chip.on { background: #eaf2ff; border-color: #9cc0ff; color: #1d4fd7; font-weight: 600; }
+.prov-only-btn { padding: 6px 12px; white-space: nowrap; }
+.prov-only-btn.on { background: #eaf2ff; border-color: #9cc0ff; color: #1d4fd7; font-weight: 600; }
+.prov-tag {
+  margin-left: 6px; padding: 0 7px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
+  color: #1d4fd7; background: #eaf2ff; border: 1px solid #cfe0ff; vertical-align: middle;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .prov-body { grid-template-columns: 1fr; }
+  /* 小屏上全国地图太高会挤掉下面的城市列表，压矮一点 */
+  .prov-map-box { height: 340px; }
+  /* 标题别被右侧说明挤成两行：标题不折行，说明换到下一行 */
+  .province-card .card-head { flex-wrap: wrap; gap: 4px 10px; }
+  .province-card .card-head h2 { white-space: nowrap; }
+}
 
 /* rank list */
 .rank-filter { width: 150px; padding: 6px 10px; font-size: 13px; }
@@ -245,6 +284,7 @@ input[type="range"] { width: 100%; accent-color: var(--brand); }
   .chart-box { height: 240px; }
   .query-card .q-grid, .query-card .q-row2, .query-card .q-row3 { grid-template-columns: 1fr 1fr; gap: 10px; }
   .q-city { grid-column: 1 / -1; }
+  .query-card .q-row-prov { grid-template-columns: 1fr; }
   .q-actions { flex-wrap: wrap; gap: 8px; }
   .btn-primary, .btn-ghost { flex: 1; min-width: 130px; padding: 11px 12px; }
   .rank-item { padding: 8px 4px; gap: 8px; }
@@ -282,3 +322,95 @@ input[type="range"] { width: 100%; accent-color: var(--brand); }
 .visited-btn.on { background: #e9f9ef; border-color: #9be3b5; color: #15803d; }
 .my-visited-toggle { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; }
 .my-visited-toggle.on { background: #e9f9ef; border-color: #9be3b5; color: #15803d; }
+
+/* ============ 气温变化 / 演唱会标注 ============ */
+.swing-badge, .concert-badge {
+  display: inline-flex; align-items: center; gap: 2px;
+  margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 600; line-height: 1.6;
+  vertical-align: middle; white-space: nowrap;
+}
+.swing-cool { color: #1d4ed8; background: #e8f0ff; border: 1px solid #bfd4ff; }
+.swing-warm { color: #c2410c; background: #fff2e8; border: 1px solid #ffd2b0; }
+.swing-mix { color: #7c3aed; background: #f3e8ff; border: 1px solid #d8b4fe; }
+.swing-diurnal { color: #0f766e; background: #e6fffa; border: 1px solid #99f6e4; }
+.swing-range { color: #475569; background: #f1f5f9; border: 1px solid #cbd5e1; }
+.concert-badge { color: #9a3412; background: #fff7ed; border: 1px solid #fed7aa; }
+
+.alert-bar {
+  margin-bottom: 16px; padding: 10px 14px;
+  background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px;
+}
+.alert-title { font-size: 13px; font-weight: 700; color: #92400e; margin-bottom: 7px; }
+.alert-sub { font-weight: 400; color: #b45309; font-size: 12px; }
+.alert-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.alert-chip {
+  cursor: pointer; background: #fff; border: 1px solid #fcd34d;
+  border-radius: 999px; padding: 4px 10px; font-size: 12px; color: #78350f;
+}
+.alert-chip:hover { background: #fef3c7; }
+.alert-swing { border-color: #bfd4ff; color: #1d4ed8; background: #f4f8ff; }
+.alert-concert { border-color: #fed7aa; color: #9a3412; background: #fff7ed; }
+.alert-more { font-size: 12px; color: #b45309; align-self: center; }
+
+.swing-panel {
+  margin: 12px 0; padding: 12px 14px; border-radius: 12px;
+  background: #f8fafc; border: 1px solid var(--line); border-left: 4px solid #94a3b8;
+}
+.swing-panel.swing-cool { border-left-color: #2563eb; background: #f4f8ff; }
+.swing-panel.swing-warm { border-left-color: #dc2626; background: #fff7f4; }
+.swing-panel.swing-mix { border-left-color: #7c3aed; background: #faf5ff; }
+.swing-panel.swing-diurnal { border-left-color: #0d9488; background: #f0fdfa; }
+.swing-panel.swing-range { border-left-color: #64748b; background: #f8fafc; }
+.swing-title { font-weight: 700; margin-bottom: 6px; }
+.swing-list { font-size: 13px; color: #334155; }
+.swing-advice { margin-top: 6px; font-size: 12.5px; color: #475569; }
+.swing-note { margin-top: 4px; font-size: 11.5px; color: var(--muted); }
+
+.concert-panel { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 12px; padding: 12px 14px; }
+.concert-item { padding: 6px 0; border-bottom: 1px dashed #fdba74; }
+.concert-item:last-of-type { border-bottom: none; }
+.concert-name { font-weight: 700; color: #9a3412; }
+.concert-meta { font-size: 12px; color: #7c2d12; margin-top: 2px; }
+.concert-link { font-size: 12px; color: #c2410c; text-decoration: none; }
+.concert-link:hover { text-decoration: underline; }
+.concert-tip { margin-top: 6px; font-size: 12px; color: #9a3412; line-height: 1.5; }
+
+@media (max-width: 600px) {
+  .swing-badge, .concert-badge { font-size: 9.5px; padding: 0 6px; margin-left: 4px; }
+  .alert-bar { padding: 8px 10px; }
+  .alert-chip { font-size: 11px; padding: 3px 8px; }
+  .swing-list, .swing-advice { font-size: 12px; }
+}
+.rank-title { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; min-width: 0; }
+.concert-updated { margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+
+/* ============ 每月推荐 ============ */
+.monthly-card { border-left: 4px solid var(--brand); }
+.monthly-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.monthly-item {
+  background: #f8fafc; border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 12px; cursor: pointer; transition: border-color .15s, background .15s, transform .1s;
+}
+.monthly-item:hover { border-color: #9cc0ff; background: #f4f8ff; transform: translateY(-1px); }
+.monthly-item.selected { border-color: #9be3b5; background: #f0fdf4; }
+.mi-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.mi-name { font-weight: 700; font-size: 15px; }
+.mi-tag { font-size: 11px; color: #34509e; background: #eef4ff; border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+.mi-reason { font-size: 12.5px; color: #475569; margin-top: 5px; line-height: 1.45; }
+.mi-selected { font-size: 11px; color: #15803d; margin-top: 4px; font-weight: 600; }
+.monthly-actions { display: flex; align-items: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.monthly-actions .btn-primary { padding: 8px 14px; }
+.monthly-source { margin-top: 8px; font-size: 11px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 900px) {
+  .monthly-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .monthly-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .monthly-item { padding: 8px 9px; }
+  .mi-name { font-size: 14px; }
+  .mi-reason { font-size: 11.5px; }
+}
+@media (max-width: 340px) {
+  .monthly-grid { grid-template-columns: 1fr; }
+}

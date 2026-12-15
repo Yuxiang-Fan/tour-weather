@@ -42,6 +42,19 @@
       </div>
     </div>
 
+    <div class="q-grid q-row-prov">
+      <div class="field">
+        <label>省份（可选）</label>
+        <select id="provinceSel">
+          <option value="">不限（只分析已选城市）</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>本省概览</label>
+        <div class="hint" id="provinceHint">选省份后，分析时自动纳入本省全部候选城市</div>
+      </div>
+    </div>
+
     <div class="q-grid q-row2">
       <div class="field slider-field">
         <label>期望最高温度 <b class="val" id="tmaxVal">26</b>°C</label>
@@ -107,8 +120,43 @@
     </div>
   </section>
 
+  <!-- ============ 每月推荐 ============ -->
+  <section id="monthlyCard" class="card monthly-card hidden">
+    <div class="card-head">
+      <h2 id="monthlyTitle">📅 本月推荐</h2>
+      <span class="hint">季节气候 + 权威旅行榜单</span>
+    </div>
+    <div id="monthlyGrid" class="monthly-grid"></div>
+    <div class="monthly-actions">
+      <button id="btnMonthlyAnalyze" class="btn-primary">一键分析推荐城市</button>
+      <span id="monthlyHint" class="hint"></span>
+    </div>
+    <div id="monthlySource" class="monthly-source"></div>
+  </section>
+
+  <!-- ============ 省份示意 ============ -->
+  <section id="provinceCard" class="card province-card hidden">
+    <div class="card-head">
+      <h2 id="provinceTitle">🗺 省份示意</h2>
+      <span id="provinceLegend" class="hint"></span>
+    </div>
+    <div class="prov-body">
+      <div id="provinceMap" class="map-box prov-map-box"></div>
+      <div class="prov-side">
+        <div class="prov-side-head">
+          <span class="prov-side-title">本省候选城市</span>
+          <span id="provinceCount" class="muted"></span>
+        </div>
+        <div id="provincePreview" class="prov-preview"><span class="hint">未选择省份</span></div>
+        <div id="provinceSummary" class="prov-summary"></div>
+        <div class="hint prov-side-tip">点击城市名可加入/移出「目的城市」；分析后排行里可用「只看本省」过滤。</div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ 结果区 ============ -->
   <section id="results" class="hidden">
+    <div id="alertBar" class="alert-bar hidden"></div>
     <div class="two-col">
       <div class="card">
         <div class="card-head"><h2>🗺 匹配地图</h2><span id="mapLegend" class="hint"></span></div>
@@ -122,6 +170,7 @@
               <button class="sort-btn active" data-sort="overall">综合分</button>
               <button class="sort-btn" data-sort="tourism">旅游分</button>
             </div>
+            <button id="btnOnlyProv" class="mini-btn prov-only-btn hidden" title="只显示所选省份的候选城市">只看本省</button>
             <input id="rankFilter" class="rank-filter" type="text" placeholder="筛选城市…">
           </div>
         </div>
@@ -153,7 +202,7 @@
     </div>
   </section>
 
-  <footer class="foot">数据来源：和风天气 / Open-Meteo / 高德开放平台 ｜ 本应用仅本地运行，数据不出本机</footer>
+  <footer id="footSources" class="foot">数据来源：和风天气 / Open-Meteo / 高德开放平台 / 大麦演出（本地快照） ｜ 本应用仅本地运行，数据不出本机</footer>
 </main>
 
 <!-- ============ 设置弹窗 ============ -->
@@ -211,6 +260,11 @@
         <li>复制生成的 Key 粘贴到上方并「测试」。</li>
         <li>未配置时，攻略将使用内置精选景点数据。</li>
       </ol>
+    </details>
+    <details class="guide" id="concertGuide">
+      <summary>🎤 演唱会提醒数据怎么更新（不需要 API Key）</summary>
+      <p class="muted">此功能仅在电脑端本地版启用：选中城市或开始分析时会自动刷新（6 小时内不重复请求大麦）。手机静态版没有本地脚本，直接不显示演唱会提醒。也可以手动运行
+        <code>D:\anaconda\python.exe scripts\refresh_concerts.py</code> 刷新。默认只保留一线明星，跑完刷新页面即可看到标注。</p>
     </details>
   </div>
 </div>

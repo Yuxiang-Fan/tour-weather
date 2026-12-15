@@ -1,6 +1,6 @@
 /* sw.js — 网络优先策略：在线时始终获取最新内容并更新缓存；离线时回退到缓存。
    （v1 的"缓存优先"导致更新数据后仍显示旧内容，v2 已修正） */
-var CACHE = "tour-weather-v2";
+var CACHE = "tour-weather-v4";
 
 var ASSETS = [
   "./",
@@ -13,6 +13,8 @@ var ASSETS = [
   "./data/cities.json",
   "./data/climate.json",
   "./data/rail_times.json",
+  "./data/concerts.json",
+  "./data/monthly_picks.json",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -22,7 +24,10 @@ var ASSETS = [
 self.addEventListener("install", function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      return cache.addAll(ASSETS);
+      // 逐个加入：某个可选文件缺失时不至于让整个 Service Worker 安装失败
+      return Promise.all(ASSETS.map(function (url) {
+        return cache.add(url).catch(function () {});
+      }));
     }).then(function () { return self.skipWaiting(); })
   );
 });
