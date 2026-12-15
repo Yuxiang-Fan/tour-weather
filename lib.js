@@ -7,8 +7,9 @@
   var CFG_KEY = "tourWeatherConfigV1";
 
   /* 默认配置（可在设置页修改，保存到本机 localStorage）。
-     注意：手机版会把以下 Key 编译进网页里，发布到公开网址后理论上可被他人看到。
-     如介意，可在设置页清空后重新输入，或到各平台控制台重新生成 Key。 */
+     本仓库不内置任何 API Key：想用和风的中文天气文案/生活指数/实时景点，请到
+     https://dev.qweather.com 与 https://lbs.amap.com 免费申请，然后在设置页填入。
+     不填也能用：天气走 Open-Meteo，远期走本地气候平均。 */
   var DEFAULTS = {
     qweather_host: "",
     qweather_key: "",
@@ -513,8 +514,11 @@
   /* ---------------- 设置页测试 ---------------- */
   function testQweather(cfg) {
     var base = qwBase(cfg);
-    if (!base) return Promise.resolve({ ok: false, message: "未设置 API Host（控制台→设置 查看）" });
+    if (!cfg.qweather_key && !base) {
+      return Promise.resolve({ ok: false, message: "未配置：到 dev.qweather.com 免费申请 Key 与 API Host，填在上方" });
+    }
     if (!cfg.qweather_key) return Promise.resolve({ ok: false, message: "未填写和风 Key" });
+    if (!base) return Promise.resolve({ ok: false, message: "未设置 API Host（和风控制台→设置 查看）" });
     var url = base + "/geo/v2/city/lookup?location=" + encodeURIComponent("北京") +
               "&number=1&key=" + encodeURIComponent(cfg.qweather_key);
     return fetchJSON(url).then(function (resp) {

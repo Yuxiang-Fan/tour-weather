@@ -21,6 +21,18 @@
 </header>
 
 <main>
+  <!-- ============ 首次使用提示（未配置 Key 时显示） ============ -->
+  <div id="keyTip" class="key-tip hidden">
+    <div class="key-tip-text">
+      <b>没有内置 API Key。</b>不填也能用：天气走 Open-Meteo，远期走本地气候平均。
+      想显示和风的中文天气文案、生活指数和实时景点，可以去「设置」填自己的免费 Key（各 1 分钟）。
+    </div>
+    <div class="key-tip-actions">
+      <button id="btnKeyTipSet" class="mini-btn" type="button">去设置</button>
+      <button id="btnKeyTipClose" class="mini-btn" type="button">知道了</button>
+    </div>
+  </div>
+
   <!-- ============ 查询区 ============ -->
   <section class="card query-card">
     <div class="q-grid">
@@ -209,7 +221,7 @@
 <div id="settingsModal" class="modal hidden">
   <div class="modal-box card">
     <h2>⚙ 数据源设置</h2>
-    <p class="muted">Key 仅保存在本机 config.json，不会上传。未填写 Key 时，应用自动使用 Open-Meteo 免费数据与内置精选攻略运行。</p>
+    <p class="muted">Key 只保存在本机浏览器（localStorage），不会上传到任何服务器。未填写 Key 时，应用自动使用 Open-Meteo 免费数据与内置精选攻略运行。</p>
 
     <div class="field">
       <label>和风天气 API Host（免费，必填）— 你的专属地址，控制台→设置 里查看</label>

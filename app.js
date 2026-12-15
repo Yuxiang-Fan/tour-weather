@@ -252,9 +252,13 @@
   function updateModeBadge() {
     var parts = [];
     var qwOk = config.qweather_host && config.qweather_key;
-    parts.push(qwOk ? "和风已接入" : "预览模式（Open-Meteo免费数据）");
+    parts.push(qwOk ? "和风已接入" : "预览模式");
     if (config.amap_key) parts.push("高德已接入");
-    $("modeBadge").textContent = parts.join(" · ");
+    var el = $("modeBadge");
+    el.textContent = parts.join(" · ");
+    el.title = qwOk
+      ? "已接入和风天气与高德开放平台"
+      : "预览模式：天气走 Open-Meteo 免费数据，超出预报范围的日期用本地气候平均估算";
   }
 
   /* ---------------- 城市选择 ---------------- */
@@ -884,6 +888,24 @@
       b.onclick = function () { testKey(b.getAttribute("data-test")); };
     });
     $("btnSaveConfig").onclick = saveConfig;
+
+    maybeShowKeyTip();
+  }
+
+  /* 首次使用提示：没配 Key 且用户没点过「知道了」时显示一次 */
+  function maybeShowKeyTip() {
+    var box = $("keyTip");
+    if (!box) return;
+    var cfg = APP.loadConfig();
+    var dismissed = false;
+    try { dismissed = localStorage.getItem("tourWeatherKeyTipDismissed") === "1"; } catch (e) {}
+    if (cfg.qweather_key || cfg.amap_key || dismissed) { box.classList.add("hidden"); return; }
+    box.classList.remove("hidden");
+    $("btnKeyTipSet").onclick = function () { openSettings(); };
+    $("btnKeyTipClose").onclick = function () {
+      box.classList.add("hidden");
+      try { localStorage.setItem("tourWeatherKeyTipDismissed", "1"); } catch (e) {}
+    };
   }
 
   function maybeReanalyze() {
@@ -1006,8 +1028,11 @@
             concerts: concertsForCity(c, start, end)
           };
         });
-        computeAllScores();
+        // 先显示结果区再渲染：地图/详情图在隐藏容器里初始化会拿到 0 宽度，画不出来
         $("results").classList.remove("hidden");
+        computeAllScores();
+        if (mapChart) mapChart.resize();
+        if (detailChart) detailChart.resize();
         var msg = all ? ("已分析全部 " + data.cities.length + " 个城市，按匹配度排行")
           : province ? ("已分析 " + province + " " + data.cities.length + " 个候选城市" +
               (anyEst ? "，部分日期为气候估算" : ""))
@@ -1415,6 +1440,7 @@
   /* ---------------- 地图 ---------------- */
   function renderMap() {
     var el0 = $("map");
+    if (mapChart) mapChart.resize();
     if (!mapChart) {
       mapChart = echarts.init(el0);
       ensureChinaGeo().then(function (geo) {
@@ -1977,6 +2003,7 @@
     updateModeBadge();
     $("settingsModal").classList.add("hidden");
     toast("设置已保存");
+    maybeShowKeyTip();
   }
 
   document.addEventListener("DOMContentLoaded", init);

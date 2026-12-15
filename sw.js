@@ -1,6 +1,6 @@
 /* sw.js — 网络优先策略：在线时始终获取最新内容并更新缓存；离线时回退到缓存。
    （v1 的"缓存优先"导致更新数据后仍显示旧内容，v2 已修正） */
-var CACHE = "tour-weather-v4";
+var CACHE = "tour-weather-v5";
 
 var ASSETS = [
   "./",
