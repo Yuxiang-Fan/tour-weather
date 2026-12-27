@@ -37,10 +37,15 @@
   <section class="card query-card">
     <div class="q-grid">
       <div class="field q-city">
-        <label>目的城市（可多选，最多 6 个）</label>
+        <label>目的城市（可多选，不限数量）</label>
         <div class="city-picker">
           <input id="citySearch" type="text" placeholder="输入城市名或拼音搜索，如：北京 / beijing" autocomplete="off">
           <div id="cityDrop" class="city-drop hidden"></div>
+        </div>
+        <div class="city-quick">
+          <button id="btnSelectAllCities" class="mini-btn" type="button">全选全部城市</button>
+          <button id="btnClearCities" class="mini-btn" type="button">清空</button>
+          <span id="cityCountHint" class="hint"></span>
         </div>
         <div id="selectedChips" class="chips"></div>
       </div>
@@ -51,6 +56,28 @@
       <div class="field">
         <label>返回日期</label>
         <input id="endDate" type="date">
+      </div>
+    </div>
+
+    <!-- 日期模式 / 行程天数 / 旅游天数区间匹配 -->
+    <div class="q-grid q-row-mode">
+      <div class="field">
+        <label>日期安排</label>
+        <select id="dateMode">
+          <option value="fixed">固定日期</option>
+          <option value="flex">未来 15 天内灵活安排</option>
+        </select>
+        <div class="hint" id="dateModeHint">按上面的起止日期分析</div>
+      </div>
+      <div class="field">
+        <label>行程天数 n</label>
+        <input id="tripDays" type="number" min="1" max="15" step="1" value="5" disabled>
+        <div class="hint" id="tripDaysHint">固定日期模式下由起止日期自动计算</div>
+      </div>
+      <div class="field">
+        <label>旅游天数匹配</label>
+        <label class="check-line"><input type="checkbox" id="daysFitOnly" checked> 只看建议游玩天数合适的城市</label>
+        <div class="hint" id="daysFitHint">行程 n 天在「建议天数 ±1 天」内视为合适</div>
       </div>
     </div>
 

@@ -483,6 +483,8 @@
         return buildCitySeries(cfg, city, startDate, endDate, climateData).then(function (days) {
           var dist = haversineKm(origin.lat, origin.lon, city.lat, city.lon);
           var baked = (mode === "rail" && railSet) ? railSet[cid] : null;
+          var info = travelInfo(dist, mode);
+          var feasible = baked ? true : info.feasible;
           var tf;
           if (baked) {
             tf = travelFitFromHours(baked.h, tripDays, dist, true);
@@ -493,9 +495,11 @@
           days.forEach(function (d) { if (srcs.indexOf(d.source) < 0) srcs.push(d.source); });
           return {
             id: cid, name: city.name, province: city.province, days: days, sources: srcs,
+            suggested_days: city.suggested_days,
             tourism: city.tourism != null ? city.tourism : 80,
             dist_km: Math.round(dist),
             travel_h: tf.oneWayH, travel_fit: tf.fit,
+            travel_feasible: feasible, travel_mode: mode,
             travel_real: !!baked,
             travel_via: baked && baked.via ? baked.via : "",
             travel_train: baked && baked.train ? baked.train : "",
@@ -567,7 +571,9 @@
     geocode: geocode,
     testQweather: testQweather,
     testAmap: testAmap,
-    haversineKm: haversineKm
+    haversineKm: haversineKm,
+    travelFit: travelFit,
+    travelFitFromHours: travelFitFromHours
   };
 
   window.APP = APP;

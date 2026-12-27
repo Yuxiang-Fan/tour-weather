@@ -37,6 +37,7 @@
   var monthlySource = "";
   var monthlyNote = "";
   var monthlyLoaded = false;
+  var resultFlex = false;   // 当前 resultMap 是否为「15 天序列 + 本地滑窗」结果
 
   var COND_ICON = {
     "晴": "☀️", "多云": "⛅", "阴": "☁️", "小雨": "🌦️", "阵雨": "🌦️",
@@ -144,10 +145,18 @@
   }
 
   function updateConcertAnnotations() {
-    if (!currentTrip || !Object.keys(resultMap).length) return;
+    if (!Object.keys(resultMap).length) return;
     Object.keys(resultMap).forEach(function (id) {
       var r = resultMap[id];
-      if (r && r.data) r.concerts = concertsForCity(r.data, currentTrip.start, currentTrip.end);
+      if (!r) return;
+      var base = r.base || r.data;
+      if (!base) return;
+      if (r.windows && r.windows.length) {
+        var win = activeWindowOf(r);
+        if (win) r.concerts = concertsForCity(base, win.start, win.end);
+      } else if (currentTrip) {
+        r.concerts = concertsForCity(base, currentTrip.start, currentTrip.end);
+      }
     });
     renderRanking();
     renderMap();
@@ -228,6 +237,11 @@
         cities = res.cities;
         updateModeBadge();
         setDefaultDates();
+        // 恢复上次的日期模式 / 行程天数 / 天数匹配开关
+        if (config.flex_mode === "flex") $("dateMode").value = "flex";
+        if (config.trip_days != null) $("tripDays").value = clampInt(config.trip_days, 1, 15, 5);
+        if (config.days_fit_only === false) $("daysFitOnly").checked = false;
+        syncDateModeUI();
         bindUI();
         populateProvinceSelect();
         applyProvince(config.province || "", { noSave: true, noRerender: true });
@@ -237,16 +251,130 @@
       .catch(function (e) { toast("初始化失败：" + e); });
   }
 
+  function fmtDateObj(d) {
+    var m = ("0" + (d.getMonth() + 1)).slice(-2);
+    var day = ("0" + d.getDate()).slice(-2);
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+
+  function isoToDate(s) {
+    var p = String(s || "").split("-");
+    if (p.length !== 3) return new Date(NaN);
+    return new Date(+p[0], +p[1] - 1, +p[2]);
+  }
+
+  function dateDiffDays(a, b) {
+    var da = isoToDate(a), db = isoToDate(b);
+    if (isNaN(da.getTime()) || isNaN(db.getTime())) return 0;
+    return Math.round((db - da) / 86400000);
+  }
+
+  function clampInt(v, lo, hi, def) {
+    var n = parseInt(v, 10);
+    if (isNaN(n)) n = def;
+    return Math.max(lo, Math.min(hi, n));
+  }
+
+  function isFlexMode() {
+    return !!($("dateMode") && $("dateMode").value === "flex");
+  }
+
+  function flexDays() {
+    return clampInt($("tripDays") ? $("tripDays").value : 5, 1, 15, 5);
+  }
+
+  /* 未来 15 天 = 今天起连续 15 个自然日（今天 ~ 今天+14） */
+  function flexRange() {
+    var s = new Date();
+    s.setHours(0, 0, 0, 0);
+    var e = new Date(s);
+    e.setDate(e.getDate() + 14);
+    return { start: fmtDateObj(s), end: fmtDateObj(e), days: 15 };
+  }
+
+  function fixedTripDays() {
+    var s = $("startDate") ? $("startDate").value : "";
+    var e = $("endDate") ? $("endDate").value : "";
+    if (!s || !e) return 0;
+    var d = dateDiffDays(s, e) + 1;
+    return d >= 1 ? d : 0;
+  }
+
+  /* 当前输入对应的行程天数（还没分析时用于提示） */
+  function currentTripDays() {
+    if (isFlexMode()) return flexDays();
+    return fixedTripDays() || flexDays();
+  }
+
+  /* 当前结果对应的行程天数（已分析时以结果为准，切模式但未重跑时不会误用新输入） */
+  function activeTripDays() {
+    if (Object.keys(resultMap).length) {
+      if (resultFlex) return flexDays();
+      if (currentTrip && currentTrip.start && currentTrip.end) {
+        var d = dateDiffDays(currentTrip.start, currentTrip.end) + 1;
+        if (d >= 1) return d;
+      }
+    }
+    return currentTripDays();
+  }
+
+  /* 城市「合适旅游天数区间」口径：建议游玩天数 s 的 ±1 天，即 [max(1, s-1), s+1] */
+  function daysFitFor(city, n) {
+    var s = (city && city.suggested_days != null) ? +city.suggested_days : 3;
+    var lo = Math.max(1, s - 1), hi = s + 1;
+    var kind = n === s ? "exact" : (n >= lo && n <= hi ? "near" : (n < lo ? "short" : "long"));
+    var label = kind === "exact" ? ("建议" + s + "天 · 正好")
+      : kind === "near" ? ("建议" + s + "天 · 合适")
+      : kind === "short" ? ("建议" + s + "天 · 偏短")
+      : ("建议" + s + "天 · 偏长");
+    return { ok: kind === "exact" || kind === "near", kind: kind, label: label, s: s, lo: lo, hi: hi, n: n };
+  }
+
+  function daysFitTagHtml(city, n) {
+    var f = daysFitFor(city, n);
+    return "<span class='fit-tag fit-" + f.kind + "' title='建议游玩 " + f.s + " 天，合适区间 " + f.lo + "–" + f.hi + " 天'>" +
+      (f.ok ? "✓ " : "") + esc(f.label) + "</span>";
+  }
+
+  function syncDateModeUI() {
+    var flex = isFlexMode();
+    var startEl = $("startDate"), endEl = $("endDate"), tripEl = $("tripDays");
+    if (!startEl || !endEl || !tripEl) return;
+    startEl.disabled = flex;
+    endEl.disabled = flex;
+    tripEl.disabled = !flex;
+    var dh = $("dateModeHint"), th = $("tripDaysHint"), fh = $("daysFitHint");
+    if (flex) {
+      var fr = flexRange(), n = flexDays();
+      if (dh) dh.textContent = "未来 15 天：" + fr.start.slice(5) + " ~ " + fr.end.slice(5) +
+        "（今天起 15 天），自动为每城挑选最佳连续 " + n + " 天";
+      if (th) th.textContent = "共 " + (15 - n + 1) + " 个候选窗口；每城只取一次 15 天预报，本地滑窗评分";
+    } else {
+      var d = fixedTripDays();
+      if (d > 0) tripEl.value = d;
+      if (dh) dh.textContent = "按上面的起止日期分析；想自动挑日期请切到「未来 15 天内灵活安排」";
+      if (th) th.textContent = "固定日期模式下由起止日期自动计算" + (d > 0 ? "（当前 " + d + " 天）" : "") + "；切到灵活安排可按 n 天找窗口";
+    }
+    if (fh) {
+      var n2 = currentTripDays();
+      fh.textContent = "当前行程 " + n2 + " 天；建议游玩天数 ±1 天视为合适" +
+        (isFlexMode() ? "（" + flexDays() + " 天窗口）" : "");
+    }
+  }
+
+  function saveQueryPrefs() {
+    config = APP.loadConfig();
+    config.flex_mode = isFlexMode() ? "flex" : "fixed";
+    config.trip_days = flexDays();
+    config.days_fit_only = !!($("daysFitOnly") && $("daysFitOnly").checked);
+    APP.saveConfig(config);
+  }
+
   function setDefaultDates() {
     var t = new Date();
-    var fmt = function (d) {
-      var m = ("0" + (d.getMonth() + 1)).slice(-2);
-      var day = ("0" + d.getDate()).slice(-2);
-      return d.getFullYear() + "-" + m + "-" + day;
-    };
     var end = new Date(t); end.setDate(end.getDate() + 6);
-    $("startDate").value = fmt(t);
-    $("endDate").value = fmt(end);
+    $("startDate").value = fmtDateObj(t);
+    $("endDate").value = fmtDateObj(end);
   }
 
   function updateModeBadge() {
@@ -264,7 +392,6 @@
   /* ---------------- 城市选择 ---------------- */
   function addCity(c) {
     if (!c) return false;
-    if (selectedIds.length >= 6) { toast("最多选择 6 个城市"); return false; }
     if (selectedIds.indexOf(c.id) >= 0) return false;
     selectedIds.push(c.id);
     var search = $("citySearch");
@@ -282,18 +409,52 @@
     var box = $("selectedChips");
     if (!box) return;
     box.innerHTML = "";
-    selectedIds.forEach(function (id) {
-      var c = cities.find(function (x) { return x.id === id; });
-      if (!c) return;
-      var chip = el("span", "chip", esc(c.name) + "<span class='x'>✕</span>");
+    // 城市很多时不逐个铺 chip，折叠成一条汇总，避免把页面撑爆
+    if (selectedIds.length > 12) {
+      var allSel = cities.length > 0 && selectedIds.length === cities.length;
+      var chip = el("span", "chip", (allSel ? "已选全部 " : "已选 ") + selectedIds.length +
+        " 个城市<span class='x'>✕</span>");
       chip.querySelector(".x").onclick = function () {
-        selectedIds = selectedIds.filter(function (x) { return x !== id; });
+        selectedIds = [];
         renderChips();
       };
       box.appendChild(chip);
-    });
+    } else {
+      selectedIds.forEach(function (id) {
+        var c = cities.find(function (x) { return x.id === id; });
+        if (!c) return;
+        var chip = el("span", "chip", esc(c.name) + "<span class='x'>✕</span>");
+        chip.querySelector(".x").onclick = function () {
+          selectedIds = selectedIds.filter(function (x) { return x !== id; });
+          renderChips();
+        };
+        box.appendChild(chip);
+      });
+    }
+    var cntHint = $("cityCountHint");
+    if (cntHint) {
+      cntHint.textContent = selectedIds.length
+        ? ("已选 " + selectedIds.length + " 个" + (cities.length && selectedIds.length === cities.length ? "（全部）" : ""))
+        : "可搜索添加，或点「全选全部城市」";
+    }
     renderMonthlyPicks();
     renderProvincePreview();
+  }
+
+  function selectAllCities() {
+    if (!cities.length) { toast("城市数据未加载完成，请稍候"); return; }
+    selectedIds = cities.map(function (c) { return c.id; });
+    renderChips();
+    maybeAutoRefreshConcerts();
+    var hint = $("queryHint");
+    if (hint) hint.textContent = "已选择全部 " + cities.length + " 个城市，点「开始分析」即可";
+  }
+
+  function clearCities() {
+    selectedIds = [];
+    renderChips();
+    var hint = $("queryHint");
+    if (hint) hint.textContent = "";
   }
 
   /* ---------------- 每月推荐 ---------------- */
@@ -333,7 +494,7 @@
     if (btn) {
       btn.disabled = !valid.length;
       btn.onclick = function () {
-        selectedIds = valid.map(function (x) { return x.city.id; }).slice(0, 6);
+        selectedIds = valid.map(function (x) { return x.city.id; });
         renderChips();
         analyze(false);
       };
@@ -341,7 +502,7 @@
     var source = $("monthlySource");
     if (source) source.textContent = monthlySource;
     var hint = $("monthlyHint");
-    if (hint) hint.textContent = monthlyNote || "点击城市卡片加入选择，最多 6 个";
+    if (hint) hint.textContent = monthlyNote || "点击城市卡片加入选择，不限数量";
     card.classList.remove("hidden");
   }
 
@@ -752,10 +913,61 @@
     search.addEventListener("input", function () { renderDrop(); });
     search.addEventListener("focus", function () { renderDrop(); });
     var startEl = $("startDate");
-    if (startEl) startEl.addEventListener("change", renderMonthlyPicks);
+    if (startEl) startEl.addEventListener("change", function () { syncDateModeUI(); renderMonthlyPicks(); });
+    var endEl = $("endDate");
+    if (endEl) endEl.addEventListener("change", function () { syncDateModeUI(); });
     document.addEventListener("click", function (e) {
       if (!e.target.closest(".city-picker")) drop.classList.add("hidden");
     });
+
+    var btnSelAll = $("btnSelectAllCities");
+    if (btnSelAll) btnSelAll.onclick = selectAllCities;
+    var btnClear = $("btnClearCities");
+    if (btnClear) btnClear.onclick = clearCities;
+
+    // 日期模式：固定日期 / 未来 15 天内灵活安排
+    var dateModeEl = $("dateMode");
+    if (dateModeEl) {
+      dateModeEl.addEventListener("change", function () {
+        syncDateModeUI();
+        saveQueryPrefs();
+        renderMonthlyPicks();
+        var hasRes = Object.keys(resultMap).length > 0;
+        if (hasRes && resultFlex !== isFlexMode()) {
+          var qh = $("queryHint");
+          if (qh) qh.textContent = "日期安排已切换，点「开始分析」按新方式重新计算（已加载的预报会复用缓存）";
+        }
+      });
+    }
+
+    // 行程天数 n（仅灵活模式可编辑；改 n 后若已有 15 天序列，直接在本地重算窗口，不再请求 API）
+    var tripEl = $("tripDays");
+    if (tripEl) {
+      tripEl.addEventListener("input", function () { syncDateModeUI(); });
+      tripEl.addEventListener("change", function () {
+        tripEl.value = clampInt(tripEl.value, 1, 15, 5);
+        syncDateModeUI();
+        saveQueryPrefs();
+        if (Object.keys(resultMap).length && resultFlex) {
+          computeAllScores();
+          toast("已按 " + flexDays() + " 天行程重新挑选窗口");
+        }
+      });
+    }
+
+    // 只看旅游天数合适的城市（本地过滤，不重新请求）
+    var fitCb = $("daysFitOnly");
+    if (fitCb) {
+      fitCb.addEventListener("change", function () {
+        syncDateModeUI();
+        saveQueryPrefs();
+        if (Object.keys(resultMap).length) {
+          rankShowAll = false;
+          renderRanking();
+          renderMap();
+        }
+      });
+    }
 
     $("btnAll").onclick = function () {
       if (!cities.length) { toast("城市数据未加载完成，请稍候"); return; }
@@ -910,9 +1122,17 @@
 
   function maybeReanalyze() {
     if (!Object.keys(resultMap).length) return;
-    if (Date.now() - (maybeReanalyze._last || 0) > 350) {
-      maybeReanalyze._last = Date.now();
+    var now = Date.now();
+    if (now - (maybeReanalyze._last || 0) > 350) {
+      maybeReanalyze._last = now;
       computeAllScores();
+    } else {
+      // 节流窗口内的最后一次输入不能被吞掉：安排一次尾调用
+      clearTimeout(maybeReanalyze._timer);
+      maybeReanalyze._timer = setTimeout(function () {
+        maybeReanalyze._last = Date.now();
+        computeAllScores();
+      }, 360);
     }
   }
 
@@ -980,15 +1200,26 @@
 
   /* ---------------- 分析 ---------------- */
   function analyze(all) {
-    var start = $("startDate").value, end = $("endDate").value;
+    var flex = isFlexMode();
+    var start, end, n;
+    if (flex) {
+      n = flexDays();
+      $("tripDays").value = n;
+      var fr = flexRange();
+      start = fr.start; end = fr.end;
+    } else {
+      start = $("startDate").value; end = $("endDate").value;
+      if (!start || !end) { toast("请选择出发和返回日期"); return; }
+      if (start > end) { toast("返回日期不能早于出发日期"); return; }
+      n = dateDiffDays(start, end) + 1;
+    }
     if (!all && !selectedIds.length && !province) {
       toast("请先选择至少一个城市，或选择一个省份（也可用「分析全部城市」）");
       return;
     }
-    if (!start || !end) { toast("请选择出发和返回日期"); return; }
-    if (start > end) { toast("返回日期不能早于出发日期"); return; }
 
-    currentTrip = { start: start, end: end };
+    resultFlex = flex;
+    currentTrip = { start: start, end: end, flex: flex, days: n };
     maybeAutoRefreshConcerts();
     allMode = !!all;
     $("btnAnalyze").disabled = true;
@@ -998,8 +1229,15 @@
       // 省份模式：本省全部候选城市 + 手动选中的城市（去重）
       provinceCityIds().forEach(function (id) { if (ids.indexOf(id) < 0) ids.push(id); });
     }
-    var label = all ? ("正在分析全部 " + cities.length + " 个城市，首次约需 1-2 分钟…")
-      : (province ? ("正在分析 " + province + " " + ids.length + " 个候选城市…") : "分析中…");
+    var label;
+    if (all) {
+      label = flex ? ("正在分析全部 " + cities.length + " 个城市（未来 15 天滑窗）…")
+        : ("正在分析全部 " + cities.length + " 个城市，首次约需 1-2 分钟…");
+    } else if (flex) {
+      label = "正在分析 " + ids.length + " 个城市（未来 15 天滑窗）…";
+    } else {
+      label = province ? ("正在分析 " + province + " " + ids.length + " 个候选城市…") : "分析中…";
+    }
     $("btnAnalyze").textContent = label;
     resultMap = {};
     activeCityId = null;
@@ -1023,9 +1261,13 @@
 
         data.cities.forEach(function (c) {
           resultMap[c.id] = {
+            base: c,
             data: c,
+            windows: null,
+            bestOffset: 0,
+            activeOffset: 0,
             swing: analyzeTempSwing(c.days),
-            concerts: concertsForCity(c, start, end)
+            concerts: concertsForCity(c, flex ? c.days[0].date : start, flex ? c.days[c.days.length - 1].date : end)
           };
         });
         // 先显示结果区再渲染：地图/详情图在隐藏容器里初始化会拿到 0 宽度，画不出来
@@ -1033,10 +1275,16 @@
         computeAllScores();
         if (mapChart) mapChart.resize();
         if (detailChart) detailChart.resize();
-        var msg = all ? ("已分析全部 " + data.cities.length + " 个城市，按匹配度排行")
-          : province ? ("已分析 " + province + " " + data.cities.length + " 个候选城市" +
-              (anyEst ? "，部分日期为气候估算" : ""))
-          : (anyEst ? "行程部分超出预报范围，相关日期以「气候估算」展示（橙色标注）" : "");
+        var msg;
+        if (flex) {
+          msg = "已在未来 15 天内为 " + data.cities.length + " 个城市挑选最佳 " + n + " 天窗口" +
+            (anyEst ? "（部分日期为气候估算）" : "");
+        } else {
+          msg = all ? ("已分析全部 " + data.cities.length + " 个城市，按匹配度排行")
+            : province ? ("已分析 " + province + " " + data.cities.length + " 个候选城市" +
+                (anyEst ? "，部分日期为气候估算" : ""))
+            : (anyEst ? "行程部分超出预报范围，相关日期以「气候估算」展示（橙色标注）" : "");
+        }
         if (msg) toast(msg);
       })
       .catch(function (e) {
@@ -1061,24 +1309,155 @@
     };
   }
 
+  /* ---------------- 灵活日期：本地滑窗 ----------------
+     每城只取一次 15 天序列（base.days），n 天窗口共 15-n+1 个；
+     全部窗口在本地用同一个 scoreCity 评分，不按窗口发 API 请求。 */
+  function activeWindowOf(r) {
+    if (!r || !r.windows || !r.windows.length) return null;
+    for (var i = 0; i < r.windows.length; i++) {
+      if (r.windows[i].offset === r.activeOffset) return r.windows[i];
+    }
+    return r.windows[0];
+  }
+
+  /* a 比 b 好时返回正数：总分 > 天气分 > 雨天少 */
+  function cmpScore(a, b) {
+    if (b.overall !== a.overall) return b.overall - a.overall;
+    if (b.weather !== a.weather) return b.weather - a.weather;
+    if (a.rainy !== b.rainy) return a.rainy - b.rainy;
+    return 0;
+  }
+
+  /* 出行契合度按实际行程天数重算（同一城市的所有 n 天窗口相同） */
+  function travelFitForTrip(base, tripDays) {
+    var feasible = base.travel_feasible;
+    if (feasible == null) {
+      var mode = base.travel_mode || travelMode;
+      feasible = base.travel_real ? true : (mode === "air" ? base.dist_km >= 350 : base.dist_km <= 2200);
+    }
+    var tf = APP.travelFitFromHours(base.travel_h, tripDays, base.dist_km, feasible);
+    return tf.fit;
+  }
+
+  function applyWindow(r) {
+    var win = activeWindowOf(r);
+    if (!win) return;
+    r.data = Object.assign({}, r.base, { days: win.days, travel_fit: win.travel_fit });
+    r.score = win.score;
+    r.swing = analyzeTempSwing(win.days);
+    r.concerts = concertsForCity(r.base, win.start, win.end);
+  }
+
+  function switchWindow(id, offset) {
+    var r = resultMap[id];
+    if (!r || !r.windows) return;
+    var found = false;
+    r.windows.forEach(function (w) { if (w.offset === offset) found = true; });
+    if (!found) return;
+    r.activeOffset = offset;
+    applyWindow(r);
+    renderRanking();
+    renderMap();
+    showDetail(id);
+  }
+
+  /* 某城在给定期望下的最佳窗口分数（固定日期模式直接评当前行程） */
+  function bestScoreFor(id, testInp) {
+    var r = resultMap[id];
+    if (!r) return null;
+    var base = r.base || r.data;
+    if (resultFlex && r.windows) {
+      var n = Math.min(flexDays(), base.days.length);
+      var fit = travelFitForTrip(base, n);
+      var best = null;
+      for (var s = 0; s + n <= base.days.length; s++) {
+        var sc = scoreCity({ days: base.days.slice(s, s + n), tourism: base.tourism, travel_fit: fit }, testInp);
+        if (!best || cmpScore(sc, best) > 0) best = sc;
+      }
+      return best || r.score;
+    }
+    return scoreCity(base, testInp);
+  }
+
   function computeAllScores() {
     var inp = inputs();
+    var flex = resultFlex;
+    var n = flex ? flexDays() : 0;
     Object.keys(resultMap).forEach(function (id) {
       var r = resultMap[id];
-      r.score = scoreCity(r.data, inp);
+      var base = r.base || r.data;
+      if (flex) {
+        var wn = Math.min(n, base.days.length);
+        var fit = travelFitForTrip(base, wn);
+        var wins = [];
+        for (var s = 0; s + wn <= base.days.length; s++) {
+          var wdays = base.days.slice(s, s + wn);
+          var sc = scoreCity({ days: wdays, tourism: base.tourism, travel_fit: fit }, inp);
+          wins.push({
+            offset: s, start: wdays[0].date, end: wdays[wn - 1].date,
+            days: wdays, travel_fit: fit, score: sc
+          });
+        }
+        wins.sort(function (a, b) { return cmpScore(a.score, b.score) || (a.offset - b.offset); });
+        r.windows = wins;
+        r.bestOffset = wins.length ? wins[0].offset : 0;
+        r.activeOffset = r.bestOffset;
+        applyWindow(r);
+      } else {
+        r.windows = null;
+        r.bestOffset = 0;
+        r.activeOffset = 0;
+        r.data = base;
+        r.score = scoreCity(base, inp);
+        r.swing = analyzeTempSwing(base.days);
+        if (currentTrip) r.concerts = concertsForCity(base, currentTrip.start, currentTrip.end);
+      }
     });
     renderRanking();
     renderMap();
     renderSuggestions();
     if (province) { renderProvincePreview(); renderProvinceMap(); }
     if (!activeCityId || !resultMap[activeCityId]) {
-      var top = Object.keys(resultMap).sort(function (a, b) {
+      // 详情默认展示排行里可见的最高分城市，避免落在被筛掉的城市上
+      var cand = filteredIds();
+      if (!cand.length) cand = Object.keys(resultMap);
+      var top = cand.sort(function (a, b) {
         return resultMap[b].score.overall - resultMap[a].score.overall;
       })[0];
       if (top) showDetail(top);
     } else {
       showDetail(activeCityId);
     }
+  }
+
+  /* ---------------- 旅游天数区间筛选 ---------------- */
+  function baseCityOf(id) {
+    var r = resultMap[id];
+    return r ? (r.base || r.data) : null;
+  }
+
+  function hasDaysFitCandidate() {
+    var n = activeTripDays();
+    return Object.keys(resultMap).some(function (id) {
+      var c = baseCityOf(id);
+      return c && daysFitFor(c, n).ok;
+    });
+  }
+
+  function daysFitFilterActive() {
+    var cb = $("daysFitOnly");
+    return !!(cb && cb.checked && Object.keys(resultMap).length && hasDaysFitCandidate());
+  }
+
+  function daysFitFallback() {
+    var cb = $("daysFitOnly");
+    return !!(cb && cb.checked && Object.keys(resultMap).length && !hasDaysFitCandidate());
+  }
+
+  function passesDaysFit(id) {
+    if (!daysFitFilterActive()) return true;
+    var c = baseCityOf(id);
+    return c ? daysFitFor(c, activeTripDays()).ok : true;
   }
 
   /* 雨天判定：天气文案含雨/雷/雪/雹，或降水概率>=50%，二者其一即算雨天。
@@ -1327,6 +1706,7 @@
     var fq = rankFilter.trim().toLowerCase();
     return Object.keys(resultMap).filter(function (id) {
       if (onlyProvince && province && resultMap[id].data.province !== province) return false;
+      if (!passesDaysFit(id)) return false;
       if (!passesRainFilter(id)) return false;
       if (!passesRailFilter(id)) return false;
       if (fq && resultMap[id].data.name.indexOf(fq) < 0) return false;
@@ -1349,6 +1729,10 @@
     var r = resultMap[id];
     var c = r.data;
     var sc = r.score;
+    var base = r.base || r.data;
+    var tripN = activeTripDays();
+    var fit = daysFitFor(base, tripN);
+    var win = activeWindowOf(r);
     var metric = scoreOf(id, sortMode);
     var color = scoreColor(metric);
     var item = el("div", "rank-item" + (id === activeCityId ? " active" : ""));
@@ -1361,6 +1745,7 @@
       "<div class='rank-body'>" +
         "<div class='rank-top'><span class='rank-title'><span class='rank-name'>" + esc(c.name) +
           "</span>" + (province && c.province === province ? "<span class='prov-tag'>本省</span>" : "") +
+          daysFitTagHtml(base, tripN) +
           swingBadgeHtml(r.swing) + concertBadgeHtml(r.concerts) + "</span>" +
         "<span class='rank-score' style='color:" + color + "'>" + metric + "</span></div>" +
         "<div class='rank-bar'><div class='rank-fill' style='width:" + Math.round(100 * metric / (best || 1)) + "%;background:" + color + "'></div></div>" +
@@ -1370,12 +1755,14 @@
           "<span>高" + sc.high + "%</span><span>低" + sc.low + "%</span>" +
           "<span>" + (sc.rainy <= inputs().rainDays ? "<span class='ok'>✓</span>" : "<span class='no'>✗</span>") + " 雨" + sc.rainy + "天</span>" +
           "<span>🚄" + c.travel_h + "h" + (c.travel_real ? "" : "估") + (c.travel_via ? "·中转" : "") + "</span>" +
+          (win ? "<span class='win-tag'>📅 " + win.start.slice(5) + "~" + win.end.slice(5) + "</span>" : "") +
           (sc.estCount ? "<span class='est'>估算" + sc.estCount + "天</span>" : "") +
         "</div>" +
         "<div class='rank-meta rank-meta2'>" +
           "<span>" + modeIco + " " + c.dist_km + "km</span>" +
           "<span>单程" + c.travel_h + "h</span>" +
           "<span>契合" + sc.travelFit + "</span>" +
+          "<span>建议" + fit.s + "天 / 行程" + tripN + "天</span>" +
         "</div>" +
       "</div>" +
       "<div class='rank-actions'>" +
@@ -1409,6 +1796,14 @@
     };
     unvisited.sort(cmp);
     visited.sort(cmp);
+
+    if (daysFitFallback()) {
+      box.appendChild(el("div", "rank-note",
+        "当前行程 " + activeTripDays() + " 天，没有城市的建议游玩天数区间覆盖它（内置城市建议 1–5 天，约适合 1–6 天行程），已自动显示全部城市。"));
+    } else if (daysFitFilterActive()) {
+      box.appendChild(el("div", "rank-note",
+        "已按旅游天数匹配筛选：行程 " + activeTripDays() + " 天，仅显示建议游玩天数 ±1 天内的城市。"));
+    }
 
     function renderGroup(title, icon, list) {
       if (!list.length) return;
@@ -1461,13 +1856,16 @@
   }
 
   function buildMapOption() {
-    var data = Object.keys(resultMap).filter(function (id) { return passesRainFilter(id) && passesRailFilter(id); }).map(function (id) {
+    var data = Object.keys(resultMap).filter(function (id) {
+      return passesDaysFit(id) && passesRainFilter(id) && passesRailFilter(id);
+    }).map(function (id) {
       var r = resultMap[id];
       var cityObj = cities.find(function (x) { return x.id === id; });
+      var win = activeWindowOf(r);
       return {
         name: r.data.name, value: [cityObj.lon, cityObj.lat, scoreOf(id, sortMode)],
         cid: id, score: scoreOf(id, sortMode), visited: !!visitedSet[id],
-        swing: r.swing, concerts: r.concerts || []
+        swing: r.swing, concerts: r.concerts || [], win: win ? (win.start.slice(5) + "~" + win.end.slice(5)) : ""
       };
     });
     spreadPointLabels(data, function (d) { return d.score; });
@@ -1476,6 +1874,7 @@
         formatter: function (p) {
           if (p.seriesType === "scatter") {
             var extra = "";
+            if (p.data.win) extra += "<br/>📅 最佳窗口：" + esc(p.data.win);
             if (p.data.swing && p.data.swing.flagged) {
               extra += "<br/>🌡 " + esc(p.data.swing.summary) + " " + p.data.swing.value + "°";
             }
@@ -1527,12 +1926,46 @@
     };
   }
 
+  /* 灵活日期：候选窗口面板（每城最多 15 个窗口，按总分从高到低） */
+  function buildWindowPanel(r, id, curWin) {
+    var panel = el("div", "window-panel");
+    var n = r.score.n;
+    var best = r.windows[0];
+    var cur = curWin || best;
+    panel.appendChild(el("div", "window-title", "📅 灵活日期：未来 15 天内挑选连续 " + n + " 天"));
+    panel.appendChild(el("div", "window-hint",
+      "当前查看 " + cur.start + " ~ " + cur.end + "（" + (r.windows.indexOf(cur) + 1) + " / " + r.windows.length +
+      " 个候选窗口，按总分从高到低）。每城只取一次 15 天预报，窗口在本地评分，可点下面切换。"));
+    var list = el("div", "window-list");
+    r.windows.forEach(function (w) {
+      var btn = el("button", "window-btn" + (w.offset === r.activeOffset ? " active" : "") +
+        (w.offset === r.bestOffset ? " best" : ""));
+      btn.type = "button";
+      btn.textContent = (w.offset === r.bestOffset ? "★ " : "") +
+        w.start.slice(5) + "~" + w.end.slice(5) + " · " + w.score.overall + "分 · 雨" + w.score.rainy + "天";
+      btn.title = "天气分 " + w.score.weather + " / 最高温达标 " + w.score.high + "% / 最低温达标 " + w.score.low + "%";
+      btn.onclick = function () { switchWindow(id, w.offset); };
+      list.appendChild(btn);
+    });
+    panel.appendChild(list);
+    if (r.activeOffset !== r.bestOffset) {
+      var reset = el("button", "mini-btn window-reset",
+        "↺ 回到最佳窗口（" + best.start.slice(5) + "~" + best.end.slice(5) + "，" + best.score.overall + "分）");
+      reset.onclick = function () { switchWindow(id, r.bestOffset); };
+      panel.appendChild(reset);
+    }
+    return panel;
+  }
+
   /* ---------------- 详情 ---------------- */
   function showDetail(id) {
     activeCityId = id;
     var r = resultMap[id];
     if (!r) return;
     var c = r.data, sc = r.score;
+    var base = r.base || r.data;
+    var win = activeWindowOf(r);
+    var tripN = activeTripDays();
     var sw = r.swing || analyzeTempSwing(c.days);
     var ccs = r.concerts || [];
     var cityObj = cities.find(function (x) { return x.id === id; });
@@ -1549,6 +1982,7 @@
     dh.innerHTML =
       "<h3>" + esc(c.name) + " <span class='muted' style='font-size:13px'>" + esc(c.province) + "</span></h3>" +
       "<span class='score-pill' style='background:" + scoreColor(sc.overall) + "'>匹配度 " + sc.overall + "</span>" +
+      daysFitTagHtml(base, tripN) +
       swingBadgeHtml(sw) + concertBadgeHtml(ccs) +
       (cityObj.tags ? cityObj.tags.map(function (t) { return "<span class='tag'>" + esc(t) + "</span>"; }).join("") : "") +
       "<button class='my-visited-toggle" + (visitedSet[id] ? " on" : "") + "'>" + (visitedSet[id] ? "✅ 去过" : "☐ 标记去过") + "</button>";
@@ -1560,6 +1994,7 @@
     var modeIco = travelMode === "air" ? "✈" : "🚄";
     var stats = [
       ["行程天数", sc.n + " 天"],
+      ["建议游玩", (cityObj.suggested_days != null ? cityObj.suggested_days : "—") + " 天"],
       ["天气分", sc.weather],
       ["旅游含量", "★" + sc.tourism],
       ["出行契合", sc.travelFit],
@@ -1581,8 +2016,11 @@
     scoreNote.innerHTML =
       "总分 = 天气分 " + sc.weather + " ＋ 旅游含量 +" + Math.round(sc.tourism * 0.1) +
       " ＋ 出行契合 +" + Math.round(sc.travelFit * 0.1) + " = <b>" + sc.overall + "</b>" +
-      "　（天气分 = 最高温达标 " + sc.high + "% ＋ 最低温达标 " + sc.low + "% ＋ 下雨达标 " + sc.rainy + "/" + inputs().rainDays + " 天 的平均）";
+      "　（天气分 = 最高温达标 " + sc.high + "% ＋ 最低温达标 " + sc.low + "% ＋ 下雨达标 " + sc.rainy + "/" + inputs().rainDays + " 天 的平均）" +
+      (win ? "　<b>灵活日期</b>：已选 " + win.start + " ~ " + win.end + "（最佳窗口）" : "");
     box.appendChild(scoreNote);
+
+    if (r.windows && r.windows.length) box.appendChild(buildWindowPanel(r, id, win));
 
     var swingHtml = swingPanelHtml(sw);
     if (swingHtml) {
@@ -1653,9 +2091,12 @@
 
     box.appendChild(el("div", "section-title", "🏞 旅行攻略"));
     var gb = el("div", "guide-box");
+    var fitInfo = daysFitFor(base, tripN);
     gb.innerHTML =
       "<p><b>简介：</b>" + esc(cityObj.intro) + "</p>" +
-      "<p><b>最佳季节：</b>" + esc(cityObj.best_season) + "　<b>建议游玩：</b>" + esc(cityObj.suggested_days) + " 天</p>";
+      "<p><b>最佳季节：</b>" + esc(cityObj.best_season) + "　<b>建议游玩：</b>" + esc(cityObj.suggested_days) + " 天" +
+      "（合适区间约 " + fitInfo.lo + "–" + fitInfo.hi + " 天，当前行程 " + tripN + " 天：" +
+      (fitInfo.ok ? "合适" : (fitInfo.kind === "short" ? "偏短" : "偏长")) + "）</p>";
     box.appendChild(gb);
 
     box.appendChild(el("div", "section-title", "🍜 当地美食"));
@@ -1785,6 +2226,10 @@
   function buildTips(c, sc, cityObj, sw, ccs) {
     var tips = [];
     var inp = inputs();
+    if (resultFlex && c.days && c.days.length) {
+      tips.push("已按你的期望在未来 15 天内挑选评分最高的连续 " + c.days.length + " 天（" +
+        c.days[0].date + " ~ " + c.days[c.days.length - 1].date + "）；可在上方切换其他候选窗口。");
+    }
     if (sc.estCount > 0) tips.push("本行程有 " + sc.estCount + " 天超出预报范围，已用该城市气候平均值估算，建议临近出行时再确认。");
     if (sc.hotOver > 0) tips.push("最高温超出期望最多约 " + sc.hotOver + "°C，体感可能偏热，注意防暑。");
     if (sc.coldOver > 0) tips.push("最低温低于期望最多约 " + sc.coldOver + "°C，早晚较凉，记得带件外套。");
@@ -1826,8 +2271,8 @@
       ids.forEach(function (id) {
         var r = resultMap[id];
         if (r.score.weather < 80) {
-          var s = scoreCity(r.data, test);
-          if (s.weather >= 80) { count++; names.push(r.data.name); }
+          var s = bestScoreFor(id, test);
+          if (s && s.weather >= 80) { count++; names.push(r.data.name); }
         }
       });
       return { count: count, names: names };
@@ -1879,7 +2324,7 @@
     bar.classList.remove("hidden");
     sugs.forEach(function (s) {
       var ch = el("div", "sug-chip", s.text + " <span class='muted'>（" + s.extra + "）</span>");
-      ch.onclick = function () { s.apply(); toast("已应用调整，正在重新计算…"); };
+      ch.onclick = function () { s.apply(); computeAllScores(); toast("已应用调整，正在重新计算…"); };
       box.appendChild(ch);
     });
   }
